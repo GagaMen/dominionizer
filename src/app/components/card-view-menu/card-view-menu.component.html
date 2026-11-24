@@ -1,0 +1,30 @@
+<mat-menu xPosition="before">
+    @let cardView = cardViewService.cardView();
+    <div class="menu-headline" i18n>Show</div>
+    <button
+        mat-menu-item
+        role="menuitemcheckbox"
+        [attr.aria-checked]="cardView.showDescription"
+        (click)="onToggleDescription($event)"
+    >
+        <mat-icon>
+            @if (cardView.showDescription) {
+                check
+            }
+        </mat-icon>
+        <span i18n>Description</span>
+    </button>
+    <button
+        mat-menu-item
+        role="menuitemcheckbox"
+        [attr.aria-checked]="cardView.showImage"
+        (click)="onToggleImage($event)"
+    >
+        <mat-icon>
+            @if (cardView.showImage) {
+                check
+            }
+        </mat-icon>
+        <span i18n>Image</span>
+    </button>
+</mat-menu>

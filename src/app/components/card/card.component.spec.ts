@@ -8,6 +8,8 @@ import { environment } from 'src/environments/environment';
 import { CardTypeId } from 'src/app/models/card-type';
 import { By } from '@angular/platform-browser';
 import { MatIconButton } from '@angular/material/button';
+import { CardDescriptionComponent } from '../card-description/card-description.component';
+import { CardDescriptionStubComponent } from 'src/testing/components/card-description.stub.component';
 
 const cardTypeName = (id: CardTypeId): string =>
     Object.entries(CardTypeId).find(([, value]) => value === id)?.[0] ?? id;
@@ -21,6 +23,9 @@ describe('CardComponent', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [CardComponent],
+        }).overrideComponent(CardComponent, {
+            remove: { imports: [CardDescriptionComponent] },
+            add: { imports: [CardDescriptionStubComponent] },
         });
 
         dataFixture = new DataFixture();
@@ -81,6 +86,53 @@ describe('CardComponent', () => {
             const actual = component.editionIconUrl;
 
             expect(actual).toBe(expected);
+        });
+    });
+
+    describe('artUrl', () => {
+        it('should return url of card image in card art folder', () => {
+            fixture.componentRef.setInput(
+                'card',
+                dataFixture.createCard({ image: 'VillageArt.jpg' }),
+            );
+            const expected = `${environment.entryPoint}/assets/card_art/VillageArt.jpg`;
+
+            const actual = component.artUrl;
+
+            expect(actual).toBe(expected);
+        });
+    });
+
+    describe('artState', () => {
+        it('with image not loaded yet should return "loading"', () => {
+            const actual = component.artState();
+
+            expect(actual).toBe('loading');
+        });
+
+        it('with card shows another image should return "loading" again', () => {
+            fixture.componentRef.setInput('card', dataFixture.createCard({ image: 'first.jpg' }));
+            fixture.componentRef.setInput('showImage', true);
+            fixture.detectChanges();
+            component.artState.set('failed');
+            fixture.componentRef.setInput('card', dataFixture.createCard({ image: 'second.jpg' }));
+
+            const actual = component.artState();
+
+            expect(actual).toBe('loading');
+        });
+
+        it('with card keeps its image should keep state', () => {
+            const card = dataFixture.createCard({ image: 'first.jpg' });
+            fixture.componentRef.setInput('card', card);
+            fixture.componentRef.setInput('showImage', true);
+            fixture.detectChanges();
+            component.artState.set('loaded');
+            fixture.componentRef.setInput('card', { ...card });
+
+            const actual = component.artState();
+
+            expect(actual).toBe('loaded');
         });
     });
 
@@ -534,6 +586,119 @@ describe('CardComponent', () => {
             ).textContent;
 
             expect(actual).toBe(expected);
+        });
+
+        it('with showImage is false should not render image', () => {
+            fixture.componentRef.setInput('showImage', false);
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('.art'));
+
+            expect(actual).toBeNull();
+        });
+
+        it('with showImage is true should render placeholder and image of card', () => {
+            const card = dataFixture.createCard();
+            fixture.componentRef.setInput('card', card);
+            fixture.componentRef.setInput('showImage', true);
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('.art'));
+
+            expect(actual.query(By.css('.art-placeholder')), 'placeholder').not.toBeNull();
+            expect(actual.query(By.css('.art-image')).properties['src'], 'src').toBe(
+                component.artUrl,
+            );
+            expect(actual.query(By.css('.art-image')).properties['alt'], 'alt').toBe(card.name);
+        });
+
+        it('with image is still loading should render image without "loaded" class', () => {
+            fixture.componentRef.setInput('showImage', true);
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('.art-image')).classes['loaded'];
+
+            expect(actual).toBeFalsy();
+        });
+
+        it('with image has loaded should render image with "loaded" class', () => {
+            fixture.componentRef.setInput('showImage', true);
+            fixture.detectChanges();
+
+            fixture.debugElement.query(By.css('.art-image')).triggerEventHandler('load');
+            fixture.detectChanges();
+            const actual = fixture.debugElement.query(By.css('.art-image')).classes['loaded'];
+
+            expect(actual).toBe(true);
+        });
+
+        it('with image failed to load should render placeholder only', () => {
+            fixture.componentRef.setInput('showImage', true);
+            fixture.detectChanges();
+
+            fixture.debugElement.query(By.css('.art-image')).triggerEventHandler('error');
+            fixture.detectChanges();
+            const actual = fixture.debugElement.query(By.css('.art'));
+
+            expect(actual.query(By.css('.art-image')), 'image').toBeNull();
+            expect(actual.query(By.css('.art-placeholder')), 'placeholder').not.toBeNull();
+        });
+
+        it('with showImage is true should render illustrator below image', () => {
+            fixture.componentRef.setInput(
+                'card',
+                dataFixture.createCard({ illustrator: 'Claus Stephan' }),
+            );
+            fixture.componentRef.setInput('showImage', true);
+            fixture.detectChanges();
+
+            const actual = (
+                fixture.debugElement.query(By.css('.art figcaption')).nativeElement as HTMLElement
+            ).textContent.trim();
+
+            expect(actual).toBe('Illustrator: Claus Stephan');
+        });
+
+        it('should bind "color" style of image figure correctly', () => {
+            const subtitleColor = 'rgba(255, 255, 255, 0.54)';
+            vi.spyOn(component, 'subtitleColor', 'get').mockReturnValue(subtitleColor);
+            fixture.componentRef.setInput('showImage', true);
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('.art')).styles['color'];
+
+            expect(actual).toBe(subtitleColor);
+        });
+
+        it('with card has no illustrator should not render illustrator', () => {
+            fixture.componentRef.setInput('card', dataFixture.createCard({ illustrator: '' }));
+            fixture.componentRef.setInput('showImage', true);
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('.art figcaption'));
+
+            expect(actual).toBeNull();
+        });
+
+        it('with showDescription is false should not render description', () => {
+            fixture.componentRef.setInput('showDescription', false);
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.directive(CardDescriptionStubComponent));
+
+            expect(actual).toBeNull();
+        });
+
+        it('with showDescription is true should render description of card', () => {
+            const card = dataFixture.createCard();
+            fixture.componentRef.setInput('card', card);
+            fixture.componentRef.setInput('showDescription', true);
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.directive(CardDescriptionStubComponent))
+                .componentInstance as CardDescriptionStubComponent;
+
+            expect(actual.description()).toBe(card.description);
         });
 
         it('should bind click event of MatIconButton correctly', () => {

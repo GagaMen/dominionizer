@@ -2,8 +2,10 @@ import { AppBarService } from '../../services/app-bar.service';
 import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { ShuffleService } from '../../services/shuffle.service';
 import { SetService } from 'src/app/services/set.service';
+import { CardViewService } from 'src/app/services/card-view.service';
 import { SetOrderingMenuComponent } from '../set-ordering-menu/set-ordering-menu.component';
 import { CardListComponent } from '../card-list/card-list.component';
+import { CardViewMenuComponent } from '../card-view-menu/card-view-menu.component';
 import {
     MatAccordion,
     MatExpansionPanel,
@@ -16,6 +18,7 @@ import {
     imports: [
         CardListComponent,
         SetOrderingMenuComponent,
+        CardViewMenuComponent,
         MatAccordion,
         MatExpansionPanel,
         MatExpansionPanelHeader,
@@ -26,22 +29,29 @@ import {
 })
 export class SetComponent implements OnInit {
     setService = inject(SetService);
+    cardViewService = inject(CardViewService);
     private shuffleService = inject(ShuffleService);
     private appBarService = inject(AppBarService);
 
     @ViewChild(SetOrderingMenuComponent, { static: true })
     setOrderingMenu?: SetOrderingMenuComponent;
 
+    @ViewChild(CardViewMenuComponent, { static: true })
+    cardViewMenu?: CardViewMenuComponent;
+
     ngOnInit(): void {
         this.shuffle();
         this.appBarService.updateConfiguration({
             navigationAction: 'back',
+            // both menus are garantied to be defined because ViewChild query results
+            // are resolved before change detection runs (see: static = true)
             actions: [
                 {
+                    icon: 'visibility',
+                    matMenu: this.cardViewMenu!.matMenu,
+                },
+                {
                     icon: 'sort',
-                    // setOrderingMenu is garantied to be defined because ViewChild query result
-                    // is resolved before change detection runs (see: static = true)
-
                     matMenu: this.setOrderingMenu!.matMenu,
                 },
                 {

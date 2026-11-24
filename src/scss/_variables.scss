@@ -2,3 +2,7 @@
 $brand-ochre: #dad9bd;
 $app-bar-height: 56px;
 $app-bar-height-large: 64px;
+
+// cards showing description or image, narrow enough that the 300px art is never upscaled
+$detailed-card-width: 260px;
+$card-gap: 8px;

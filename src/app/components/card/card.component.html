@@ -18,4 +18,30 @@
             <mat-icon>casino</mat-icon>
         </button>
     </mat-card-header>
+    @if (showImage()) {
+        <figure class="art" [style.color]="subtitleColor">
+            <div class="art-frame" [style.color]="titleColor">
+                <mat-icon class="art-placeholder">image</mat-icon>
+                @if (artState() !== 'failed') {
+                    <img
+                        [src]="artUrl"
+                        [alt]="card().name"
+                        loading="lazy"
+                        class="art-image"
+                        [class.loaded]="artState() === 'loaded'"
+                        (load)="artState.set('loaded')"
+                        (error)="artState.set('failed')"
+                    />
+                }
+            </div>
+            @if (card().illustrator) {
+                <figcaption i18n>Illustrator: {{ card().illustrator }}</figcaption>
+            }
+        </figure>
+    }
+    @if (showDescription()) {
+        <mat-card-content [style.color]="titleColor">
+            <app-card-description [description]="card().description"></app-card-description>
+        </mat-card-content>
+    }
 </mat-card>

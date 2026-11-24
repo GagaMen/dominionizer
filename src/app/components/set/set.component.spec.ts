@@ -18,6 +18,9 @@ import { MatAccordionHarness } from '@angular/material/expansion/testing';
 import { CardListComponent } from '../card-list/card-list.component';
 import { SetOrderingMenuStubComponent } from 'src/testing/components/set-ordering-menu.stub.component';
 import { SetOrderingMenuComponent } from '../set-ordering-menu/set-ordering-menu.component';
+import { CardViewMenuStubComponent } from 'src/testing/components/card-view-menu.stub.component';
+import { CardViewMenuComponent } from '../card-view-menu/card-view-menu.component';
+import { CardViewService } from 'src/app/services/card-view.service';
 
 describe('SetComponent', () => {
     let component: SetComponent;
@@ -26,6 +29,7 @@ describe('SetComponent', () => {
     let shuffleServiceSpy: SpyObj<ShuffleService>;
     let setServiceSpy: SpyObj<SetService>;
     let appBarServiceSpy: SpyObj<AppBarService>;
+    let cardViewServiceSpy: SpyObj<CardViewService>;
     let dataFixture: DataFixture;
 
     beforeEach(() => {
@@ -43,6 +47,10 @@ describe('SetComponent', () => {
                     useValue: {},
                 },
                 {
+                    provide: CardViewService,
+                    useValue: {},
+                },
+                {
                     provide: AppBarService,
                     useValue: {
                         updateConfiguration: vi.fn(),
@@ -50,8 +58,16 @@ describe('SetComponent', () => {
                 },
             ],
         }).overrideComponent(SetComponent, {
-            remove: { imports: [CardListComponent, SetOrderingMenuComponent] },
-            add: { imports: [CardListStubComponent, SetOrderingMenuStubComponent] },
+            remove: {
+                imports: [CardListComponent, SetOrderingMenuComponent, CardViewMenuComponent],
+            },
+            add: {
+                imports: [
+                    CardListStubComponent,
+                    SetOrderingMenuStubComponent,
+                    CardViewMenuStubComponent,
+                ],
+            },
         });
 
         dataFixture = new DataFixture();
@@ -60,6 +76,8 @@ describe('SetComponent', () => {
         setServiceSpy = injectSpy(SetService);
         setServiceSpy.set = signal(dataFixture.createSet());
         appBarServiceSpy = injectSpy(AppBarService);
+        cardViewServiceSpy = injectSpy(CardViewService);
+        cardViewServiceSpy.showsDetails = signal(false);
 
         fixture = TestBed.createComponent(SetComponent);
         harnessLoader = TestbedHarnessEnvironment.loader(fixture);
@@ -69,6 +87,12 @@ describe('SetComponent', () => {
     describe('setOrderingMenu', () => {
         it('should be resolved before change detection runs', () => {
             expect(component.setOrderingMenu).toBeDefined();
+        });
+    });
+
+    describe('cardViewMenu', () => {
+        it('should be resolved before change detection runs', () => {
+            expect(component.cardViewMenu).toBeDefined();
         });
     });
 
@@ -82,15 +106,22 @@ describe('SetComponent', () => {
         });
 
         it('should update AppBarConfiguration correctly', () => {
-            const stubMatMenu: MatMenu = {} as MatMenu;
+            // distinct contents, the configuration is compared by deep equality
+            const cardViewMatMenu = { panelId: 'card-view-menu' } as MatMenu;
+            const setOrderingMatMenu = { panelId: 'set-ordering-menu' } as MatMenu;
 
-            component.setOrderingMenu!.matMenu = stubMatMenu;
+            component.cardViewMenu!.matMenu = cardViewMatMenu;
+            component.setOrderingMenu!.matMenu = setOrderingMatMenu;
             const configuration = expect.objectContaining<AppBarConfiguration>({
                 navigationAction: 'back',
                 actions: [
                     {
+                        icon: 'visibility',
+                        matMenu: cardViewMatMenu,
+                    },
+                    {
                         icon: 'sort',
-                        matMenu: stubMatMenu,
+                        matMenu: setOrderingMatMenu,
                     },
                     {
                         icon: 'casino',
@@ -101,7 +132,7 @@ describe('SetComponent', () => {
             const shuffleSpy = vi.spyOn(component, 'shuffle').mockReturnValue(undefined);
 
             fixture.detectChanges();
-            appBarServiceSpy.updateConfiguration.mock.calls[0][0].actions[1].onClick?.();
+            appBarServiceSpy.updateConfiguration.mock.calls[0][0].actions[2].onClick?.();
 
             expect(appBarServiceSpy.updateConfiguration).toHaveBeenCalledWith(configuration);
             expect(shuffleSpy).toHaveBeenCalled();
@@ -117,6 +148,24 @@ describe('SetComponent', () => {
     });
 
     describe('template', () => {
+        it('with details shown should render wide container', () => {
+            cardViewServiceSpy.showsDetails = signal(true);
+
+            fixture.detectChanges();
+            const actual = fixture.debugElement.query(By.css('.container'));
+
+            expect(actual.classes['wide']).toBe(true);
+        });
+
+        it('with details hidden should render container of default width', () => {
+            cardViewServiceSpy.showsDetails = signal(false);
+
+            fixture.detectChanges();
+            const actual = fixture.debugElement.query(By.css('.container'));
+
+            expect(actual.classes['wide']).toBeUndefined();
+        });
+
         it('should render MatAccordion', () => {
             fixture.detectChanges();
             const actual = fixture.debugElement.query(By.directive(MatAccordion));

@@ -9,11 +9,14 @@ import { CardComponent } from '../card/card.component';
 import { DebugElement } from '@angular/core';
 import { Card } from 'src/app/models/card';
 import { CardStubComponent } from 'src/testing/components/card.stub.component';
+import { signal } from '@angular/core';
+import { CardViewService } from 'src/app/services/card-view.service';
 
 describe('CardListComponent', () => {
     let component: CardListComponent;
     let fixture: ComponentFixture<CardListComponent>;
     let shuffleServiceSpy: SpyObj<ShuffleService>;
+    let cardViewServiceSpy: SpyObj<CardViewService>;
     let dataFixture: DataFixture;
 
     beforeEach(() => {
@@ -26,6 +29,10 @@ describe('CardListComponent', () => {
                         shuffleSingleCard: vi.fn(),
                     },
                 },
+                {
+                    provide: CardViewService,
+                    useValue: {},
+                },
             ],
         }).overrideComponent(CardComponent, {
             remove: { imports: [CardComponent] },
@@ -35,6 +42,9 @@ describe('CardListComponent', () => {
         dataFixture = new DataFixture();
 
         shuffleServiceSpy = injectSpy(ShuffleService);
+        cardViewServiceSpy = injectSpy(CardViewService);
+        cardViewServiceSpy.cardView = signal(CardViewService.defaultCardView);
+        cardViewServiceSpy.showsDetails = signal(false);
 
         fixture = TestBed.createComponent(CardListComponent);
         component = fixture.componentInstance;
@@ -89,6 +99,41 @@ describe('CardListComponent', () => {
             actual.forEach((element: HTMLElement, index: number) =>
                 expect(element).toBe(expected[index]),
             );
+        });
+
+        it('should pass card view to every CardComponent', () => {
+            const expected = { showDescription: true, showImage: false };
+            cardViewServiceSpy.cardView = signal(expected);
+            fixture.componentRef.setInput('cardList', dataFixture.createCards(2));
+
+            fixture.detectChanges();
+            const actual = fixture.debugElement
+                .queryAll(By.directive(CardComponent))
+                .map((cardComponent: DebugElement) => {
+                    const card = cardComponent.componentInstance as CardComponent;
+
+                    return { showDescription: card.showDescription(), showImage: card.showImage() };
+                });
+
+            expect(actual).toEqual([expected, expected]);
+        });
+
+        it('with details shown should lay out narrow cards', () => {
+            cardViewServiceSpy.showsDetails = signal(true);
+
+            fixture.detectChanges();
+            const actual = (fixture.nativeElement as HTMLElement).classList;
+
+            expect(actual).toContain('detailed');
+        });
+
+        it('with details hidden should lay out wide cards', () => {
+            cardViewServiceSpy.showsDetails = signal(false);
+
+            fixture.detectChanges();
+            const actual = (fixture.nativeElement as HTMLElement).classList;
+
+            expect(actual).not.toContain('detailed');
         });
 
         it('should bind reshuffle event of CardComponent to corresponding event handler', () => {

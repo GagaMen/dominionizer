@@ -8,5 +8,7 @@ import { Card, NullCard } from 'src/app/models/card';
 })
 export class CardStubComponent {
     readonly card = input<Card>(NullCard);
+    readonly showDescription = input(false);
+    readonly showImage = input(false);
     readonly reshuffle = output<void>();
 }

@@ -1,10 +1,12 @@
 import { Card, NullCard } from './../../models/card';
 import { Edition } from './../../models/edition';
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, linkedSignal, output } from '@angular/core';
 import { CardType, CardTypeId } from 'src/app/models/card-type';
 import { MatIcon } from '@angular/material/icon';
 import { MatIconButton } from '@angular/material/button';
 import { cardSymbolUrl } from 'src/app/utils/card-symbol-url';
+import { environment } from 'src/environments/environment';
+import { CardDescriptionComponent } from '../card-description/card-description.component';
 
 import {
     MatCard,
@@ -12,7 +14,10 @@ import {
     MatCardTitleGroup,
     MatCardTitle,
     MatCardSubtitle,
+    MatCardContent,
 } from '@angular/material/card';
+
+export type ArtState = 'loading' | 'loaded' | 'failed';
 
 interface RGB {
     red: number;
@@ -28,8 +33,10 @@ interface RGB {
         MatCardTitleGroup,
         MatCardTitle,
         MatCardSubtitle,
+        MatCardContent,
         MatIconButton,
         MatIcon,
+        CardDescriptionComponent,
     ],
     templateUrl: './card.component.html',
     styleUrls: ['./card.component.scss'],
@@ -74,7 +81,22 @@ export class CardComponent {
     ]);
 
     readonly card = input<Card>(NullCard);
+    readonly showDescription = input(false);
+    readonly showImage = input(false);
     readonly reshuffle = output<void>();
+
+    // a computed source only notifies when the image itself changes, not with every new card object
+    private readonly image = computed(() => this.card().image);
+
+    // a failed image stays failed until the card shows another image, there is no retry
+    readonly artState = linkedSignal<string, ArtState>({
+        source: this.image,
+        computation: () => 'loading',
+    });
+
+    get artUrl(): string {
+        return `${environment.entryPoint}/assets/card_art/${this.card().image}`;
+    }
 
     get editionIconUrl(): string | null {
         // pick the latest edition explicitly instead of relying on the array order

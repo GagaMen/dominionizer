@@ -1,8 +1,27 @@
+@use './../../../scss/variables';
+
 :host {
     display: grid;
-    gap: 0.5rem;
+    gap: variables.$card-gap;
 
     @media (width >= 450px) {
         grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    }
+}
+
+// flex instead of grid, because only flex centers an incomplete last row
+:host(.detailed) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-inline: auto;
+    max-width: 5 * variables.$detailed-card-width + 4 * variables.$card-gap;
+
+    app-card {
+        flex: 0 0 100%;
+
+        @media (width >= 450px) {
+            flex-basis: variables.$detailed-card-width;
+        }
     }
 }

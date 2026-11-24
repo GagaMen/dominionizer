@@ -1,4 +1,17 @@
+@use './../../../scss/variables';
+
+$container-padding: 8px;
+$expansion-panel-padding: 24px;
+$five-detailed-cards: 5 * variables.$detailed-card-width + 4 * variables.$card-gap;
+
 mat-expansion-panel-header {
     font-size: 1.25rem;
     font-weight: 700;
+}
+
+// room for five detailed cards side by side, see card list
+.container.wide {
+    @media (width >= 1200px) {
+        max-width: $five-detailed-cards + 2 * $expansion-panel-padding + 2 * $container-padding;
+    }
 }
