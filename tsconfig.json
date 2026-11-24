@@ -22,7 +22,7 @@
         "forceConsistentCasingInFileNames": true,
         "useDefineForClassFields": false,
         "resolveJsonModule": true,
-        "types": ["vitest/globals", "node"]
+        "types": ["vitest/globals", "node", "@angular/localize"]
     },
     "angularCompilerOptions": {
         "strictTemplates": true,
