@@ -1,10 +1,10 @@
-import { environment } from './../../../environments/environment';
 import { Card, NullCard } from './../../models/card';
 import { Edition } from './../../models/edition';
 import { Component, input, output } from '@angular/core';
 import { CardType, CardTypeId } from 'src/app/models/card-type';
 import { MatIcon } from '@angular/material/icon';
 import { MatIconButton } from '@angular/material/button';
+import { cardSymbolUrl } from 'src/app/utils/card-symbol-url';
 
 import {
     MatCard,
@@ -85,31 +85,30 @@ export class CardComponent {
                     : latest,
             undefined,
         )?.icon;
-        return icon ? `${environment.entryPoint}/assets/card_symbols/${icon}` : null;
+        return icon ? cardSymbolUrl(icon) : null;
     }
 
     get costIconUrls(): string[] {
-        const baseUrl = `${environment.entryPoint}/assets/card_symbols`;
         const urls: string[] = [];
 
         if (this.shouldDisplayBasicCostIcon()) {
-            urls.push(`${baseUrl}/Coin${this.card().cost}.png`);
+            urls.push(cardSymbolUrl(`Coin${this.card().cost}.png`));
         }
 
         switch (this.card().costModifier) {
             case 'P':
-                urls.push(`${baseUrl}/Potion.png`);
+                urls.push(cardSymbolUrl('Potion.png'));
                 break;
             case '*':
-                urls.push(`${baseUrl}/Coin${this.card().cost}star.png`);
+                urls.push(cardSymbolUrl(`Coin${this.card().cost}star.png`));
                 break;
             case '+':
-                urls.push(`${baseUrl}/Coin${this.card().cost}plus.png`);
+                urls.push(cardSymbolUrl(`Coin${this.card().cost}plus.png`));
                 break;
         }
 
         if (this.card().debt) {
-            urls.push(`${baseUrl}/Debt${this.card().debt}.png`);
+            urls.push(cardSymbolUrl(`Debt${this.card().debt}.png`));
         }
 
         return urls;
