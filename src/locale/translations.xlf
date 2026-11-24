@@ -2,11 +2,92 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="2102825898069375693" datatype="html">
+        <source>Menu</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/app-bar/app-bar.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8177281900069436529" datatype="html">
+        <source>Back to configuration</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/app-bar/app-bar.component.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7718887692564580762" datatype="html">
+        <source><x id="amount" equiv-text="symbol.amount"/> Debt</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/card-description/card-description.component.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+        <note priority="1" from="description">symbol of debt tokens</note>
+      </trans-unit>
+      <trans-unit id="4313561370100450491" datatype="html">
+        <source>VP</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/card-description/card-description.component.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+        <note priority="1" from="description">symbol of victory points</note>
+      </trans-unit>
+      <trans-unit id="5630010357808346231" datatype="html">
+        <source>Potion</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/card-description/card-description.component.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+        <note priority="1" from="description">symbol of a potion</note>
+      </trans-unit>
+      <trans-unit id="4921929243068857081" datatype="html">
+        <source>Sun</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/card-description/card-description.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+        <note priority="1" from="description">symbol of the sun</note>
+      </trans-unit>
+      <trans-unit id="8461842260159597706" datatype="html">
+        <source>Show</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/card-view-menu/card-view-menu.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4902817035128594900" datatype="html">
+        <source>Description</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/card-view-menu/card-view-menu.component.html</context>
+          <context context-type="linenumber">15,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3012906865384504293" datatype="html">
+        <source>Image</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/card-view-menu/card-view-menu.component.html</context>
+          <context context-type="linenumber">28,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5840329139502595680" datatype="html">
+        <source>Shuffle card</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/card/card.component.html</context>
+          <context context-type="linenumber">19,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1989948267316995672" datatype="html">
+        <source>Illustrator: <x id="INTERPOLATION" equiv-text="{{ card().illustrator }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/card/card.component.html</context>
+          <context context-type="linenumber">44,45</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="5266628577504566448" datatype="html">
         <source>Choose at least one expansion</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/configuration/configuration.component.html</context>
-          <context context-type="linenumber">7,8</context>
+          <context context-type="linenumber">6,7</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edition-select/edition-select.component.html</context>
@@ -17,14 +98,14 @@
         <source>Expansions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/configuration/configuration.component.html</context>
-          <context context-type="linenumber">10,11</context>
+          <context context-type="linenumber">9,10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2291803468187751330" datatype="html">
         <source>Special Cards</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/configuration/configuration.component.html</context>
-          <context context-type="linenumber">22,23</context>
+          <context context-type="linenumber">21,22</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.html</context>
@@ -35,7 +116,7 @@
         <source>generate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/configuration/configuration.component.html</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1616102757855967475" datatype="html">
@@ -113,6 +194,27 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.html</context>
           <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3473136171310460560" datatype="html">
+        <source>Card view</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5146398958364876914" datatype="html">
+        <source>Sort</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8765036995455846667" datatype="html">
+        <source>Shuffle set</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5729418620241283277" datatype="html">
