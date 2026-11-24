@@ -34,7 +34,7 @@ describe('CardListComponent', () => {
                     useValue: {},
                 },
             ],
-        }).overrideComponent(CardComponent, {
+        }).overrideComponent(CardListComponent, {
             remove: { imports: [CardComponent] },
             add: { imports: [CardStubComponent] },
         });
@@ -67,7 +67,7 @@ describe('CardListComponent', () => {
 
             fixture.detectChanges();
             const actual = fixture.debugElement
-                .queryAll(By.directive(CardComponent))
+                .queryAll(By.directive(CardStubComponent))
                 .map((cardComponent: DebugElement) =>
                     (cardComponent.componentInstance as CardStubComponent).card(),
                 );
@@ -80,7 +80,7 @@ describe('CardListComponent', () => {
             fixture.componentRef.setInput('cardList', cards);
             fixture.detectChanges();
             const expected = fixture.debugElement
-                .queryAll(By.directive(CardComponent))
+                .queryAll(By.directive(CardStubComponent))
                 .map((cardComponent: DebugElement) => cardComponent.nativeElement as HTMLElement);
 
             // same cards by id, but fresh object references as an immutable update would produce
@@ -90,7 +90,7 @@ describe('CardListComponent', () => {
             );
             fixture.detectChanges();
             const actual = fixture.debugElement
-                .queryAll(By.directive(CardComponent))
+                .queryAll(By.directive(CardStubComponent))
                 .map((cardComponent: DebugElement) => cardComponent.nativeElement as HTMLElement);
 
             expect(actual.length).toBe(expected.length);
@@ -108,9 +108,9 @@ describe('CardListComponent', () => {
 
             fixture.detectChanges();
             const actual = fixture.debugElement
-                .queryAll(By.directive(CardComponent))
+                .queryAll(By.directive(CardStubComponent))
                 .map((cardComponent: DebugElement) => {
-                    const card = cardComponent.componentInstance as CardComponent;
+                    const card = cardComponent.componentInstance as CardStubComponent;
 
                     return { showDescription: card.showDescription(), showImage: card.showImage() };
                 });
@@ -140,8 +140,8 @@ describe('CardListComponent', () => {
             const card = dataFixture.createCard();
             fixture.componentRef.setInput('cardList', [card]);
             fixture.detectChanges();
-            const cardComponent: CardComponent = fixture.debugElement.query(
-                By.directive(CardComponent),
+            const cardComponent: CardStubComponent = fixture.debugElement.query(
+                By.directive(CardStubComponent),
             ).componentInstance;
             const onReshuffleSpy = vi.spyOn(component, 'onReshuffle').mockReturnValue(undefined);
 
