@@ -1,14 +1,30 @@
 import { Card } from './../models/card';
 import { Set } from './../models/set';
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { StorageService } from './storage.service';
 
 export type GroupingOption = 'without' | 'byExpansion';
 export type SortingOption = 'byName' | 'byCost';
+
+const groupingOptions: unknown[] = ['without', 'byExpansion'] satisfies GroupingOption[];
+const sortingOptions: unknown[] = ['byName', 'byCost'] satisfies SortingOption[];
+
+function isGroupingOption(value: unknown): value is GroupingOption {
+    return groupingOptions.includes(value);
+}
+
+function isSortingOption(value: unknown): value is SortingOption {
+    return sortingOptions.includes(value);
+}
 
 @Injectable({
     providedIn: 'root',
 })
 export class SetService {
+    private storageService = inject(StorageService);
+
+    static readonly groupingOptionStorageKey = 'groupingOption';
+    static readonly sortingOptionStorageKey = 'sortingOption';
     static readonly defaultSet: Set = {
         kingdomCards: [],
         specialCards: [],
@@ -17,8 +33,14 @@ export class SetService {
     static readonly defaultSortingOption: SortingOption = 'byName';
 
     private readonly unorderedSet = signal<Set>(SetService.defaultSet);
-    private readonly groupingOptionState = signal<GroupingOption>(SetService.defaultGroupingOption);
-    private readonly sortingOptionState = signal<SortingOption>(SetService.defaultSortingOption);
+    private readonly groupingOptionState = signal<GroupingOption>(
+        this.storageService.read(SetService.groupingOptionStorageKey, isGroupingOption) ??
+            SetService.defaultGroupingOption,
+    );
+    private readonly sortingOptionState = signal<SortingOption>(
+        this.storageService.read(SetService.sortingOptionStorageKey, isSortingOption) ??
+            SetService.defaultSortingOption,
+    );
 
     readonly groupingOption = this.groupingOptionState.asReadonly();
     readonly sortingOption = this.sortingOptionState.asReadonly();
@@ -66,9 +88,11 @@ export class SetService {
 
     updateGroupingOption(groupingOption: GroupingOption): void {
         this.groupingOptionState.set(groupingOption);
+        this.storageService.write(SetService.groupingOptionStorageKey, groupingOption);
     }
 
     updateSortingOption(sortingOption: SortingOption): void {
         this.sortingOptionState.set(sortingOption);
+        this.storageService.write(SetService.sortingOptionStorageKey, sortingOption);
     }
 }

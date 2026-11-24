@@ -3,18 +3,49 @@ import { DataFixture } from 'src/testing/data-fixture';
 import { Card } from '../models/card';
 import { Set } from '../models/set';
 
+import { injectSpy, SpyObj } from 'src/testing/spy-obj';
+import { when } from 'vitest-when';
+import { StorageService } from './storage.service';
+
 import { GroupingOption, SetService, SortingOption } from './set.service';
 
 describe('SetService', () => {
     let setService: SetService;
+    let storageServiceSpy: SpyObj<StorageService>;
     let dataFixture: DataFixture;
 
     beforeEach(() => {
-        TestBed.configureTestingModule({});
+        TestBed.configureTestingModule({
+            providers: [
+                {
+                    provide: StorageService,
+                    useValue: {
+                        read: vi.fn(),
+                        write: vi.fn(),
+                    },
+                },
+            ],
+        });
 
         dataFixture = new DataFixture();
+        storageServiceSpy = injectSpy(StorageService);
+        storageServiceSpy.read.mockReturnValue(undefined);
         setService = TestBed.inject(SetService);
     });
+
+    const anyGuard = expect.any(Function) as (value: unknown) => value is unknown;
+
+    /** Creates a second service, which reads the stored options the spec has set up. */
+    function createSetService(): SetService {
+        return TestBed.runInInjectionContext(() => new SetService());
+    }
+
+    /** Returns the guard the service passed when it read the given key. */
+    function storedValueGuard(key: string): (value: unknown) => boolean {
+        const call = storageServiceSpy.read.mock.calls.find(([readKey]) => readKey === key);
+
+        return call![1];
+    }
 
     describe('set', () => {
         it('with service just initialized should return default set', () => {
@@ -88,6 +119,29 @@ describe('SetService', () => {
 
             expect(actual).toEqual(expected);
         });
+
+        it('with stored grouping option should return stored grouping option', () => {
+            when(storageServiceSpy.read)
+                .calledWith(SetService.groupingOptionStorageKey, anyGuard)
+                .thenReturn('byExpansion');
+
+            const actual = createSetService().groupingOption();
+
+            expect(actual).toBe('byExpansion');
+        });
+
+        it('should validate stored grouping option before reading it', () => {
+            const isValid = storedValueGuard(SetService.groupingOptionStorageKey);
+
+            const actual = [
+                isValid('without'),
+                isValid('byExpansion'),
+                isValid('byEdition'),
+                isValid(null),
+            ];
+
+            expect(actual).toEqual([true, true, false, false]);
+        });
     });
 
     describe('sortingOption', () => {
@@ -97,6 +151,24 @@ describe('SetService', () => {
             const actual = setService.sortingOption();
 
             expect(actual).toEqual(expected);
+        });
+
+        it('with stored sorting option should return stored sorting option', () => {
+            when(storageServiceSpy.read)
+                .calledWith(SetService.sortingOptionStorageKey, anyGuard)
+                .thenReturn('byCost');
+
+            const actual = createSetService().sortingOption();
+
+            expect(actual).toBe('byCost');
+        });
+
+        it('should validate stored sorting option before reading it', () => {
+            const isValid = storedValueGuard(SetService.sortingOptionStorageKey);
+
+            const actual = [isValid('byName'), isValid('byCost'), isValid('byPrice'), isValid(1)];
+
+            expect(actual).toEqual([true, true, false, false]);
         });
     });
 
@@ -196,6 +268,17 @@ describe('SetService', () => {
             expect(groupingOption, 'test value').not.toBe(SetService.defaultGroupingOption);
             expect(actual).toEqual(expected);
         });
+
+        it('should store grouping option', () => {
+            const groupingOption: GroupingOption = 'byExpansion';
+
+            setService.updateGroupingOption(groupingOption);
+
+            expect(storageServiceSpy.write).toHaveBeenCalledWith(
+                SetService.groupingOptionStorageKey,
+                groupingOption,
+            );
+        });
     });
 
     describe('updateSortingOption', () => {
@@ -208,6 +291,17 @@ describe('SetService', () => {
 
             expect(sortingOption, 'test value').not.toBe(SetService.defaultSortingOption);
             expect(actual).toEqual(expected);
+        });
+
+        it('should store sorting option', () => {
+            const sortingOption: SortingOption = 'byCost';
+
+            setService.updateSortingOption(sortingOption);
+
+            expect(storageServiceSpy.write).toHaveBeenCalledWith(
+                SetService.sortingOptionStorageKey,
+                sortingOption,
+            );
         });
     });
 });
