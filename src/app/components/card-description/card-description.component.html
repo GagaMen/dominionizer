@@ -1,0 +1,46 @@
+@for (block of blocks(); track $index) {
+    @switch (block.kind) {
+        @case ('divider') {
+            <hr />
+        }
+        @case ('paragraph') {
+            <p>
+                @for (inline of block.inlines; track $index) {
+                    @switch (inline.kind) {
+                        @case ('text') {
+                            <span [class.bold]="inline.bold" [class.italic]="inline.italic">{{
+                                inline.text
+                            }}</span>
+                        }
+                        @case ('lineBreak') {
+                            <br />
+                        }
+                        @case ('symbol') {
+                            @let url = symbolUrl(inline);
+                            <span
+                                class="symbol"
+                                [class.large]="inline.large"
+                                [class.bold]="inline.bold"
+                            >
+                                @let prefix = symbolPrefix(inline);
+                                @if (prefix !== '') {
+                                    <span>{{ prefix }}</span>
+                                }
+                                @if (url !== null) {
+                                    <img [src]="url" [alt]="symbolAlt(inline)" />
+                                } @else {
+                                    <mat-icon role="img" [attr.aria-label]="symbolAlt(inline)"
+                                        >wb_sunny</mat-icon
+                                    >
+                                }
+                            </span>
+                        }
+                        @case ('file') {
+                            <span class="symbol"><img [src]="fileUrl(inline.file)" alt="" /></span>
+                        }
+                    }
+                }
+            </p>
+        }
+    }
+}

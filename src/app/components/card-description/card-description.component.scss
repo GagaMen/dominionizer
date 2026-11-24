@@ -1,0 +1,49 @@
+:host {
+    display: block;
+    text-align: center;
+}
+
+p {
+    margin: 0;
+
+    & + p {
+        margin-top: 0.5em;
+    }
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid currentcolor;
+    margin: 0.5em 25%;
+    opacity: 0.6;
+}
+
+.bold {
+    font-weight: 700;
+}
+
+.italic {
+    font-style: italic;
+}
+
+.symbol {
+    white-space: nowrap;
+
+    img {
+        height: 1.2em;
+        vertical-align: middle;
+        width: auto;
+    }
+
+    .mat-icon {
+        font-size: 1.2em;
+        height: 1.2em;
+        vertical-align: middle;
+        width: 1.2em;
+    }
+
+    &.large {
+        font-size: 2em;
+        line-height: 1.2;
+    }
+}
