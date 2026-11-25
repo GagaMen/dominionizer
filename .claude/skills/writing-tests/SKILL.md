@@ -52,6 +52,17 @@ with spaces in icon should replace them by underscores
 with grouping option is "without" should render "Without" menu item with "check" icon
 ```
 
+The precondition always leads. A title that starts with `should` can still hide one in its tail -
+`given`, `initially`, `only if`, or a `with` that describes the input rather than the result give it
+away. Move it to the front, or phrase the expectation without it:
+
+```txt
+should return url of given file             -> with file name should return its url
+should render bold text with "bold" class   -> with bold text should render it with "bold" class
+should return "loading" initially           -> with image not loaded yet should return "loading"
+should read stored option only if it is valid -> should validate stored option before reading it
+```
+
 ## Test data in the app
 
 Build models with `DataFixture` (`src/testing/data-fixture.ts`) rather than by hand. Every factory
