@@ -109,14 +109,17 @@ describe('SetComponent', () => {
                 actions: [
                     {
                         icon: 'visibility',
+                        label: 'Card view',
                         matMenu: cardViewMatMenu,
                     },
                     {
                         icon: 'sort',
+                        label: 'Sort',
                         matMenu: setOrderingMatMenu,
                     },
                     {
                         icon: 'casino',
+                        label: 'Shuffle set',
                         onClick: expect.any(Function),
                     },
                 ],

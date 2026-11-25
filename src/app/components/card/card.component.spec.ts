@@ -701,6 +701,14 @@ describe('CardComponent', () => {
             expect(actual.description()).toBe(card.description);
         });
 
+        it('should label MatIconButton', () => {
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('[mat-icon-button]'));
+
+            expect(actual.attributes['aria-label']).toBe('Shuffle card');
+        });
+
         it('should bind click event of MatIconButton correctly', () => {
             const reshuffleEmitSpy = vi
                 .spyOn(component.reshuffle, 'emit')

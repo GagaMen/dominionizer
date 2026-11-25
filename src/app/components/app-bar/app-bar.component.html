@@ -2,12 +2,17 @@
     <div class="container">
         <div class="navigation-action">
             @if (appBarService.configuration().navigationAction === 'sidenav') {
-                <button mat-icon-button>
+                <button mat-icon-button aria-label="Menu" i18n-aria-label>
                     <mat-icon>menu</mat-icon>
                 </button>
             }
             @if (appBarService.configuration().navigationAction === 'back') {
-                <a routerLink="/configuration" mat-icon-button>
+                <a
+                    routerLink="/configuration"
+                    mat-icon-button
+                    aria-label="Back to configuration"
+                    i18n-aria-label
+                >
                     <mat-icon>arrow_back</mat-icon>
                 </a>
             }
@@ -19,12 +24,20 @@
             <div class="actions">
                 @for (action of appBarService.configuration().actions; track action) {
                     @if (action.onClick) {
-                        <button mat-icon-button (click)="action?.onClick()">
+                        <button
+                            mat-icon-button
+                            [attr.aria-label]="action.label"
+                            (click)="action?.onClick()"
+                        >
                             <mat-icon>{{ action.icon }}</mat-icon>
                         </button>
                     }
                     @if (action.matMenu) {
-                        <button mat-icon-button [matMenuTriggerFor]="action.matMenu">
+                        <button
+                            mat-icon-button
+                            [attr.aria-label]="action.label"
+                            [matMenuTriggerFor]="action.matMenu"
+                        >
                             <mat-icon>{{ action.icon }}</mat-icon>
                         </button>
                     }

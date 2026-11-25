@@ -46,14 +46,17 @@ export class SetComponent implements OnInit {
             actions: [
                 {
                     icon: 'visibility',
+                    label: $localize`Card view`,
                     matMenu: this.cardViewMenu!.matMenu,
                 },
                 {
                     icon: 'sort',
+                    label: $localize`Sort`,
                     matMenu: this.setOrderingMenu!.matMenu,
                 },
                 {
                     icon: 'casino',
+                    label: $localize`Shuffle set`,
                     onClick: () => this.shuffle(),
                 },
             ],

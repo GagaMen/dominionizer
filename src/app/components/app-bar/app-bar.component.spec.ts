@@ -1,6 +1,7 @@
 import { signal } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatIconAnchor, MatIconButton } from '@angular/material/button';
+import { MatMenu } from '@angular/material/menu';
 import { DataFixture } from './../../../testing/data-fixture';
 import { injectSpy, SpyObj } from './../../../testing/spy-obj';
 import { AppBarService } from './../../services/app-bar.service';
@@ -64,6 +65,17 @@ describe('AppBarComponent', () => {
             expect(actualText).toBe('menu');
         });
 
+        it('with configuration.navigationAction is "sidenav" should label MatButton', () => {
+            appBarServiceSpy.configuration.set(
+                dataFixture.createAppBarConfiguration({ navigationAction: 'sidenav' }),
+            );
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.directive(MatIconButton));
+
+            expect(actual.attributes['aria-label']).toBe('Menu');
+        });
+
         it('with configuration.navigationAction is "back" should display MatAnchor with "arrow_back" icon', () => {
             appBarServiceSpy.configuration.set(
                 dataFixture.createAppBarConfiguration({ navigationAction: 'back' }),
@@ -79,12 +91,50 @@ describe('AppBarComponent', () => {
             expect(actualText).toBe('arrow_back');
         });
 
+        it('with configuration.navigationAction is "back" should label MatAnchor', () => {
+            appBarServiceSpy.configuration.set(
+                dataFixture.createAppBarConfiguration({ navigationAction: 'back' }),
+            );
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.directive(MatIconAnchor));
+
+            expect(actual.attributes['aria-label']).toBe('Back to configuration');
+        });
+
+        it('with configuration.actions contains action with click handler should label its MatButton', () => {
+            appBarServiceSpy.configuration.set(
+                dataFixture.createAppBarConfiguration({
+                    actions: [{ icon: 'casino', label: 'Shuffle set', onClick: () => null }],
+                }),
+            );
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('.actions > [mat-icon-button]'));
+
+            expect(actual.attributes['aria-label']).toBe('Shuffle set');
+        });
+
+        it('with configuration.actions contains action with menu should label its MatButton', () => {
+            const matMenu = TestBed.createComponent(MatMenu).componentInstance;
+            appBarServiceSpy.configuration.set(
+                dataFixture.createAppBarConfiguration({
+                    actions: [{ icon: 'sort', label: 'Sort', matMenu }],
+                }),
+            );
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('.actions > [mat-icon-button]'));
+
+            expect(actual.attributes['aria-label']).toBe('Sort');
+        });
+
         it('with configuration.actions contains actions should display corresponding MatButtons with MatIcon', () => {
             appBarServiceSpy.configuration.set(
                 dataFixture.createAppBarConfiguration({
                     actions: [
-                        { icon: 'icon', onClick: () => null },
-                        { icon: 'icon2', onClick: () => null },
+                        { icon: 'icon', label: 'Label', onClick: () => null },
+                        { icon: 'icon2', label: 'Label 2', onClick: () => null },
                     ],
                 }),
             );
@@ -101,7 +151,7 @@ describe('AppBarComponent', () => {
             let clickCounter = 0;
             appBarServiceSpy.configuration.set(
                 dataFixture.createAppBarConfiguration({
-                    actions: [{ icon: 'icon', onClick: () => clickCounter++ }],
+                    actions: [{ icon: 'icon', label: 'Label', onClick: () => clickCounter++ }],
                 }),
             );
             fixture.detectChanges();
