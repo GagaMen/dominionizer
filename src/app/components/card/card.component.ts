@@ -187,17 +187,19 @@ export class CardComponent {
         return this.calculateBackground(secondaryCardTypes[0]);
     }
 
-    private calculateBackground(topCardType: string, bottomCardType?: string): string {
-        const topColor = CardComponent.backgroundOfCardTypes.get(topCardType);
-        const bottomColor = bottomCardType
-            ? CardComponent.backgroundOfCardTypes.get(bottomCardType)
+    // split diagonally from corner to corner, a horizontal split would run straight through the
+    // card art and a vertical one through the centered name; the narrow blend smooths the edge
+    private calculateBackground(firstCardType: string, secondCardType?: string): string {
+        const firstColor = CardComponent.backgroundOfCardTypes.get(firstCardType);
+        const secondColor = secondCardType
+            ? CardComponent.backgroundOfCardTypes.get(secondCardType)
             : undefined;
 
-        if (topColor && bottomColor) {
-            return `linear-gradient(${topColor} 50%, ${bottomColor} 50%)`;
+        if (firstColor && secondColor) {
+            return `linear-gradient(to bottom right, ${firstColor} 49.5%, ${secondColor} 50.5%)`;
         }
-        if (topColor) {
-            return topColor;
+        if (firstColor) {
+            return firstColor;
         }
 
         return '';

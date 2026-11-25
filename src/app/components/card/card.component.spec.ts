@@ -228,17 +228,17 @@ describe('CardComponent', () => {
     });
 
     describe('background', () => {
-        const calculateBackground = (topCardType: CardTypeId, bottomCardType?: CardTypeId) => {
-            const topColor = CardComponent.backgroundOfCardTypes.get(topCardType);
-            const bottomColor = bottomCardType
-                ? CardComponent.backgroundOfCardTypes.get(bottomCardType)
+        const calculateBackground = (firstCardType: CardTypeId, secondCardType?: CardTypeId) => {
+            const firstColor = CardComponent.backgroundOfCardTypes.get(firstCardType);
+            const secondColor = secondCardType
+                ? CardComponent.backgroundOfCardTypes.get(secondCardType)
                 : undefined;
 
-            if (topColor && bottomColor) {
-                return `linear-gradient(${topColor} 50%, ${bottomColor} 50%)`;
+            if (firstColor && secondColor) {
+                return `linear-gradient(to bottom right, ${firstColor} 49.5%, ${secondColor} 50.5%)`;
             }
-            if (topColor) {
-                return topColor;
+            if (firstColor) {
+                return firstColor;
             }
 
             return '';
@@ -357,6 +357,19 @@ describe('CardComponent', () => {
                     expected,
                 );
             });
+        });
+
+        it('with two colors should split them diagonally', () => {
+            const types = [
+                dataFixture.createCardType({ id: CardTypeId.Action }),
+                dataFixture.createCardType({ id: CardTypeId.Treasure }),
+            ];
+            fixture.componentRef.setInput('card', dataFixture.createCard({ types }));
+            const expected = 'linear-gradient(to bottom right, #ede4c7 49.5%, #fff095 50.5%)';
+
+            const actual = component.background;
+
+            expect(actual).toBe(expected);
         });
     });
 
