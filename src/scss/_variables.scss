@@ -3,6 +3,12 @@ $brand-ochre: #dad9bd;
 $app-bar-height: 56px;
 $app-bar-height-large: 64px;
 
-// cards showing description or image, narrow enough that the 300px art is never upscaled
-$detailed-card-width: 260px;
+// narrow enough that the 300px card art is never upscaled
+$card-width: 260px;
 $card-gap: 8px;
+$cards-per-row: 5;
+$card-row-max-width: $cards-per-row * $card-width + ($cards-per-row - 1) * $card-gap;
+
+// a full row of cards inside an expansion panel (24px padding) inside the container (8px padding),
+// every page shares it so the app bar keeps its edges aligned with the content
+$container-max-width: $card-row-max-width + 2 * 24px + 2 * 8px;

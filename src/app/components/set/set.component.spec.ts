@@ -20,7 +20,6 @@ import { SetOrderingMenuStubComponent } from 'src/testing/components/set-orderin
 import { SetOrderingMenuComponent } from '../set-ordering-menu/set-ordering-menu.component';
 import { CardViewMenuStubComponent } from 'src/testing/components/card-view-menu.stub.component';
 import { CardViewMenuComponent } from '../card-view-menu/card-view-menu.component';
-import { CardViewService } from 'src/app/services/card-view.service';
 
 describe('SetComponent', () => {
     let component: SetComponent;
@@ -29,7 +28,6 @@ describe('SetComponent', () => {
     let shuffleServiceSpy: SpyObj<ShuffleService>;
     let setServiceSpy: SpyObj<SetService>;
     let appBarServiceSpy: SpyObj<AppBarService>;
-    let cardViewServiceSpy: SpyObj<CardViewService>;
     let dataFixture: DataFixture;
 
     beforeEach(() => {
@@ -44,10 +42,6 @@ describe('SetComponent', () => {
                 },
                 {
                     provide: SetService,
-                    useValue: {},
-                },
-                {
-                    provide: CardViewService,
                     useValue: {},
                 },
                 {
@@ -76,8 +70,6 @@ describe('SetComponent', () => {
         setServiceSpy = injectSpy(SetService);
         setServiceSpy.set = signal(dataFixture.createSet());
         appBarServiceSpy = injectSpy(AppBarService);
-        cardViewServiceSpy = injectSpy(CardViewService);
-        cardViewServiceSpy.showsDetails = signal(false);
 
         fixture = TestBed.createComponent(SetComponent);
         harnessLoader = TestbedHarnessEnvironment.loader(fixture);
@@ -148,24 +140,6 @@ describe('SetComponent', () => {
     });
 
     describe('template', () => {
-        it('with details shown should render wide container', () => {
-            cardViewServiceSpy.showsDetails = signal(true);
-
-            fixture.detectChanges();
-            const actual = fixture.debugElement.query(By.css('.container'));
-
-            expect(actual.classes['wide']).toBe(true);
-        });
-
-        it('with details hidden should render container of default width', () => {
-            cardViewServiceSpy.showsDetails = signal(false);
-
-            fixture.detectChanges();
-            const actual = fixture.debugElement.query(By.css('.container'));
-
-            expect(actual.classes['wide']).toBeUndefined();
-        });
-
         it('should render MatAccordion', () => {
             fixture.detectChanges();
             const actual = fixture.debugElement.query(By.directive(MatAccordion));

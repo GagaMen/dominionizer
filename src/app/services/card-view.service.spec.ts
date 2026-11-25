@@ -61,45 +61,6 @@ describe('CardViewService', () => {
         });
     });
 
-    describe('showsDetails', () => {
-        it('with description and image hidden should return false', () => {
-            storageServiceSpy.read.mockReturnValue({ showDescription: false, showImage: false });
-            const cardViewService = TestBed.inject(CardViewService);
-
-            const actual = cardViewService.showsDetails();
-
-            expect(actual).toBe(false);
-        });
-
-        it('with description shown should return true', () => {
-            storageServiceSpy.read.mockReturnValue({ showDescription: true, showImage: false });
-            const cardViewService = TestBed.inject(CardViewService);
-
-            const actual = cardViewService.showsDetails();
-
-            expect(actual).toBe(true);
-        });
-
-        it('with image shown should return true', () => {
-            storageServiceSpy.read.mockReturnValue({ showDescription: false, showImage: true });
-            const cardViewService = TestBed.inject(CardViewService);
-
-            const actual = cardViewService.showsDetails();
-
-            expect(actual).toBe(true);
-        });
-
-        it('should follow toggled card view', () => {
-            storageServiceSpy.read.mockReturnValue(undefined);
-            const cardViewService = TestBed.inject(CardViewService);
-
-            cardViewService.toggleImage();
-            const actual = cardViewService.showsDetails();
-
-            expect(actual).toBe(true);
-        });
-    });
-
     describe('toggleDescription', () => {
         it('should toggle showDescription and keep showImage', () => {
             storageServiceSpy.read.mockReturnValue({ showDescription: false, showImage: true });

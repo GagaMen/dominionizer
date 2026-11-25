@@ -9,9 +9,6 @@ import { CardViewService } from 'src/app/services/card-view.service';
     imports: [CardComponent],
     templateUrl: './card-list.component.html',
     styleUrls: ['./card-list.component.scss'],
-    host: {
-        '[class.detailed]': 'cardViewService.showsDetails()',
-    },
 })
 export class CardListComponent {
     private shuffleService = inject(ShuffleService);

@@ -44,7 +44,6 @@ describe('CardListComponent', () => {
         shuffleServiceSpy = injectSpy(ShuffleService);
         cardViewServiceSpy = injectSpy(CardViewService);
         cardViewServiceSpy.cardView = signal(CardViewService.defaultCardView);
-        cardViewServiceSpy.showsDetails = signal(false);
 
         fixture = TestBed.createComponent(CardListComponent);
         component = fixture.componentInstance;
@@ -116,24 +115,6 @@ describe('CardListComponent', () => {
                 });
 
             expect(actual).toEqual([expected, expected]);
-        });
-
-        it('with details shown should lay out narrow cards', () => {
-            cardViewServiceSpy.showsDetails = signal(true);
-
-            fixture.detectChanges();
-            const actual = (fixture.nativeElement as HTMLElement).classList;
-
-            expect(actual).toContain('detailed');
-        });
-
-        it('with details hidden should lay out wide cards', () => {
-            cardViewServiceSpy.showsDetails = signal(false);
-
-            fixture.detectChanges();
-            const actual = (fixture.nativeElement as HTMLElement).classList;
-
-            expect(actual).not.toContain('detailed');
         });
 
         it('should bind reshuffle event of CardComponent to corresponding event handler', () => {

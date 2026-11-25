@@ -2,7 +2,6 @@ import { AppBarService } from '../../services/app-bar.service';
 import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { ShuffleService } from '../../services/shuffle.service';
 import { SetService } from 'src/app/services/set.service';
-import { CardViewService } from 'src/app/services/card-view.service';
 import { SetOrderingMenuComponent } from '../set-ordering-menu/set-ordering-menu.component';
 import { CardListComponent } from '../card-list/card-list.component';
 import { CardViewMenuComponent } from '../card-view-menu/card-view-menu.component';
@@ -29,7 +28,6 @@ import {
 })
 export class SetComponent implements OnInit {
     setService = inject(SetService);
-    cardViewService = inject(CardViewService);
     private shuffleService = inject(ShuffleService);
     private appBarService = inject(AppBarService);
 

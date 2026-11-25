@@ -1,4 +1,4 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { StorageService } from './storage.service';
 
 export interface CardView {
@@ -36,13 +36,6 @@ export class CardViewService {
     );
 
     readonly cardView = this.cardViewState.asReadonly();
-
-    /** Whether a card shows more than its header, the set then lays out narrower cards. */
-    readonly showsDetails = computed(() => {
-        const cardView = this.cardView();
-
-        return cardView.showDescription || cardView.showImage;
-    });
 
     toggleDescription(): void {
         this.update({ showDescription: !this.cardView().showDescription });
