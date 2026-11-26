@@ -43,7 +43,8 @@ describe('CardListComponent', () => {
 
         shuffleServiceSpy = injectSpy(ShuffleService);
         cardViewServiceSpy = injectSpy(CardViewService);
-        cardViewServiceSpy.cardView = signal(CardViewService.defaultCardView);
+        cardViewServiceSpy.showDescription = signal(false);
+        cardViewServiceSpy.showImage = signal(false);
 
         fixture = TestBed.createComponent(CardListComponent);
         component = fixture.componentInstance;
@@ -102,7 +103,8 @@ describe('CardListComponent', () => {
 
         it('should pass card view to every CardComponent', () => {
             const expected = { showDescription: true, showImage: false };
-            cardViewServiceSpy.cardView = signal(expected);
+            cardViewServiceSpy.showDescription = signal(expected.showDescription);
+            cardViewServiceSpy.showImage = signal(expected.showImage);
             fixture.componentRef.setInput('cardList', dataFixture.createCards(2));
 
             fixture.detectChanges();

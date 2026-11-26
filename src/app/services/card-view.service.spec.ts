@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { injectSpy, SpyObj } from 'src/testing/spy-obj';
 import { StorageService } from './storage.service';
 
-import { CardView, CardViewService } from './card-view.service';
+import { CardViewMode, CardViewService } from './card-view.service';
 
 describe('CardViewService', () => {
     let storageServiceSpy: SpyObj<StorageService>;
@@ -23,92 +23,88 @@ describe('CardViewService', () => {
         storageServiceSpy = injectSpy(StorageService);
     });
 
-    describe('cardView', () => {
-        it('with no stored card view should return default card view', () => {
+    describe('mode', () => {
+        it('with no stored mode should return default mode', () => {
             storageServiceSpy.read.mockReturnValue(undefined);
             const cardViewService = TestBed.inject(CardViewService);
 
-            const actual = cardViewService.cardView();
+            const actual = cardViewService.mode();
 
-            expect(actual).toEqual(CardViewService.defaultCardView);
+            expect(actual).toBe(CardViewService.defaultMode);
         });
 
-        it('with stored card view should return stored card view', () => {
-            const expected: CardView = { showDescription: true, showImage: false };
-            storageServiceSpy.read.mockReturnValue(expected);
+        it('with stored mode should return stored mode', () => {
+            storageServiceSpy.read.mockReturnValue('image');
             const cardViewService = TestBed.inject(CardViewService);
 
-            const actual = cardViewService.cardView();
+            const actual = cardViewService.mode();
 
-            expect(actual).toEqual(expected);
+            expect(actual).toBe('image');
         });
 
-        it('should validate stored card view before reading it', () => {
+        it('should validate stored mode before reading it', () => {
             storageServiceSpy.read.mockReturnValue(undefined);
             TestBed.inject(CardViewService);
             const isValid = storageServiceSpy.read.mock.calls[0][1];
 
             const actual = [
+                isValid('compact'),
+                isValid('description'),
+                isValid('image'),
+                isValid('descriptionAndImage'),
+                isValid('full'),
                 isValid({ showDescription: true, showImage: false }),
-                isValid({ showDescription: true }),
-                isValid({ showDescription: 'yes', showImage: false }),
                 isValid(null),
-                isValid(true),
             ];
 
             expect(storageServiceSpy.read.mock.calls[0][0]).toBe(CardViewService.storageKey);
-            expect(actual).toEqual([true, false, false, false, false]);
+            expect(actual).toEqual([true, true, true, true, false, false, false]);
         });
     });
 
-    describe('toggleDescription', () => {
-        it('should toggle showDescription and keep showImage', () => {
-            storageServiceSpy.read.mockReturnValue({ showDescription: false, showImage: true });
-            const cardViewService = TestBed.inject(CardViewService);
-            const expected: CardView = { showDescription: true, showImage: true };
+    describe('showDescription and showImage', () => {
+        const modes: { mode: CardViewMode; showDescription: boolean; showImage: boolean }[] = [
+            { mode: 'compact', showDescription: false, showImage: false },
+            { mode: 'description', showDescription: true, showImage: false },
+            { mode: 'image', showDescription: false, showImage: true },
+            { mode: 'descriptionAndImage', showDescription: true, showImage: true },
+        ];
 
-            cardViewService.toggleDescription();
-            const actual = cardViewService.cardView();
+        modes.forEach(({ mode, showDescription, showImage }) => {
+            it(`with mode "${mode}" should show description: ${showDescription}, image: ${showImage}`, () => {
+                storageServiceSpy.read.mockReturnValue(mode);
+                const cardViewService = TestBed.inject(CardViewService);
 
-            expect(actual).toEqual(expected);
-        });
+                const actual = {
+                    showDescription: cardViewService.showDescription(),
+                    showImage: cardViewService.showImage(),
+                };
 
-        it('should store toggled card view', () => {
-            storageServiceSpy.read.mockReturnValue(undefined);
-            const cardViewService = TestBed.inject(CardViewService);
-            const expected: CardView = { showDescription: true, showImage: false };
-
-            cardViewService.toggleDescription();
-
-            expect(storageServiceSpy.write).toHaveBeenCalledWith(
-                CardViewService.storageKey,
-                expected,
-            );
+                expect(actual).toEqual({ showDescription, showImage });
+            });
         });
     });
 
-    describe('toggleImage', () => {
-        it('should toggle showImage and keep showDescription', () => {
-            storageServiceSpy.read.mockReturnValue({ showDescription: true, showImage: true });
-            const cardViewService = TestBed.inject(CardViewService);
-            const expected: CardView = { showDescription: true, showImage: false };
-
-            cardViewService.toggleImage();
-            const actual = cardViewService.cardView();
-
-            expect(actual).toEqual(expected);
-        });
-
-        it('should store toggled card view', () => {
+    describe('select', () => {
+        it('should select given mode', () => {
             storageServiceSpy.read.mockReturnValue(undefined);
             const cardViewService = TestBed.inject(CardViewService);
-            const expected: CardView = { showDescription: false, showImage: true };
 
-            cardViewService.toggleImage();
+            cardViewService.select('description');
+            const actual = cardViewService.mode();
+
+            expect(actual).toBe('description');
+        });
+
+        it('should store selected mode', () => {
+            storageServiceSpy.read.mockReturnValue(undefined);
+            const cardViewService = TestBed.inject(CardViewService);
+
+            cardViewService.select('image');
 
             expect(storageServiceSpy.write).toHaveBeenCalledWith(
                 CardViewService.storageKey,
-                expected,
+                'image',
             );
         });
     });

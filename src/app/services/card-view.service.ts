@@ -1,20 +1,17 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { StorageService } from './storage.service';
 
-export interface CardView {
-    showDescription: boolean;
-    showImage: boolean;
-}
+export type CardViewMode = 'compact' | 'description' | 'image' | 'descriptionAndImage';
 
-function isCardView(value: unknown): value is CardView {
-    const cardView = value as Partial<CardView> | null;
+const cardViewModes: unknown[] = [
+    'compact',
+    'description',
+    'image',
+    'descriptionAndImage',
+] satisfies CardViewMode[];
 
-    return (
-        typeof cardView === 'object' &&
-        cardView !== null &&
-        typeof cardView.showDescription === 'boolean' &&
-        typeof cardView.showImage === 'boolean'
-    );
+function isCardViewMode(value: unknown): value is CardViewMode {
+    return cardViewModes.includes(value);
 }
 
 /** Holds which parts of a card the set shows besides name, types and cost. */
@@ -24,29 +21,24 @@ function isCardView(value: unknown): value is CardView {
 export class CardViewService {
     private storageService = inject(StorageService);
 
-    static readonly storageKey = 'cardView';
-    static readonly defaultCardView: CardView = {
-        showDescription: false,
-        showImage: false,
-    };
+    static readonly storageKey = 'cardViewMode';
+    static readonly defaultMode: CardViewMode = 'compact';
 
-    private readonly cardViewState = signal<CardView>(
-        this.storageService.read(CardViewService.storageKey, isCardView) ??
-            CardViewService.defaultCardView,
+    private readonly modeState = signal<CardViewMode>(
+        this.storageService.read(CardViewService.storageKey, isCardViewMode) ??
+            CardViewService.defaultMode,
     );
 
-    readonly cardView = this.cardViewState.asReadonly();
+    readonly mode = this.modeState.asReadonly();
+    readonly showDescription = computed(
+        () => this.mode() === 'description' || this.mode() === 'descriptionAndImage',
+    );
+    readonly showImage = computed(
+        () => this.mode() === 'image' || this.mode() === 'descriptionAndImage',
+    );
 
-    toggleDescription(): void {
-        this.update({ showDescription: !this.cardView().showDescription });
-    }
-
-    toggleImage(): void {
-        this.update({ showImage: !this.cardView().showImage });
-    }
-
-    private update(change: Partial<CardView>): void {
-        this.cardViewState.update((cardView: CardView) => ({ ...cardView, ...change }));
-        this.storageService.write(CardViewService.storageKey, this.cardView());
+    select(mode: CardViewMode): void {
+        this.modeState.set(mode);
+        this.storageService.write(CardViewService.storageKey, mode);
     }
 }

@@ -1,14 +1,26 @@
 <mat-menu xPosition="before">
-    @let cardView = cardViewService.cardView();
     <div class="menu-headline" i18n>Show</div>
     <button
         mat-menu-item
-        role="menuitemcheckbox"
-        [attr.aria-checked]="cardView.showDescription"
-        (click)="onToggleDescription($event)"
+        role="menuitemradio"
+        [attr.aria-checked]="isSelected('compact')"
+        (click)="onSelect('compact')"
     >
         <mat-icon>
-            @if (cardView.showDescription) {
+            @if (isSelected('compact')) {
+                check
+            }
+        </mat-icon>
+        <span i18n>Compact</span>
+    </button>
+    <button
+        mat-menu-item
+        role="menuitemradio"
+        [attr.aria-checked]="isSelected('description')"
+        (click)="onSelect('description')"
+    >
+        <mat-icon>
+            @if (isSelected('description')) {
                 check
             }
         </mat-icon>
@@ -16,15 +28,28 @@
     </button>
     <button
         mat-menu-item
-        role="menuitemcheckbox"
-        [attr.aria-checked]="cardView.showImage"
-        (click)="onToggleImage($event)"
+        role="menuitemradio"
+        [attr.aria-checked]="isSelected('image')"
+        (click)="onSelect('image')"
     >
         <mat-icon>
-            @if (cardView.showImage) {
+            @if (isSelected('image')) {
                 check
             }
         </mat-icon>
         <span i18n>Image</span>
+    </button>
+    <button
+        mat-menu-item
+        role="menuitemradio"
+        [attr.aria-checked]="isSelected('descriptionAndImage')"
+        (click)="onSelect('descriptionAndImage')"
+    >
+        <mat-icon>
+            @if (isSelected('descriptionAndImage')) {
+                check
+            }
+        </mat-icon>
+        <span i18n>Description and image</span>
     </button>
 </mat-menu>

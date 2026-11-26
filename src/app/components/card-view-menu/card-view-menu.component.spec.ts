@@ -3,7 +3,7 @@ import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatMenuHarness, MatMenuItemHarness } from '@angular/material/menu/testing';
 import { MatIconHarness } from '@angular/material/icon/testing';
-import { CardViewService } from 'src/app/services/card-view.service';
+import { CardViewMode, CardViewService } from 'src/app/services/card-view.service';
 import { injectSpy, SpyObj } from 'src/testing/spy-obj';
 import { CardViewMenuHostComponent } from 'src/testing/components/card-view-menu.host.component';
 
@@ -21,15 +21,14 @@ describe('CardViewMenuComponent', () => {
                 {
                     provide: CardViewService,
                     useValue: {
-                        toggleDescription: vi.fn(),
-                        toggleImage: vi.fn(),
+                        select: vi.fn(),
                     },
                 },
             ],
         });
 
         cardViewServiceSpy = injectSpy(CardViewService);
-        cardViewServiceSpy.cardView = signal(CardViewService.defaultCardView);
+        cardViewServiceSpy.mode = signal(CardViewService.defaultMode);
 
         fixture = TestBed.createComponent(CardViewMenuComponent);
         component = fixture.componentInstance;
@@ -41,19 +40,29 @@ describe('CardViewMenuComponent', () => {
         });
     });
 
-    describe('onToggleDescription', () => {
-        it('should toggle description', () => {
-            component.onToggleDescription(new MouseEvent('click'));
+    describe('isSelected', () => {
+        it('with given mode is the selected one should return true', () => {
+            cardViewServiceSpy.mode = signal<CardViewMode>('description');
 
-            expect(cardViewServiceSpy.toggleDescription).toHaveBeenCalled();
+            const actual = component.isSelected('description');
+
+            expect(actual).toBe(true);
+        });
+
+        it('with given mode differs from the selected one should return false', () => {
+            cardViewServiceSpy.mode = signal<CardViewMode>('description');
+
+            const actual = component.isSelected('descriptionAndImage');
+
+            expect(actual).toBe(false);
         });
     });
 
-    describe('onToggleImage', () => {
-        it('should toggle image', () => {
-            component.onToggleImage(new MouseEvent('click'));
+    describe('onSelect', () => {
+        it('should select given mode', () => {
+            component.onSelect('image');
 
-            expect(cardViewServiceSpy.toggleImage).toHaveBeenCalled();
+            expect(cardViewServiceSpy.select).toHaveBeenCalledWith('image');
         });
     });
 
@@ -68,6 +77,13 @@ describe('CardViewMenuComponent', () => {
             await matMenu.open();
         }
 
+        function getMenuItem(label: string): Promise<MatMenuItemHarness> {
+            // the text of an item starts with the ligature of its icon
+            return matMenu.getHarness(
+                MatMenuItemHarness.with({ text: new RegExp(`^(check)?\\s*${label}$`) }),
+            );
+        }
+
         it('should render menu that opens before its trigger', async () => {
             await initMenu();
 
@@ -76,104 +92,54 @@ describe('CardViewMenuComponent', () => {
             expect(actual).toBe('before');
         });
 
-        it('should render "Description" menu item which calls onToggleDescription() on click', async () => {
-            await initMenu();
-            const onToggleDescriptionSpy = vi
-                .spyOn(component, 'onToggleDescription')
-                .mockReturnValue(undefined);
+        const menuItems: { label: string; mode: CardViewMode; otherMode: CardViewMode }[] = [
+            { label: 'Compact', mode: 'compact', otherMode: 'image' },
+            { label: 'Description', mode: 'description', otherMode: 'compact' },
+            { label: 'Image', mode: 'image', otherMode: 'compact' },
+            { label: 'Description and image', mode: 'descriptionAndImage', otherMode: 'compact' },
+        ];
 
-            const matMenuItem = await matMenu.getHarness(
-                MatMenuItemHarness.with({ text: /Description$/ }),
-            );
-            await matMenuItem.click();
+        menuItems.forEach(({ label, mode, otherMode }) => {
+            it(`should render "${label}" menu item which selects its mode on click`, async () => {
+                await initMenu();
 
-            expect(onToggleDescriptionSpy).toHaveBeenCalled();
-        });
+                await (await getMenuItem(label)).click();
 
-        it('should keep menu open after click on "Description" menu item', async () => {
-            await initMenu();
+                expect(cardViewServiceSpy.select).toHaveBeenCalledWith(mode);
+            });
 
-            const matMenuItem = await matMenu.getHarness(
-                MatMenuItemHarness.with({ text: /Description$/ }),
-            );
-            await matMenuItem.click();
-            const actual = await matMenu.isOpen();
+            it(`should close menu after click on "${label}" menu item`, async () => {
+                await initMenu();
 
-            expect(actual).toBe(true);
-        });
+                await (await getMenuItem(label)).click();
+                const actual = await matMenu.isOpen();
 
-        it('with description is shown should render "Description" menu item with "check" icon', async () => {
-            cardViewServiceSpy.cardView = signal({ showDescription: true, showImage: false });
-            await initMenu();
+                expect(actual).toBe(false);
+            });
 
-            const matMenuItem = await matMenu.getHarness(
-                MatMenuItemHarness.with({ text: /Description$/ }),
-            );
-            const actual = await matMenuItem.getHarness(MatIconHarness);
+            it(`with "${label}" selected should render its menu item checked with "check" icon`, async () => {
+                cardViewServiceSpy.mode = signal(mode);
+                await initMenu();
 
-            expect(await actual.getName()).toBe('check');
-        });
+                const matMenuItem = await getMenuItem(label);
+                const actual = await (await matMenuItem.host()).getAttribute('aria-checked');
+                const icon = await matMenuItem.getHarness(MatIconHarness);
 
-        it('with description is hidden should render "Description" menu item with empty icon', async () => {
-            cardViewServiceSpy.cardView = signal({ showDescription: false, showImage: true });
-            await initMenu();
+                expect(actual).toBe('true');
+                expect(await icon.getName()).toBe('check');
+            });
 
-            const matMenuItem = await matMenu.getHarness(
-                MatMenuItemHarness.with({ text: /Description$/ }),
-            );
-            const actual = await matMenuItem.getHarness(MatIconHarness);
+            it(`with another mode selected should render "${label}" menu item unchecked with empty icon`, async () => {
+                cardViewServiceSpy.mode = signal(otherMode);
+                await initMenu();
 
-            expect(await actual.getName()).toBe('');
-        });
+                const matMenuItem = await getMenuItem(label);
+                const actual = await (await matMenuItem.host()).getAttribute('aria-checked');
+                const icon = await matMenuItem.getHarness(MatIconHarness);
 
-        it('should render "Image" menu item which calls onToggleImage() on click', async () => {
-            await initMenu();
-            const onToggleImageSpy = vi
-                .spyOn(component, 'onToggleImage')
-                .mockReturnValue(undefined);
-
-            const matMenuItem = await matMenu.getHarness(
-                MatMenuItemHarness.with({ text: /Image$/ }),
-            );
-            await matMenuItem.click();
-
-            expect(onToggleImageSpy).toHaveBeenCalled();
-        });
-
-        it('should keep menu open after click on "Image" menu item', async () => {
-            await initMenu();
-
-            const matMenuItem = await matMenu.getHarness(
-                MatMenuItemHarness.with({ text: /Image$/ }),
-            );
-            await matMenuItem.click();
-            const actual = await matMenu.isOpen();
-
-            expect(actual).toBe(true);
-        });
-
-        it('with image is shown should render "Image" menu item with "check" icon', async () => {
-            cardViewServiceSpy.cardView = signal({ showDescription: false, showImage: true });
-            await initMenu();
-
-            const matMenuItem = await matMenu.getHarness(
-                MatMenuItemHarness.with({ text: /Image$/ }),
-            );
-            const actual = await matMenuItem.getHarness(MatIconHarness);
-
-            expect(await actual.getName()).toBe('check');
-        });
-
-        it('with image is hidden should render "Image" menu item with empty icon', async () => {
-            cardViewServiceSpy.cardView = signal({ showDescription: true, showImage: false });
-            await initMenu();
-
-            const matMenuItem = await matMenu.getHarness(
-                MatMenuItemHarness.with({ text: /Image$/ }),
-            );
-            const actual = await matMenuItem.getHarness(MatIconHarness);
-
-            expect(await actual.getName()).toBe('');
+                expect(actual).toBe('false');
+                expect(await icon.getName()).toBe('');
+            });
         });
     });
 });
