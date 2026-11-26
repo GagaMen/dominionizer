@@ -26,7 +26,12 @@
     </mat-card-header>
     @if (showImage()) {
         <figure class="art" [style.color]="subtitleColor">
-            <div class="art-frame" [style.color]="titleColor">
+            <div
+                class="art-frame"
+                [class.landscape]="!card().isKingdomCard"
+                [class.loaded]="artState() === 'loaded'"
+                [style.color]="titleColor"
+            >
                 <mat-icon class="art-placeholder">image</mat-icon>
                 @if (artState() !== 'failed') {
                     <img
@@ -34,7 +39,6 @@
                         [alt]="card().name"
                         loading="lazy"
                         class="art-image"
-                        [class.loaded]="artState() === 'loaded'"
                         (load)="artState.set('loaded')"
                         (error)="artState.set('failed')"
                     />

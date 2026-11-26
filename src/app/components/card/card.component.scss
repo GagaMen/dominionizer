@@ -63,17 +63,6 @@
     margin: 0 16px 16px;
 }
 
-.art-frame {
-    align-items: center;
-    aspect-ratio: 300 / 209;
-    background: rgb(0 0 0 / 12%);
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
-    position: relative;
-}
-
 .art-placeholder {
     font-size: 48px;
     height: 48px;
@@ -89,9 +78,36 @@
     position: absolute;
     transition: opacity 200ms ease-in;
     width: 100%;
+}
 
+// reserves the typical art format while loading, special cards have landscape art
+.art-frame {
+    align-items: center;
+    aspect-ratio: 300 / 209;
+    background: rgb(0 0 0 / 12%);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+
+    &.landscape {
+        aspect-ratio: 300 / 125;
+    }
+
+    // a loaded image keeps its own format, nothing of the art is cut off
     &.loaded {
-        opacity: 1;
+        aspect-ratio: auto;
+
+        .art-placeholder {
+            display: none;
+        }
+
+        .art-image {
+            height: auto;
+            opacity: 1;
+            position: static;
+        }
     }
 }
 

@@ -625,22 +625,42 @@ describe('CardComponent', () => {
             expect(actual.query(By.css('.art-image')).properties['alt'], 'alt').toBe(card.name);
         });
 
-        it('with image is still loading should render image without "loaded" class', () => {
+        it('with image is still loading should render art frame without "loaded" class', () => {
             fixture.componentRef.setInput('showImage', true);
             fixture.detectChanges();
 
-            const actual = fixture.debugElement.query(By.css('.art-image')).classes['loaded'];
+            const actual = fixture.debugElement.query(By.css('.art-frame')).classes['loaded'];
 
             expect(actual).toBeFalsy();
         });
 
-        it('with image has loaded should render image with "loaded" class', () => {
+        it('with image has loaded should render art frame with "loaded" class', () => {
             fixture.componentRef.setInput('showImage', true);
             fixture.detectChanges();
 
             fixture.debugElement.query(By.css('.art-image')).triggerEventHandler('load');
             fixture.detectChanges();
-            const actual = fixture.debugElement.query(By.css('.art-image')).classes['loaded'];
+            const actual = fixture.debugElement.query(By.css('.art-frame')).classes['loaded'];
+
+            expect(actual).toBe(true);
+        });
+
+        it('with kingdom card should render art frame without "landscape" class', () => {
+            fixture.componentRef.setInput('card', dataFixture.createCard({ isKingdomCard: true }));
+            fixture.componentRef.setInput('showImage', true);
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('.art-frame')).classes['landscape'];
+
+            expect(actual).toBeFalsy();
+        });
+
+        it('with special card should render art frame with "landscape" class', () => {
+            fixture.componentRef.setInput('card', dataFixture.createCard({ isKingdomCard: false }));
+            fixture.componentRef.setInput('showImage', true);
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('.art-frame')).classes['landscape'];
 
             expect(actual).toBe(true);
         });
