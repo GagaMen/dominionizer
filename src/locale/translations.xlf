@@ -52,21 +52,35 @@
         <source>Show</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/card-view-menu/card-view-menu.component.html</context>
-          <context context-type="linenumber">3,4</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4046649033157042513" datatype="html">
+        <source>Compact</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/card-view-menu/card-view-menu.component.html</context>
+          <context context-type="linenumber">14,15</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4902817035128594900" datatype="html">
         <source>Description</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/card-view-menu/card-view-menu.component.html</context>
-          <context context-type="linenumber">15,16</context>
+          <context context-type="linenumber">27,28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3012906865384504293" datatype="html">
         <source>Image</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/card-view-menu/card-view-menu.component.html</context>
-          <context context-type="linenumber">28,29</context>
+          <context context-type="linenumber">40,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7370724102960040485" datatype="html">
+        <source>Description and image</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/card-view-menu/card-view-menu.component.html</context>
+          <context context-type="linenumber">53,54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5840329139502595680" datatype="html">
@@ -80,7 +94,7 @@
         <source>Illustrator: <x id="INTERPOLATION" equiv-text="{{ card().illustrator }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/card/card.component.html</context>
-          <context context-type="linenumber">44,45</context>
+          <context context-type="linenumber">48,49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5266628577504566448" datatype="html">
@@ -200,21 +214,21 @@
         <source>Card view</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5146398958364876914" datatype="html">
         <source>Sort</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8765036995455846667" datatype="html">
         <source>Shuffle set</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5729418620241283277" datatype="html">
