@@ -94,9 +94,9 @@ describe('CardViewMenuComponent', () => {
 
         const menuItems: { label: string; mode: CardViewMode; otherMode: CardViewMode }[] = [
             { label: 'Compact', mode: 'compact', otherMode: 'image' },
-            { label: 'Description', mode: 'description', otherMode: 'compact' },
-            { label: 'Image', mode: 'image', otherMode: 'compact' },
-            { label: 'Description and image', mode: 'descriptionAndImage', otherMode: 'compact' },
+            { label: 'With description', mode: 'description', otherMode: 'compact' },
+            { label: 'With image', mode: 'image', otherMode: 'compact' },
+            { label: 'Full', mode: 'descriptionAndImage', otherMode: 'compact' },
         ];
 
         menuItems.forEach(({ label, mode, otherMode }) => {
