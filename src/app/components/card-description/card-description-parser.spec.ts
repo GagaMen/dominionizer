@@ -370,9 +370,9 @@ describe('symbolFile', () => {
         expect(actual).toBe('Potion.png');
     });
 
-    it('with sun symbol should return null', () => {
+    it('with sun symbol should return sun file', () => {
         const actual = symbolFile(symbol({ symbol: 'sun' }));
 
-        expect(actual).toBeNull();
+        expect(actual).toBe('Sun.png');
     });
 });

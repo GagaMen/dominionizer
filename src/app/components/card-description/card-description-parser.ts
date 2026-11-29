@@ -68,10 +68,10 @@ const entities = new Map<string, string>([
 ]);
 
 /**
- * Returns the file in the card symbol folder that shows the given symbol, or null if there is
- * none. The coin and debt files carry their amount, like the cost icons in the card header.
+ * Returns the file in the card symbol folder that shows the given symbol. The coin and debt files
+ * carry their amount, like the cost icons in the card header.
  */
-export function symbolFile(symbol: DescriptionSymbol): string | null {
+export function symbolFile(symbol: DescriptionSymbol): string {
     const amount = /^\d+$/.test(symbol.amount) ? symbol.amount : '';
 
     switch (symbol.symbol) {
@@ -84,7 +84,7 @@ export function symbolFile(symbol: DescriptionSymbol): string | null {
         case 'potion':
             return 'Potion.png';
         case 'sun':
-            return null;
+            return 'Sun.png';
     }
 }
 

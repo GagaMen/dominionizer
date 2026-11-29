@@ -137,13 +137,17 @@ describe('CardDescriptionComponent', () => {
             expect(actual.alt).toBe('8 Debt');
         });
 
-        it('with sun symbol should render icon instead of image', () => {
+        it('with sun symbol should render image with sun as alternative text', () => {
             render('{{Sun}}');
 
-            const actual = fixture.debugElement.query(By.css('.symbol .mat-icon'));
+            const actual: HTMLImageElement = fixture.debugElement.query(
+                By.css('.symbol img'),
+            ).nativeElement;
 
-            expect(actual.nativeElement.textContent).toBe('wb_sunny');
-            expect(fixture.debugElement.query(By.css('.symbol img'))).toBeNull();
+            expect(actual.getAttribute('src')).toBe(
+                `${environment.entryPoint}/assets/card_symbols/Sun.png`,
+            );
+            expect(actual.alt).toBe('Sun');
         });
 
         it('with file should render image of card symbol folder', () => {

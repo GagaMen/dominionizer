@@ -16,7 +16,6 @@
                             <br />
                         }
                         @case ('symbol') {
-                            @let url = symbolUrl(inline);
                             <span
                                 class="symbol"
                                 [class.large]="inline.large"
@@ -26,13 +25,7 @@
                                 @if (prefix !== '') {
                                     <span>{{ prefix }}</span>
                                 }
-                                @if (url !== null) {
-                                    <img [src]="url" [alt]="symbolAlt(inline)" />
-                                } @else {
-                                    <mat-icon role="img" [attr.aria-label]="symbolAlt(inline)"
-                                        >wb_sunny</mat-icon
-                                    >
-                                }
+                                <img [src]="symbolUrl(inline)" [alt]="symbolAlt(inline)" />
                             </span>
                         }
                         @case ('file') {

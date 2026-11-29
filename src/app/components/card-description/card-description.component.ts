@@ -1,11 +1,9 @@
 import { Component, computed, input } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
 import { cardSymbolUrl } from 'src/app/utils/card-symbol-url';
 import { DescriptionSymbol, parseCardDescription, symbolFile } from './card-description-parser';
 
 @Component({
     selector: 'app-card-description',
-    imports: [MatIcon],
     templateUrl: './card-description.component.html',
     styleUrls: ['./card-description.component.scss'],
 })
@@ -14,10 +12,8 @@ export class CardDescriptionComponent {
 
     readonly blocks = computed(() => parseCardDescription(this.description()));
 
-    symbolUrl(symbol: DescriptionSymbol): string | null {
-        const file = symbolFile(symbol);
-
-        return file ? cardSymbolUrl(file) : null;
+    symbolUrl(symbol: DescriptionSymbol): string {
+        return cardSymbolUrl(symbolFile(symbol));
     }
 
     /** Returns the text in front of the symbol: the plus, and the amount of victory points. */
