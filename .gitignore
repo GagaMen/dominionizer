@@ -60,6 +60,9 @@ Thumbs.db
 # Local agent settings
 .claude/settings.local.json
 
+# Snapshots and console logs of browser checks through the Playwright MCP
+/.playwright-mcp/
+
 # Environment files
 tools/wiki-bot/.env
 
