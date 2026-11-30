@@ -5,13 +5,49 @@ import { Edition } from '../models/edition';
 import { CardTypeId } from '../models/card-type';
 import { CardService } from './card.service';
 import { Card } from '../models/card';
+import { EditionService } from './edition.service';
+import { StorageService } from './storage.service';
+
+const specialCardsCountKeys: string[] = [
+    'events',
+    'landmarks',
+    'projects',
+    'ways',
+    'traits',
+] satisfies (keyof SpecialCardsCount)[];
+
+function isEditionIds(value: unknown): value is string[] {
+    return Array.isArray(value) && value.every((id: unknown) => typeof id === 'string');
+}
+
+function isSpecialCardsCount(value: unknown): value is SpecialCardsCount {
+    if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+        return false;
+    }
+
+    const entries = Object.entries(value);
+
+    return (
+        entries.length === specialCardsCountKeys.length &&
+        entries.every(
+            ([key, count]: [string, unknown]) =>
+                specialCardsCountKeys.includes(key) &&
+                Number.isInteger(count) &&
+                Number(count) >= 0,
+        )
+    );
+}
 
 @Injectable({
     providedIn: 'root',
 })
 export class ConfigurationService {
     private cardService = inject(CardService);
+    private editionService = inject(EditionService);
+    private storageService = inject(StorageService);
 
+    static readonly editionIdsStorageKey = 'editionIds';
+    static readonly specialCardsCountStorageKey = 'specialCardsCount';
     static readonly defaultConfiguration: Configuration = {
         editions: [],
         specialCardsCount: {
@@ -24,16 +60,35 @@ export class ConfigurationService {
     };
 
     private readonly configurationState = signal<Configuration>({
-        ...ConfigurationService.defaultConfiguration,
+        editions: this.readStoredEditions(),
+        specialCardsCount:
+            this.storageService.read(
+                ConfigurationService.specialCardsCountStorageKey,
+                isSpecialCardsCount,
+            ) ?? ConfigurationService.defaultConfiguration.specialCardsCount,
     });
 
     readonly configuration = this.configurationState.asReadonly();
+
+    private readStoredEditions(): Edition[] {
+        const editionIds =
+            this.storageService.read(ConfigurationService.editionIdsStorageKey, isEditionIds) ?? [];
+
+        // ids of editions the current data no longer contains drop out here
+        return this.editionService.editions.filter((edition: Edition) =>
+            editionIds.includes(edition.id),
+        );
+    }
 
     updateEditions(editions: Edition[]): void {
         this.configurationState.update((configuration: Configuration) => ({
             ...configuration,
             editions,
         }));
+        this.storageService.write(
+            ConfigurationService.editionIdsStorageKey,
+            editions.map((edition: Edition) => edition.id),
+        );
     }
 
     updateSpecialCardsCount(count: SpecialCardsCount): void {
@@ -41,6 +96,7 @@ export class ConfigurationService {
             ...configuration,
             specialCardsCount: count,
         }));
+        this.storageService.write(ConfigurationService.specialCardsCountStorageKey, count);
     }
 
     isCardTypeAvailable(type: CardTypeId): boolean {
