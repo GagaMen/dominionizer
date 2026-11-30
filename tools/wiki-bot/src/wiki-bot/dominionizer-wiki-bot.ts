@@ -482,7 +482,7 @@ export class DominionizerWikiBot {
     }
 
     // The severity is decided here rather than by the validators themselves: whether a finding
-    // should block the weekly pull request is an orchestration concern, not a property of the
+    // should block the monthly pull request is an orchestration concern, not a property of the
     // underlying schema.
     private evaluateValidationResult(
         validationResult: ValidationResult,
