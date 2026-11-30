@@ -6,8 +6,15 @@ import { StorageService } from './storage.service';
 export type GroupingOption = 'without' | 'byExpansion';
 export type SortingOption = 'byName' | 'byCost';
 
-const groupingOptions: unknown[] = ['without', 'byExpansion'] satisfies GroupingOption[];
-const sortingOptions: unknown[] = ['byName', 'byCost'] satisfies SortingOption[];
+// records instead of arrays, so the compiler reports an option the union adds or drops
+const groupingOptions: unknown[] = Object.keys({
+    without: true,
+    byExpansion: true,
+} satisfies Record<GroupingOption, true>);
+const sortingOptions: unknown[] = Object.keys({
+    byName: true,
+    byCost: true,
+} satisfies Record<SortingOption, true>);
 
 function isGroupingOption(value: unknown): value is GroupingOption {
     return groupingOptions.includes(value);

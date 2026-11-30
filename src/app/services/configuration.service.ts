@@ -8,13 +8,16 @@ import { Card } from '../models/card';
 import { EditionService } from './edition.service';
 import { StorageService } from './storage.service';
 
-const specialCardsCountKeys: string[] = [
-    'events',
-    'landmarks',
-    'projects',
-    'ways',
-    'traits',
-] satisfies (keyof SpecialCardsCount)[];
+const defaultSpecialCardsCount: SpecialCardsCount = {
+    events: 0,
+    landmarks: 0,
+    projects: 0,
+    ways: 0,
+    traits: 0,
+};
+
+// derived from a typed object, so the compiler reports a key the interface adds or drops
+const specialCardsCountKeys: string[] = Object.keys(defaultSpecialCardsCount);
 
 function isEditionIds(value: unknown): value is string[] {
     return Array.isArray(value) && value.every((id: unknown) => typeof id === 'string');
@@ -50,13 +53,7 @@ export class ConfigurationService {
     static readonly specialCardsCountStorageKey = 'specialCardsCount';
     static readonly defaultConfiguration: Configuration = {
         editions: [],
-        specialCardsCount: {
-            events: 0,
-            landmarks: 0,
-            projects: 0,
-            ways: 0,
-            traits: 0,
-        },
+        specialCardsCount: defaultSpecialCardsCount,
     };
 
     private readonly configurationState = signal<Configuration>({

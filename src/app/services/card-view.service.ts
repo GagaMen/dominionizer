@@ -3,12 +3,13 @@ import { StorageService } from './storage.service';
 
 export type CardViewMode = 'compact' | 'description' | 'image' | 'descriptionAndImage';
 
-const cardViewModes: unknown[] = [
-    'compact',
-    'description',
-    'image',
-    'descriptionAndImage',
-] satisfies CardViewMode[];
+// a record instead of an array, so the compiler reports a mode the union adds or drops
+const cardViewModes: unknown[] = Object.keys({
+    compact: true,
+    description: true,
+    image: true,
+    descriptionAndImage: true,
+} satisfies Record<CardViewMode, true>);
 
 function isCardViewMode(value: unknown): value is CardViewMode {
     return cardViewModes.includes(value);
