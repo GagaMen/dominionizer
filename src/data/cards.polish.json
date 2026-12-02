@@ -420,7 +420,7 @@
     {
         "id": "321",
         "name": "Strażnica",
-        "description": "Dobieraj karty, aż będziesz miał ich&nbsp;6 na ręce.{{Divline}}Kiedy dodajesz kartę, możesz odkryć Strażnicę z ręki. Jeżeli to zrobisz, wyrzuć dodaną kartę na śmietnisko albo połóż ją na wierzchu swojej talii."
+        "description": "Dobieraj karty, aż będziesz miał ich&nbsp;6 na ręce.{{Divline}}Kiedy dodajesz kartę, możesz odkryć Strażnicę z ręki. Jeżeli to zrobisz, wyrzuć dodaną kartę na Śmietnisko albo połóż ją na wierzchu swojej talii."
     },
     {
         "id": "322",
@@ -431,7 +431,7 @@
     {
         "id": "324",
         "name": "Kamieniołom",
-        "description": "{{Cost|1|l}}{{Divline}}Kiedy ta karta znajduje się w grze, wszystkie karty Akcji kosztują o {{Cost|2}} mniej (ale nie mniej niż {{nowrap|{{Cost|0}}).}}"
+        "description": "{{Cost|1|l}}<p>W tej turze karty Akcji kosztują o {{Cost|2}} mniej."
     },
     {
         "id": "325",
@@ -471,7 +471,7 @@
     {
         "id": "332",
         "name": "Motłoch",
-        "description": "'''+3&nbsp;karty'''<p>Każdy z pozostałych graczy odkrywa 3&nbsp;wierzchnie karty ze swojej talii i odrzuca wszystkie odkryte karty Akcji i Skarbu. Resztę odkrytych kart odkłada w dowolnej kolejności z powrotem na wierzch swojej talii."
+        "description": "'''+3&nbsp;karty'''<p>Każdy z pozostałych graczy odkrywa 3 karty z wierzchu swojej talii i odrzuca wszystkie odkryte karty Akcji i Skarbu, a pozostałe odkłada z powrotem na wierzch swojej talii w dowolnej kolejności."
     },
     {
         "id": "333",
@@ -481,7 +481,7 @@
     {
         "id": "334",
         "name": "Składnica",
-        "description": "'''+2&nbsp;karty'''<p>Odrzuć dowolną liczbę kart z ręki. {{Costplus|1}} za każdą odrzuconą kartę. Każdy z pozostałych graczy może odrzucić 2&nbsp;karty. Jeśli to zrobi, dobiera kartę."
+        "description": "'''+2&nbsp;karty'''<p>Odrzuć dowolną liczbę kart, aby otrzymać {{Costplus|1}} za każdą z nich.<br>Każdy z pozostałych graczy może odrzucić 2 karty. Jeśli to zrobi, dobiera kartę."
     },
     {
         "id": "335",
@@ -496,7 +496,7 @@
     {
         "id": "337",
         "name": "Wielki targ",
-        "description": "'''+1&nbsp;karta'''<br>'''+1&nbsp;akcja'''<br>'''+1&nbsp;zakup'''<br>{{Costplus|2}}{{Divline}}Nie możesz kupić tej karty, jeżeli masz Miedziaka w grze."
+        "description": "'''+1&nbsp;karta'''<br>'''+1&nbsp;akcja'''<br>'''+1&nbsp;zakup'''<br>{{Costplus|2}}{{Divline}}Nie możesz kupić tej karty, jeśli masz kartę Miedziaków w grze."
     },
     {
         "id": "338",
@@ -521,7 +521,7 @@
     {
         "id": "342",
         "name": "Rada królewska",
-        "description": "Możesz wybrać kartę Akcji z ręki. Zagraj ją trzy razy."
+        "description": "Możesz wybrać kartę Akcji z ręki i zagrać ją trzykrotnie."
     },
     {
         "id": "343",
@@ -541,12 +541,12 @@
     {
         "id": "359",
         "name": "Farma",
-        "description": "'''+2&nbsp;akcje'''<p>Odkrywaj karty z wierzchu swojej talii, aż odkryjesz kartę Akcji lub Skarbu. Weź tę kartę na rękę i odrzuć pozostałe odkryte karty."
+        "description": "'''+&nbsp;2&nbsp;akcje'''<p>Odkrywaj karty z wierzchu swojej talii, aż odkryjesz kartę Akcji lub Skarbu. Weź tę kartę na rękę i odrzuć pozostałe odkryte karty."
     },
     {
         "id": "360",
         "name": "Banda Koniokradów",
-        "description": "'''+1&nbsp;Zakup'''<br>{{Costplus|3}}<p>'''Odrzuć 2 karty.'''{{divline}}Kiedy inny gracz zagrywa kartę ataku możesz odłożyć tę kartę z ręki. Jeśli to zrobisz, na początku swojej następnej kolejki +1&nbsp;karta i weź Bandę Koniokradów z powrotem na rękę."
+        "description": "'''+&nbsp;1&nbsp;Zakup'''<br>{{Costplus|3}}<p>'''Odrzuć 2&nbsp;karty.'''{{Divline}}Kiedy inny gracz zagrywa kartę ataku możesz odłożyć tę kartę z ręki. Jeśli to zrobisz, na początku swojej następnej kolejki +1&nbsp;karta i weź Bandę Koniokradów z powrotem na rękę."
     },
     {
         "id": "361",
@@ -561,7 +561,7 @@
     {
         "id": "385",
         "name": "Róg Obfitości",
-        "description": "{{Cost|0|l}}<p>Kiedy w fazie kupna zagrasz tę kartę, dodaj kartę o maksymalnym koszcie {{Cost|1}} za każdą twoją kartę w grze o innym tytule, wliczając też Róg Obfitości.<br>Jeśli dodasz kartę Zwycięstwa wyrzuć tę kartę na śmietnisko."
+        "description": "{{Cost|0|l}}<p>Kiedy w fazie kupna zagrasz tę kartę, dodaj kartę o maksymalnym koszcie {{Cost|1}} za każdą twoją kartę w grze o innym tytule, wliczając też Róg Obfitości. Jeśli dodasz kartę Zwycięstwa wyrzuć tę kartę na śmietnisko."
     },
     { "id": "386", "name": "Procesja", "description": "" },
     { "id": "389", "name": "Katakumby", "description": "" },
@@ -583,7 +583,7 @@
     {
         "id": "426",
         "name": "Zniwa",
-        "description": "Odkryj 4 wierzchnie karty ze swojej talii, a potem je odrzuć. {{Costplus|1}} za każdą odkrytą kartę o innym tytule."
+        "description": "Odkryj 4&nbsp;wierzchnie karty ze swojej talii, a potem je odrzuć. {{Costplus|1}} za każdą odkrytą kartę o innym tytule."
     },
     {
         "id": "427",
@@ -603,12 +603,12 @@
     {
         "id": "430",
         "name": "Młoda Wiedźma",
-        "description": "'''+2&nbsp;Karty'''<p>Odrzuć 2&nbsp;karty. Każdy z pozostałych graczy może odkryć kartę Zguby ze swojej ręki. Jeśli tego nie zrobi dodaje Klątwę.{{divline}}Faza Przygotowania: dodaj do zasobów jeden dodatkowy stos kart królestwa o koszcie {{Cost|2}} lub {{Cost|3}}. Karty z tego stosu to karty Zguby."
+        "description": "'''+2&nbsp;Karty'''<p>Odrzuć 2&nbsp;karty. Każdy z pozostałych graczy może odkryć kartę Zguby ze swojej ręki. Jeśli tego nie zrobi dodaje Klątwę.{{Divline}}Faza Przygotowania: dodaj do zasobów jeden dodatkowy stos kart królestwa o koszcie {{Cost|2}} lub {{Cost|3}}. Karty z tego stosu to karty Zguby."
     },
     {
         "id": "432",
         "name": "Worek Złota",
-        "description": "'''+1&nbsp;Akcja'''<p>Dodaj Złocisza. Połóż go na wierzchu swojej talii.<p>''(Ta karta nie należy do Zapasów)''"
+        "description": "'''+&nbsp;1&nbsp;Akcja'''<p>Dodaj Złocisza. Połóż go na wierzchu swojej talii.<p>''(Ta karta nie należy do Zapasów)''"
     },
     {
         "id": "433",
@@ -618,12 +618,12 @@
     {
         "id": "434",
         "name": "Korowód",
-        "description": "'''+2&nbsp;Karty'''<p>Dodaj Posiadłość. Każdy pozostałych graczy dodaje Klątwę i odrzuca karty, aż będzie miał ich 3 na ręcę.<p>''(Ta karta nie należy do zapasów)''"
+        "description": "'''+&nbsp;2&nbsp;Karty'''<p>Dodaj Posiadłość. Każdy pozostałych graczy dodaje Klątwę i odrzuca karty, aż będzie miał ich 3 na ręcę.<p>''(Ta karta nie należy do zapasów)''"
     },
     {
         "id": "435",
         "name": "Księżniczka",
-        "description": "'''+1&nbsp;Zakup'''{{divline}}Póki ta karta jest w grze karty kosztują {{Cost|2}} mniej, ale nie mniej niż {{Cost|0}}.<p>''(Ta karta nie należy do zapasów)''"
+        "description": "'''+1&nbsp;Zakup'''{{Divline}}Póki ta karta jest w grze karty kosztują {{Cost|2}} mniej, ale nie mniej niż {{Cost|0}}.<p>''(Ta karta nie należy do zapasów)''"
     },
     {
         "id": "436",
@@ -1424,11 +1424,11 @@
     { "id": "3509", "name": "Dworzanie", "description": "" },
     { "id": "3510", "name": "Patrol", "description": "" },
     { "id": "3511", "name": "Podmiana", "description": "" },
-    { "id": "5088", "name": "Bard", "description": "" },
+    { "id": "5088", "name": "Bard", "description": "{{Costplus|2}}<p>Otrzymaj Łaskę." },
     {
         "id": "5163",
         "name": "Diablik",
-        "description": "'''+2 karty'''<p>Możesz zagrać z ręki kartę Akcji, której kopii nie masz w grze.<p>''(Ta karta nie należy do Zasobów.)''"
+        "description": "'''+2&nbsp;karty'''<p>Możesz zagrać z ręki kartę Akcji, której kopii nie masz w grze.<p>''(Ta karta nie należy do Zasobów.)''"
     },
     {
         "id": "5164",
@@ -1440,7 +1440,11 @@
         "name": "Diabelski warsztat",
         "description": "Jeśli liczba kart, które dodałeś w tej turze, wynosi:<p>2 lub więcej: dodaj Diablika;<br>1: dodaj kartę kosztującą do {{Cost|4}};<br>0: dodaj Złoto."
     },
-    { "id": "5167", "name": "Miasto duchów", "description": "" },
+    {
+        "id": "5167",
+        "name": "Miasto duchów",
+        "description": "Na początku twojej następnej tury: '''+1&nbsp;karta''' i '''+1&nbsp;akcja'''.{{divline}}Tę kartę dodaje się na rękę (a nie na stos kart odrzuconych)."
+    },
     {
         "id": "5173",
         "name": "Krypta",
@@ -1454,7 +1458,7 @@
     {
         "id": "5195",
         "name": "Pasterz",
-        "description": "'''+1&nbsp;akcja'''<p>Odrzuć dowolną liczbę kart Zwycięstwa odkrywając je. '''+2&nbsp;karty''' za każdą z nich. {{HeirloomBanner|Pastwisko|Pamiątki}}"
+        "description": "'''+1&nbsp;akcja'''<p>Odrzuć dowolną liczbę kart Zwycięstwa odkrywając je. '''+2&nbsp;karty''' za każdą z nich.{{HeirloomBanner|Pastwisko|Pamiątki}}"
     },
     {
         "id": "5196",
@@ -1487,16 +1491,16 @@
         "name": "Bożek",
         "description": "{{Cost|2|l}}<p>Jeśli masz w grze nieparzystą liczbę Bożków (włącznie z tym), otrzymaj Łaskę. W przeciwnym razie każdy z pozostałych graczy dodaje Klątwę."
     },
-    { "id": "5226", "name": "Dar morza", "description": "'''+1 karta'''" },
+    { "id": "5226", "name": "Dar morza", "description": "'''+1&nbsp;karta'''" },
     {
         "id": "5230",
         "name": "Druid",
-        "description": "'''+1&nbsp;zakup'''<p>Otrzymaj jedną z odłożonych na bok Łask (pozostaw ją na miejscu).{{divline}}Przygotowanie: odłóż na bok (awersem do góry) 3 Łaski z wierzchu stosu."
+        "description": "'''+1&nbsp;zakup'''<p>Otrzymaj jedną z odłożonych na bok Łask (pozostaw ją na miejscu).{{divline}}Przygotowanie: odłóż na bok (awersem do góry) 3&nbsp;Łaski z wierzchu stosu."
     },
     {
         "id": "5231",
         "name": "Błogosławiona wioska",
-        "description": "'''+1 karta'''<br>'''+2 akcje'''{{Divline}}Kiedy dodajesz tę kartę, weź Łaskę. Otrzymaj ją teraz lub na początku swojej następnej tury."
+        "description": "'''+1&nbsp;karta'''<br>'''+2&nbsp;akcje'''{{Divline}}Kiedy dodajesz tę kartę, weź Łaskę. Otrzymaj ją teraz lub na początku swojej następnej tury."
     },
     {
         "id": "5232",
@@ -1537,12 +1541,12 @@
     {
         "id": "5262",
         "name": "Dar rzeki",
-        "description": "'''+1 karta''' na koniec tej tury.<p>''(Zatrzymaj tę Łaskę do fazy porządków.)''"
+        "description": "'''+1&nbsp;karta''' na koniec tej tury.<p>''(Zatrzymaj tę Łaskę do fazy porządków.)''"
     },
     {
         "id": "5263",
         "name": "Dar lasu",
-        "description": "'''+1 zakup'''<br>{{Costplus|1}}<p>''(Zatrzymaj tę Łaskę do fazy porządków.)''"
+        "description": "'''+1&nbsp;zakup'''<br>{{Costplus|1}}<p>''(Zatrzymaj tę Łaskę do fazy porządków.)''"
     },
     {
         "id": "5264",
@@ -1583,7 +1587,7 @@
     {
         "id": "5297",
         "name": "Nieurodzaj",
-        "description": "Odkryj 3 karty z wierzchu swojej talii. Odrzuć karty Akcji. Resztę wtasuj do swojej talii."
+        "description": "Odkryj 3&nbsp;karty z wierzchu swojej talii. Odrzuć karty Akcji. Resztę wtasuj do swojej talii."
     },
     {
         "id": "5298",
@@ -1645,12 +1649,12 @@
     {
         "id": "5320",
         "name": "Zasadzka",
-        "description": "'''+1 zakup'''<p>Każdy z pozostałych graczy otrzymuje następny Urok.{{Divline}}Kiedy dodajesz tę kartę, dodaj Złoto."
+        "description": "'''+1&nbsp;zakup'''<p>Każdy z pozostałych graczy otrzymuje następny Urok.{{Divline}}Kiedy dodajesz tę kartę, dodaj Złoto."
     },
     {
         "id": "5321",
         "name": "Przeklęta wioska",
-        "description": "'''+2&nbsp;akcje'''<p>Dobieraj karty, aż będziesz miał ich 6 na ręce.{{Divline}}Kiedy dodajesz tę kartę, otrzymujesz Urok."
+        "description": "'''+2&nbsp;akcje'''<p>Dobieraj karty, aż będziesz miał ich 6&nbsp;na ręce.{{Divline}}Kiedy dodajesz tę kartę, otrzymujesz Urok."
     },
     {
         "id": "5322",
@@ -1685,7 +1689,7 @@
     {
         "id": "5341",
         "name": "Nekromanta",
-        "description": "Wybierz ze Śmietniska leżącą awersem do góry kartę Akcji, niebędącą kartą Następstwa. Odwróć ją awersem do dołu na czas trwania bieżącej tury i zagraj, pozostawiając ją na Śmietnisku.{{Divline}}Przygotowanie: umieść na Śmietnisku 3 karty Zombie."
+        "description": "Wybierz ze Śmietniska leżącą awersem do góry kartę Akcji, niebędącą kartą Następstwa. Odwróć ją awersem do dołu na czas trwania bieżącej tury i zagraj, pozostawiając ją na Śmietnisku.{{Divline}}Przygotowanie: umieść na Śmietnisku 3&nbsp;karty Zombie."
     },
     {
         "id": "5352",
@@ -1710,7 +1714,7 @@
     {
         "id": "5414",
         "name": "Odmieniec",
-        "description": "Wyrzuć tę kartę na Śmietnisko. Dodaj kopię karty, którą masz w grze.{{divline}}W rozgrywkach z tą kartą, ilekroć dodajesz kartę kosztującą {{Cost|3}} lub więcej, możesz wymienić ją na Odmieńca."
+        "description": "Wyrzuć tę kartę na Śmietnisko. Dodaj kopię karty, którą masz w grze.{{Divline}}W rozgrywkach z tą kartą, ilekroć dodajesz kartę kosztującą {{Cost|3}} lub więcej, możesz wymienić ją na Odmieńca."
     },
     {
         "id": "5415",
@@ -1725,9 +1729,9 @@
     {
         "id": "5430",
         "name": "Tropiciel",
-        "description": "{{Costplus|1}}<p>Otrzymaj Łaskę. Ilekroć w tej turze dodasz kartę, moższ ją odłożyć na wierzch swojej talii.{{HeirloomBanner|Mieszek|Pamiątka}}"
+        "description": "{{Costplus|1}}<p>Otrzymaj Łaskę.<p>Ilekroć w tej turze dodasz kartę, moższ ją odłożyć na wierzch swojej talii.{{HeirloomBanner|Mieszek|Pamiątka}}"
     },
-    { "id": "5431", "name": "Mieszek", "description": "{{Cost|1|l}}<p>'''+1&nbsp;zakup'''" },
+    { "id": "5431", "name": "Mieszek", "description": "{{Cost|1|l}}<br>'''+1&nbsp;zakup'''" },
     {
         "id": "5446",
         "name": "Nocny stróż",
@@ -1736,7 +1740,7 @@
     {
         "id": "5447",
         "name": "Sekretna Jaskinia",
-        "description": "'''+1&nbsp;karta'''<br>'''+1&nbsp;akcja'''<p>Możesz odrzucić 3 karty. Jeśli to zrobiłeś, na początku twojej następnej tury: {{Costplus|3}}. {{HeirloomBanner|Magiczna lampa|Pamiątki}}"
+        "description": "'''+1&nbsp;karta'''<br>'''+1&nbsp;akcja'''<p>Możesz odrzucić 3&nbsp;karty. Jeśli to zrobiłeś, na początku twojej następnej tury: {{Costplus|3}}. {{HeirloomBanner|Magiczna lampa|Pamiątki}}"
     },
     {
         "id": "5448",
@@ -1746,7 +1750,7 @@
     {
         "id": "5449",
         "name": "Święty gaj",
-        "description": "'''+1 zakup'''<br>{{Costplus|3}}<p>Otrzymaj Łaskę.<br>Jeśli nie daje ona {{Costplus|1}}, każdy z pozostałych graczy także może ją otrzymać."
+        "description": "'''+1&nbsp;zakup'''<br>{{Costplus|3}}<p>Otrzymaj Łaskę. Jeśli nie daje ona {{Costplus|1}}, każdy z pozostałych graczy także może ją otrzymać."
     },
     {
         "id": "5450",
@@ -1763,7 +1767,11 @@
         "name": "Grzeszny przybytek",
         "description": "Na początku twojej następnej tury: '''+2&nbsp;karty'''.{{Divline}}Tę kartę dodaje się na rękę (a nie na stos kart odrzuconych)."
     },
-    { "id": "5453", "name": "Tragiczny bohater", "description": "" },
+    {
+        "id": "5453",
+        "name": "Tragiczny bohater",
+        "description": "'''+3&nbsp;karty'''<br>'''+1&nbsp;zakup'''<p>Jeśli masz na ręce co najmniej 8 kart (po dobraniu), wyrzuć tę kartę na Śmietnisko i dodaj kartę Skarbu."
+    },
     { "id": "5454", "name": "Podwójnie nieszczęśliwy", "description": "{{VP|-4|l}}" },
     {
         "id": "6112",

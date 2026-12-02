@@ -503,7 +503,7 @@
     {
         "id": "353",
         "name": "Osada",
-        "description": "'''+&nbsp;1&nbsp;karta'''<br>'''+&nbsp;1&nbsp;akce'''<p>Můžeš odložit kartu.<br>Pokud tak učiníš +1&nbsp;akce.<br>Můžeš odložit kartu.<br>Pokud tak učiníš +1&nbsp;nákup."
+        "description": "'''+&nbsp;1&nbsp;karta'''<br>'''+&nbsp;1&nbsp;akce'''<p>Můžeš odložit kartu. Pokud tak učiníš +1&nbsp;akce.<br>Můžeš odložit kartu. Pokud tak učiníš +1&nbsp;nákup."
     },
     {
         "id": "358",
@@ -518,7 +518,7 @@
     {
         "id": "360",
         "name": "Koňští handlíři",
-        "description": "'''+&nbsp;1&nbsp;nákup'''<br>{{Costplus|3}}<p>'''Odlož 2&nbsp;karty'''{{divline}}Když jiný hráč zahraje kartu útoku, můžeš tuto kartu ze své ruky položit stranou. Pokud to uděláš, pak na začátku svého dalšího tahu +1&nbsp;karta a vrať si tuto kartu do ruky."
+        "description": "'''+&nbsp;1&nbsp;nákup'''<br>{{Costplus|3}}<p>'''Odlož 2&nbsp;karty'''{{Divline}}Když jiný hráč zahraje kartu útoku, můžeš tuto kartu ze své ruky položit stranou. Pokud to uděláš, pak na začátku svého dalšího tahu +1&nbsp;karta a vrať si tuto kartu do ruky."
     },
     {
         "id": "361",
@@ -718,7 +718,7 @@
     {
         "id": "426",
         "name": "Sklizeň",
-        "description": "Ukaž 4 vrchní karty svého dobíracího balíčku a odlož je. {{Costplus|1}} za každou odlišně pojmenovanou ukázanou kartu."
+        "description": "Ukaž 4&nbsp;vrchní karty svého dobíracího balíčku a odlož je. {{Costplus|1}} za každou odlišně pojmenovanou ukázanou kartu."
     },
     {
         "id": "427",
@@ -733,7 +733,7 @@
     {
         "id": "429",
         "name": "Turnaj",
-        "description": "'''+&nbsp;1&nbsp;akce'''<p>Každý hráč může z ruky ukázat provincii. Pokud to uděláš, odlož ji a vezmi si odměnu (z balíčku karet odměn) nebo vévodství. Získanou kartu polož na dobírací balíček. Pokud provincii neukáže nikdo kromě tebe:<br>+1 karta, {{Costplus|1}}"
+        "description": "'''+&nbsp;1&nbsp;akce'''<p>Každý hráč může z ruky ukázat provincii. Pokud to uděláš, odlož ji a vezmi si odměnu (z balíčku karet odměn) nebo vévodství. Získanou kartu polož na dobírací balíček. Pokud provincii neukáže nikdo kromě tebe: +1&nbsp;karta, {{Costplus|1}}"
     },
     {
         "id": "430",
@@ -758,7 +758,7 @@
     {
         "id": "435",
         "name": "Princezna",
-        "description": "'''+&nbsp;1&nbsp;nákup'''{{divline}}Když je tato karta ve hře, všechny karty stojí o {{Cost|2}} méně, ale ne méně než {{Cost|0}}.<p>''(Tato karta není součástí společné zásoby karet)''"
+        "description": "'''+&nbsp;1&nbsp;nákup'''{{Divline}}Když je tato karta ve hře, všechny karty stojí o {{Cost|2}} méně, ale ne méně než {{Cost|0}}.<p>''(Tato karta není součástí společné zásoby karet)''"
     },
     {
         "id": "436",

@@ -5508,7 +5508,7 @@
     {
         "id": "5431",
         "name": "Pouch",
-        "description": "{{Cost|1|l}}<p>'''+1&nbsp;Buy'''",
+        "description": "{{Cost|1|l}}<br>'''+1&nbsp;Buy'''",
         "image": "PouchArt.jpg",
         "illustrator": "Martin Hoffmann",
         "wikiUrl": "http://wiki.dominionstrategy.com/index.php/Pouch",
