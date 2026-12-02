@@ -584,22 +584,22 @@
     {
         "id": "353",
         "name": "Hameau",
-        "description": "'''+1&nbsp;Carte'''<br>'''+1&nbsp;Action'''<p>Vous pouvez défausser une carte pour '''+1&nbsp;Action'''. Vous pouvez défausser une carte pour '''+1&nbsp;Achat'''."
+        "description": "'''+1&nbsp;Carte'''<br>'''+1&nbsp;Action'''<p>Vous pouvez défausser une carte pour '''+1&nbsp;Action'''.<br>Vous pouvez défausser une carte pour '''+1&nbsp;Achat'''."
     },
     {
         "id": "358",
         "name": "Ménagerie",
-        "description": "'''+1&nbsp;Action'''<p>Dévoilez votre main. Si les cartes dévoilées ont toutes des noms différents, '''+3&nbsp;Cartes'''. Sinon: '''+1&nbsp;Carte'''."
+        "description": "'''+1&nbsp;Action'''<p>Dévoilez votre main. Si les cartes dévoilées ont toutes des noms différents, '''+3&nbsp;Cartes'''. Sinon, '''+1&nbsp;Carte.'''"
     },
     {
         "id": "359",
         "name": "Village agricole",
-        "description": "'''+2&nbsp;Actions'''<p>Dévoilez des cartes de votre pioche jusqu'à dévoiler une carte Trésor ou Action. Prenez en main cette carte et défaussez les autrez."
+        "description": "'''+2&nbsp;Actions'''<p>Dévoilez des cartes de votre pioche jusqu'à dévoiler une carte Trésor ou Action. Prenez en main cette carte et défaussez les autres."
     },
     {
         "id": "360",
         "name": "Maquignons",
-        "description": "'''+1&nbsp;Achat'''<br>{{Costplus|3}}<p>Défaussez deux cartes.{{divline}}Quand un adversaire joue une carte Attaque, vous pouvez d'abord mettre de côté cette carte de votre main. Dans ce cas, au début de votre prochain tour, '''+1&nbsp;Carte''' et reprenez en main cette carte."
+        "description": "'''+1&nbsp;Achat'''<br>{{Costplus|3}}<p>Défaussez deux cartes.{{Divline}}Quand un adversaire joue une carte Attaque, vous pouvez d'abord mettre de côté cette carte de votre main. Dans ce cas, au début de votre prochain tour, '''+1&nbsp;Carte''' et reprenez en main cette carte."
     },
     {
         "id": "361",
@@ -614,7 +614,7 @@
     {
         "id": "385",
         "name": "Corne d'abondance",
-        "description": "Recevez une carte coûtant jusqu'à {{Cost|1}} par carte en jeu de nom différent (y compris cette carte). Si la carte reçue est une carte Victoire, écartez cette carte."
+        "description": "{{Cost|0|m}}<p>Recevez une carte coûtant jusqu'à {{Cost|1}} par carte en jeu de nom différent (y compris cette carte). Si la carte reçue est une carte Victoire, écartez cette carte."
     },
     {
         "id": "386",
@@ -799,7 +799,7 @@
     {
         "id": "426",
         "name": "Récolte",
-        "description": "Dévoilez les 4 premières cartes de votre pioche, puis défaussez-les. {{Costplus|1}} par cartre dévoilée de nom différent."
+        "description": "Dévoilez les 4&nbsp;premières cartes de votre pioche, puis défaussez-les. {{Costplus|1}} par cartre dévoilée de nom différent."
     },
     {
         "id": "427",
@@ -823,7 +823,7 @@
     },
     {
         "id": "432",
-        "name": "Sac d'or",
+        "name": "Sac d'Or",
         "description": "'''+1&nbsp;Action'''<p>Recevez un Or sur votre pioche.<p>''(Ne fait pas partie de la réserve.)''"
     },
     {
@@ -1033,12 +1033,12 @@
     {
         "id": "1318",
         "name": "Médecin",
-        "description": "Nommez une carte. Dévoilez les 3 premières cartes de votre pioche. Écartez celles dont le nom correspond, et remettez les autres sur votre pioche {{Divline}} Surpaiement : pour chaque {{Cost}} surpayé, consultez la carte du haut de votre pioche; écartez-la, défaussez-la, ou replacez-la."
+        "description": "Nommez une carte. Dévoilez les 3 premières cartes de votre pioche. Écartez celles dont le nom correspond, et remettez les autres sur votre pioche{{Divline}}Surpaiement : pour chaque {{Cost}} surpayé, consultez la carte du haut de votre pioche; écartez-la, défaussez-la, ou replacez-la"
     },
     {
         "id": "1319",
         "name": "Boulanger",
-        "description": "'''+1&nbsp;Carte'''<br>'''+1&nbsp;Action'''<br>'''+1&nbsp;Coffre'''{{divline}}Mise en place : pour tous les joueurs, '''+1&nbsp;Coffre'''."
+        "description": "'''+1&nbsp;Carte'''<br>'''+1&nbsp;Action'''<br>'''+1&nbsp;Coffres'''{{Divline}}Mise en place&nbsp;: pour tous les joueurs, '''+1&nbsp;Coffres'''."
     },
     {
         "id": "1320",
@@ -1048,12 +1048,12 @@
     {
         "id": "1321",
         "name": "Boucher",
-        "description": "'''+2&nbsp;Coffres'''<p>Vous pouvez écarter une carte de votre main pour recevoir une carte coûtant jusqu'à {{cost|1}} de plus par Coffres dépensé."
+        "description": "'''+2&nbsp;Coffres'''<p>Vous pouvez écarter une carte de votre main pour recevoir une carte coûtant jusqu'à {{Cost|1}} de plus par Coffres dépensé."
     },
     {
         "id": "1327",
         "name": "Héraut",
-        "description": "'''+1&nbsp;Carte'''<br>'''+1&nbsp;Action'''{{Divline}}Dévoilez la carte du haut de votre pioche. Si c'est une Action, jouez-la. Surpaiement : pour chaque {{Cost}} surpayé, consultez votre défausse et placez-en une carte sur votre pioche."
+        "description": "'''+1&nbsp;Carte'''<br>'''+1&nbsp;Action'''{{Divline}}Dévoilez la carte du haut de votre pioche. Si c'est une Action, jouez-la.<p>Surpaiement : pour chaque {{Cost}} surpayé, consultez votre défausse et placez-en une carte sur votre pioche."
     },
     {
         "id": "1330",
@@ -1068,7 +1068,7 @@
     {
         "id": "1332",
         "name": "Chef-d'œuvre",
-        "description": "{{Cost|1|l}} {{Divline}} Surpaiement : Pour chaque {{Cost|1}} surpayé, recevez un Argent."
+        "description": "{{Cost|1|l}}{{Divline}}Surpaiement&nbsp;: Pour chaque {{Cost|1}} surpayé, recevez un Argent."
     },
     {
         "id": "1333",
@@ -1832,12 +1832,12 @@
     {
         "id": "5166",
         "name": "Atelier du diable",
-        "description": "Si le nombre de cartes que vous avez reçue(s) à ce tour est&nbsp;:<p>'''2+''': recevez un Farfadet de sa pile&nbsp;;<br>'''1''': recevez une carte coûtant jusqu'à {{nowrap|{{Cost|4}} ;}}<br>'''0''': recevez un Or."
+        "description": "Si le nombre de cartes que vous avez reçue(s) à ce tour est&nbsp;:<br>2+: recevez un Farfadet de sa pile&nbsp;;<br>1: recevez une carte coûtant jusqu'à {{Cost|4}}&nbsp;;<br>0: recevez un Or."
     },
     {
         "id": "5167",
         "name": "Ville fantôme",
-        "description": "Au début de votre prochain tour&nbsp;: '''+1&nbsp;Carte''' et '''+1&nbsp;Action.'''{{Divline}}Cette carte est reçue en main (et non dans la défausse)."
+        "description": "Au début de votre prochain tour&nbsp;: '''+1&nbsp;Carte''' et '''+1&nbsp;Action'''.{{Divline}}Cette carte est reçue en main (et non dans la défausse)."
     },
     {
         "id": "5173",
@@ -1852,17 +1852,17 @@
     {
         "id": "5194",
         "name": "Cimetière",
-        "description": "{{VP|2|l}}{{Divline}}<p>Quand vous recevez cette carte, écartez jusqu'à 4&nbsp;cartes de votre main.{{HeirloomBanner|Miroir hanté|Patrimoine}}"
+        "description": "{{VP|2|l}}{{Divline}}<p>Quand vous recevez cette carte, écartez jusqu'à 4&nbsp;cartes de votre main.<p>''(Patrimoine&nbsp;: Miroir hanté)''"
     },
     {
         "id": "5195",
         "name": "Berger",
-        "description": "'''+1&nbsp;Action'''<p>Défaussez en les dévoilant autant de cartes Victoire que souhaité. '''+2&nbsp;Cartes''' par carte défaussée.{{HeirloomBanner|Pâturage|Patrimoine}}"
+        "description": "'''+1&nbsp;Action'''<p>Défaussez en les dévoilant autant de cartes Victoire que souhaité. '''+2&nbsp;Cartes''' par carte défaussée.<p>''(Patrimoine&nbsp;: Pâturage)''"
     },
     {
         "id": "5196",
         "name": "Pooka",
-        "description": "Vous pouvez écarter une carte Trésor de votre main autre qu'un Or maudit pour '''+4&nbsp;Cartes'''.{{HeirloomBanner|Or maudit|Patrimoine}}"
+        "description": "Vous pouvez écarter une carte Trésor de votre main autre qu'un Or maudit pour '''+4&nbsp;Cartes'''.<p>''(Patrimoine&nbsp;: Or maudit)''"
     },
     {
         "id": "5198",
@@ -1898,7 +1898,7 @@
     {
         "id": "5230",
         "name": "Druide",
-        "description": "'''+1&nbsp;Achat'''<p>Appliquez une des trois Aubaines mises de côté (laissez-la en place).{{Divline}}Mise en place&nbsp;: mettez de coté face visible les 3 premières Aubaines."
+        "description": "'''+1&nbsp;Achat'''<p>Appliquez une des trois Aubaines mises de côté (laissez-la en place).{{Divline}}Mise en place&nbsp;: mettez de coté face visible les 3&nbsp;premières Aubaines."
     },
     {
         "id": "5231",
@@ -1913,7 +1913,7 @@
     {
         "id": "5238",
         "name": "Benêt",
-        "description": "Si vous n'avez pas Perdu dans les bois, prenez-le, prenez 3&nbsp;Aubaines et appliquez-les dans l'ordre de votre choix.{{HeirloomBanner|Porte-bonheur|Patrimoine}}"
+        "description": "Si vous n'avez pas Perdu dans les bois, prenez-le, prenez 3&nbsp;Aubaines, et appliquez-les dans l'ordre de votre choix.<p>''(Patrimoine&nbsp;: Porte-bonheur)''"
     },
     {
         "id": "5256",
@@ -1990,7 +1990,7 @@
     {
         "id": "5297",
         "name": "Famine",
-        "description": "Consultez les 3 premières cartes de votre pioche. Défaussez les cartes Action. Mélangez le reste dans votre pioche."
+        "description": "Consultez les 3&nbsp;premières cartes de votre pioche. Défaussez les cartes Action. Mélangez le reste dans votre pioche."
     },
     {
         "id": "5298",
@@ -2078,7 +2078,7 @@
     {
         "id": "5337",
         "name": "Pixie",
-        "description": "'''+1&nbsp;Carte'''<br>'''+1&nbsp;Action'''<p>Défaussez la prochaine Aubaine. Vous pouvez écarter cette carte pour appliquer deux fois cette Aubaine.{{HeirloomBanner|Chèvre|Patrimoine}}"
+        "description": "'''+1&nbsp;Carte'''<br>'''+1&nbsp;Action'''<p>Défaussez la prochaine Aubaine. Vous pouvez écarter cette carte pour appliquer deux fois cette Aubaine.<p>''(Patrimoine&nbsp;: Chèvre)''"
     },
     {
         "id": "5338",
@@ -2128,9 +2128,9 @@
     {
         "id": "5430",
         "name": "Traqueur",
-        "description": "{{Costplus|1}}<p>À ce tour, quand vous recevez une carte, vous pouvez la placer sur votre pioche. Appliquez une Aubaine.{{HeirloomBanner|Pochette|Patrimoine}}"
+        "description": "{{Costplus|1}}<p>À ce tour, quand vous recevez une carte, vous pouvez la placer sur votre pioche. Appliquez une Aubaine.<p>''(Patrimoine&nbsp;: Pochette)''"
     },
-    { "id": "5431", "name": "Pochette", "description": "{{Cost|1|l}}<p>'''+1&nbsp;Achat'''" },
+    { "id": "5431", "name": "Pochette", "description": "{{Cost|1|l}}<br>'''+1&nbsp;Achat'''" },
     {
         "id": "5446",
         "name": "Veilleur de nuit",
@@ -2139,7 +2139,7 @@
     {
         "id": "5447",
         "name": "Grotte secrète",
-        "description": "'''+1&nbsp;Carte'''<br>'''+1&nbsp;Action'''<p>Vous pouvez défausser 3&nbsp;cartes. Dans ce cas, au début de votre prochain tour, {{Costplus|3}}.{{HeirloomBanner|Lampe magique|Patrimoine}}"
+        "description": "'''+1&nbsp;Carte'''<br>'''+1&nbsp;Action'''<p>Vous pouvez défausser 3&nbsp;cartes. Dans ce cas, au début de votre prochain tour, {{Costplus|3}}.<p>''(Patrimoine&nbsp;: Lampe magique)''"
     },
     {
         "id": "5448",
@@ -3635,7 +3635,7 @@
     {
         "id": "10864",
         "name": "Carnaval",
-        "description": "Dévoilez les 4 premières cartes de votre pioche. Prenez en main une carte de chaque nom différent dévoilé et défaussez les autres."
+        "description": "Dévoilez les 4&nbsp;premières cartes de votre pioche. Prenez en main une carte de chaque nom différent dévoilé et défaussez les autres."
     },
     {
         "id": "10866",
@@ -3645,12 +3645,12 @@
     {
         "id": "10867",
         "name": "Maréchal-ferrant",
-        "description": "'''+1&nbsp;Carte'''<br>'''+1&nbsp;Action'''<br> '''+1&nbsp;Achat'''{{divline}}Surpaiement: '''+1&nbsp;Carte''' à la fin de ce tour par {{Cost|1}} surpayé."
+        "description": "'''+1&nbsp;Carte'''<br>'''+1&nbsp;Action'''<br> '''+1&nbsp;Achat'''{{Divline}}Surpaiement: '''+1&nbsp;Carte''' à la fin de ce tour par {{Cost|1}} surpayé."
     },
     {
         "id": "10868",
         "name": "Passeur",
-        "description": "'''+2&nbsp;Cartes'''<br>'''+1&nbsp;Action'''<p>Défaussez une carte.{{Divline}}Mise en place : choisissez une pile de cartes Royaume non utilisées coûtant {{Cost|3}} or {{Cost|4}}. Recevez-en un exemplaire lorsque recevez un Passeur."
+        "description": "'''+2&nbsp;Cartes'''<br>'''+1&nbsp;Action'''<p>Défaussez une carte.{{Divline}}Mise en place&nbsp;: choisissez une pile de cartes Royaume non utilisées coûtant {{Cost|3}} or {{Cost|4}}. Recevez-en un exemplaire lorsque recevez un Passeur."
     },
     {
         "id": "10869",
@@ -3670,7 +3670,7 @@
     {
         "id": "10872",
         "name": "Échoppe",
-        "description": "'''+1&nbsp;Carte'''<br>{{costplus|1}}<p>Vous pouvez jouer depuis votre main une carte Action dont vous n'avez pas d'exemplaire en jeu."
+        "description": "'''+1&nbsp;Carte'''<br>{{Costplus|1}}<p>Vous pouvez jouer depuis votre main une carte Action dont vous n'avez pas d'exemplaire en jeu."
     },
     {
         "id": "10875",
@@ -3680,7 +3680,7 @@
     {
         "id": "10876",
         "name": "Coursier",
-        "description": "Choisissez deux options différents&nbsp;: '''+2&nbsp;Cartes'''; '''+2&nbsp;Actions'''; {{Costplus|2}}; recevez 4 Argents.<p>''(Ne fait pas partie de la Réserve.)''"
+        "description": "Choisissez deux options différents&nbsp;: '''+2&nbsp;Cartes'''; '''+2&nbsp;Actions'''; {{Costplus|2}}; recevez 4&nbsp;Argents.<p>''(Ne fait pas partie de la Réserve.)''"
     },
     {
         "id": "10877",

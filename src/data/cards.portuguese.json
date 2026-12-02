@@ -2,7 +2,7 @@
     {
         "id": "16",
         "name": "Adega",
-        "description": "'''+1&nbsp;Ação'''<p>Descarte qualquer número de cartas. +1&nbsp;Carta por carta descartada."
+        "description": "'''+1&nbsp;Ação'''<p>Descarte qualquer número de cartas.<br>+1&nbsp;Carta por carta descartada."
     },
     { "id": "17", "name": "Capela", "description": "Jogue no Lixo até 4&nbsp;cartas de sua mão." },
     {

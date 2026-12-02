@@ -2,7 +2,7 @@
     {
         "id": "16",
         "name": "Pivniţă",
-        "description": "'''+1&nbsp;acţiune'''<p>Decarteazâ oricâte cărţi vrei. Tragi câte o carte pentru fiecare carte decartatâ."
+        "description": "'''+1&nbsp;acţiune'''<p>Decarteazâ oricâte cărţi vrei.<br>Tragi câte o carte pentru fiecare carte decartatâ."
     },
     { "id": "17", "name": "Capela", "description": "" },
     { "id": "18", "name": "Șanț", "description": "" },

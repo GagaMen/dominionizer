@@ -427,7 +427,7 @@
     {
         "id": "138",
         "name": "Alijo",
-        "description": "{{Cost|2|l}}{{divline}}Al barajar, puedes colocar esta carta en cualquier posicion de tu mazo."
+        "description": "{{Cost|2|l}}{{Divline}}Al barajar, puedes colocar esta carta en cualquier posicion de tu mazo."
     },
     {
         "id": "155",
@@ -488,7 +488,6 @@
     { "id": "360", "name": "Tratantes de Caballos", "description": "" },
     { "id": "361", "name": "Reconstrucción", "description": "" },
     { "id": "362", "name": "Recinto Ferial", "description": "" },
-    { "id": "385", "name": "Cornucopia", "description": "" },
     {
         "id": "386",
         "name": "Procesión",
@@ -665,6 +664,7 @@
         "name": "Juglar",
         "description": "'''+1&nbsp;Carta'''<br>'''+2&nbsp;Acción'''<p>Revela las 3 cartas superiores de tu mazo.<br>Devuelve las cartas de Acción encima del mazo en el orden que desees y descarta el resto."
     },
+    { "id": "426", "name": "Cosecha", "description": "" },
     { "id": "427", "name": "Cacería", "description": "" },
     { "id": "428", "name": "Bufón", "description": "" },
     { "id": "429", "name": "Torneo", "description": "" },

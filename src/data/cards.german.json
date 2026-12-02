@@ -130,7 +130,7 @@
     },
     {
         "id": "74",
-        "name": "Grosse Halle",
+        "name": "Große Halle",
         "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''{{Divline}}{{VP|1|l}}"
     },
     {
@@ -498,7 +498,7 @@
     {
         "id": "322",
         "name": "Bischof",
-        "description": "{{Costplus|1}}<br>{{VP|'''+1'''}}<p>Entsorge eine deiner Handkarten. {{VP|'''+1'''}} pro {{Cost|2}}, die jene kostet (abgerundet). Jeder Mitspieler darf eine Karte aus seiner Hand entsorgen."
+        "description": "{{Costplus|1}}<br>{{VP|'''+1'''}}<p>Entsorge eine deiner Handkarten. {{VP|'''+1'''}} pro {{Cost|2}}, die sie kostet (abgerundet). Jeder Mitspieler darf eine Karte aus seiner Hand entsorgen."
     },
     { "id": "323", "name": "Denkmal", "description": "{{Costplus|2}}<br>{{VP|'''+1'''}}" },
     {
@@ -519,7 +519,7 @@
     {
         "id": "327",
         "name": "Stadt",
-        "description": "'''+1&nbsp;Karte'''<br>'''+2&nbsp;Aktionen'''<p>Wenn 1&nbsp;oder mehr Vorratsstapel leer sind: '''+1&nbsp;Karte'''. Wenn 2&nbsp;oder mehr Vorratsstapel leer sind: zusätzlich '''+1&nbsp;Kauf''' und {{Costplus|1}}."
+        "description": "'''+1&nbsp;Karte'''<br>'''+2&nbsp;Aktionen'''<p>Wenn 1&nbsp;oder mehr Vorratsstapel leer sind: '''+1&nbsp;Karte'''.<br>Wenn 2&nbsp;oder mehr Vorratsstapel leer sind: zusätzlich '''+1&nbsp;Kauf''' und {{Costplus|1}}."
     },
     {
         "id": "328",
@@ -604,22 +604,22 @@
     {
         "id": "353",
         "name": "Weiler",
-        "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''<p>Du darfst eine deiner Handkarten {{nowrap|für: '''+1&nbsp;Aktion'''}} ablegen. Du darfst eine deiner Handkarten {{nowrap|für: '''+1&nbsp;Kauf'''}} ablegen."
+        "description": "'''+&nbsp;1&nbsp;Karte'''<br>'''+&nbsp;1&nbsp;Aktion'''<p>Du darfst eine deiner Handkarten für: '''+&nbsp;1&nbsp;Aktion''' ablegen.<br>Du darfst eine deiner Handkarten für: '''+&nbsp;1&nbsp;Kauf''' ablegen."
     },
     {
         "id": "358",
         "name": "Menagerie",
-        "description": "'''+1&nbsp;Aktion'''<p>Decke deine Handkarten auf. Haben diese alle unterschiedliche Namen: '''+3&nbsp;Karten'''<br>Ansonsten: '''+1&nbsp;Karte'''"
+        "description": "'''+&nbsp;1&nbsp;Aktion'''<p>Decke deine Handkarten auf. Haben diese alle unterschiedliche Namen: '''+&nbsp;3&nbsp;Karten'''<br>Ansonsten: '''+&nbsp;1&nbsp;Karte'''"
     },
     {
         "id": "359",
         "name": "Bauerndorf",
-        "description": "'''+2&nbsp;Aktionen'''<p>Decke Karten von deinem Nachziehstapel auf, bis du eine Geld- oder Aktionskarte aufgedeckt hast. Nimm jene Karte auf die Hand und lege den Rest ab."
+        "description": "'''+&nbsp;2&nbsp;Aktionen'''<p>Decke Karten von deinem Nachziehstapel auf, bis du eine Geld- oder Aktionskarte aufgedeckt hast. Nimm jene Karte auf die Hand und lege den Rest ab."
     },
     {
         "id": "360",
         "name": "Pferdehändler",
-        "description": "'''+1&nbsp;Kauf'''<br>{{Costplus|3}}<p>Lege 2&nbsp;deiner Handkarten ab.{{divline}}Wenn ein Mitspieler eine Angriffskarte ausspielt, darfst du zuerst diese Karte aus deiner Hand zur Seite legen. Wenn du das tust, zu Beginn deines nächsten Zuges: '''+1&nbsp;Karte''' und nimm diese Karte wieder auf deine Hand."
+        "description": "'''+&nbsp;1&nbsp;Kauf'''<br>{{Costplus|3}}<p>Lege 2&nbsp;deiner Handkarten ab.{{Divline}}Wenn ein Mitspieler eine Angriffskarte ausspielt, darfst du zuerst diese Karte aus deiner Hand zur Seite legen. Wenn du das tust, zu Beginn deines nächsten Zuges: '''+&nbsp;1&nbsp;Karte''' und nimm diese Karte wieder auf deine Hand."
     },
     {
         "id": "361",
@@ -629,12 +629,12 @@
     {
         "id": "362",
         "name": "Festplatz",
-        "description": "Wert {{VP|2}} für je 5&nbsp;Karten mit unterschiedlichen Namen im eigenen Kartensatz (abgerundet)."
+        "description": "Wert {{VP|2}} pro 5&nbsp;Karten mit unterschiedlichen Namen im eigenen Kartensatz (abgerundet)."
     },
     {
         "id": "385",
         "name": "Füllhorn",
-        "description": "Wenn du diese Karte ausspielst, nimm eine Karte, die maximal {{Cost|1}} pro Karte mit unter&shy;schied&shy;lichem Namen, die du im Spiel hast, kostet (inklusive dieser Karte). Wenn sie eine Punktekarte ist, entsorge diese Karte (das Füllhorn)."
+        "description": "Wenn du diese Karte ausspielst, nimm eine Karte, die maximal {{Cost|1}} pro Karte mit unterschiedlichem Namen, die du im Spiel hast, kostet (inklusive dieser Karte). Wenn sie eine Punktekarte ist, entsorge diese Karte (das Füllhorn)."
     },
     {
         "id": "386",
@@ -824,7 +824,7 @@
     {
         "id": "427",
         "name": "Treibjagd",
-        "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''<p>Decke deine Handkarten auf. Decke Karten von deinem Nachziehstapel auf, bis du eine Karte aufdeckst, von der du keine gleiche auf deiner Hand hast. Nimm jene Karte auf deine Hand und lege den Rest ab."
+        "description": "'''+&nbsp;1&nbsp;Karte'''<br>'''+&nbsp;1&nbsp;Aktion'''<p>Decke deine Handkarten auf. Decke Karten von deinem Nachziehstapel auf, bis du eine Karte aufdeckst, von der du keine gleiche auf deiner Hand hast. Nimm jene Karte auf deine Hand und lege den Rest ab."
     },
     {
         "id": "428",
@@ -834,7 +834,7 @@
     {
         "id": "429",
         "name": "Turnier",
-        "description": "'''+1&nbsp;Aktion'''<p>Jeder Spieler darf eine Provinz aus seiner Hand aufdecken. Wenn du das tust: Lege deine Provinz ab, nimm eine beliebige Preiskarte (vom Preis-Stapel) oder ein Herzogtum und lege die genommene Karte auf deinen Nachziehstapel. Wenn kein Mitspieler eine Provinz aufgedeckt hat: '''+1&nbsp;Karte''' und {{Costplus|1}}."
+        "description": "'''+&nbsp;1&nbsp;Aktion'''<p>Jeder Spieler darf eine Provinz aus seiner Hand aufdecken. Wenn du das tust: Lege deine Provinz ab, nimm eine beliebige Preiskarte (vom Preis-Stapel) oder ein Herzogtum und lege die genommene Karte auf deinen Nachziehstapel. Wenn kein Mitspieler eine Provinz aufgedeckt hat: '''+&nbsp;1&nbsp;Karte''' und {{Costplus|1}}."
     },
     {
         "id": "430",
@@ -844,27 +844,27 @@
     {
         "id": "432",
         "name": "Ein Sack voll Gold",
-        "description": "'''+1&nbsp;Aktion'''<p>Nimm ein Gold und lege es auf deinen Nachziehstapel.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
+        "description": "'''+&nbsp;1&nbsp;Aktion'''<p>Nimm ein Gold und lege es auf deinen Nachziehstapel.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
     },
     {
         "id": "433",
         "name": "Diadem",
-        "description": "{{Cost|2|l}}<p>Wenn du diese Karte ausspielst, {{Costplus|1}} pro nicht genutzter Aktion (Aktion, nicht Aktionskarte) in diesem Zug.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
+        "description": "{{Cost|2|m}}<p>Wenn du diese Karte ausspielst, {{Costplus|1}} pro nicht genutzter Aktion (Aktion, nicht Aktionskarte) in diesem Zug.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
     },
     {
         "id": "434",
         "name": "Gefolge",
-        "description": "'''+2&nbsp;Karten'''<p>Nimm ein Anwesen. Jeder Mitspieler nimmt einen Fluch und legt alle bis auf 3&nbsp;Handkarten ab.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
+        "description": "'''+&nbsp;2&nbsp;Karten'''<p>Nimm ein Anwesen. Jeder Mitspieler nimmt einen Fluch und legt alle bis auf 3&nbsp;Handkarten ab.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
     },
     {
         "id": "435",
         "name": "Prinzessin",
-        "description": "'''+1&nbsp;Kauf'''{{divline}}Solange diese Karte im Spiel ist, kosten alle Karten {{Cost|2}} weniger, aber nie weniger als {{Cost|0}}.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
+        "description": "'''+&nbsp1&nbsp;Kauf'''{{Divline}}Solange diese Karte im Spiel ist, kosten alle Karten {{Cost|2}} weniger, aber nie weniger als {{Cost|0}}.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
     },
     {
         "id": "436",
         "name": "Streitross",
-        "description": "Wähle zwei verschiedene: '''+2&nbsp;Karten''' oder '''+2&nbsp;Aktionen''' oder {{Costplus|2}} oder nimm 4&nbsp;Silber und lege deinen Nachziehstapel auf deinen Ablagestapel.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
+        "description": "Wähle zwei verschiedene: '''+&nbsp;2&nbsp;Karten''' oder '''+&nbsp;2&nbsp;Aktionen''' oder {{Costplus|2}} oder nimm 4&nbsp;Silber und lege deinen Nachziehstapel auf deinen Ablagestapel.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
     },
     { "id": "517", "name": "Kupfer", "description": "{{Cost|1|l}}" },
     { "id": "525", "name": "Anwesen", "description": "{{VP|1|l}}" },
@@ -981,7 +981,7 @@
     },
     {
         "id": "611",
-        "name": "Seidenstrasse",
+        "name": "Seidenstraße",
         "description": "Wert {{VP|'''1'''}} für je 4&nbsp;Punktekarten im eigenen Kartensatz (abgerundet)."
     },
     {
@@ -1016,7 +1016,7 @@
     },
     {
         "id": "618",
-        "name": "Fernstrasse",
+        "name": "Fernstraße",
         "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''{{divline}}Während diese Karte im Spiel ist, kosten alle Karten {{Cost|1}} weniger, aber nie weniger als {{Cost|0}}."
     },
     {
@@ -1057,12 +1057,12 @@
     {
         "id": "1318",
         "name": "Arzt",
-        "description": "Nenne eine Karte. Decke die obersten 3&nbsp;Karten deines Nachzieh&shy;stapels auf. Entsorge die &Uuml;berein&shy;stimmungen und lege den Rest in beliebiger Reihenfolge zur&uuml;ck.{{divline}}Wenn du diese Karte kaufst, darfst du &uuml;berzahlen. Pro {{Cost|1}}, das du &uuml;berzahlst, sieh die oberste Karte deines Nachzieh&shy;stapels an. Entsorge sie, lege sie ab oder zur&uuml;ck."
+        "description": "Nenne eine Karte. Decke die obersten 3&nbsp;Karten deines Nachziehstapels auf. Entsorge die Übereinstimmungen und lege den Rest in beliebiger Reihenfolge zurück.{{Divline}}Wenn du diese Karte kaufst, darfst du überzahlen. Pro {{Cost|1}}, das du überzahlst, sieh die oberste Karte deines Nachziehstapels an. Entsorge sie, lege sie ab oder zurück."
     },
     {
         "id": "1319",
         "name": "Bäcker",
-        "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''<br>'''+1&nbsp;Taler'''{{divline}}Spielvorbereitung: Jeder Spieler erhält '''+1&nbsp;Taler'''."
+        "description": "'''+&nbsp;1&nbsp;Karte'''<br>'''+&nbsp;1&nbsp;Aktion'''<br>'''+&nbsp;1&nbsp;Taler'''{{Divline}}Spielvorbereitung: Jeder Spieler erhält '''+1&nbsp;Taler'''."
     },
     {
         "id": "1320",
@@ -1072,17 +1072,17 @@
     {
         "id": "1321",
         "name": "Metzger",
-        "description": "'''+2&nbsp;Taler'''<p>Du darfst eine deiner Handkarten entsorgen. Wenn du das tust: Entferne beliebig viele Marker von deiner Taler-Karte und nimm eine Karte, die maximal so viel kostet wie die entsorgte Karte plus {{Coin|1}} pro entferntem Marker."
+        "description": "'''+&nbsp;2&nbsp;Taler'''<p>Du darfst eine deiner Handkarten entsorgen. Wenn du das tust: Entferne beliebig viele Marker von deiner Taler-Karte und nimm eine Karte, die maximal so viel kostet wie die entsorgte Karte plus {{Cost|1}} pro entferntem Marker."
     },
     {
         "id": "1327",
         "name": "Herold",
-        "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''<p>Decke die oberste Karte deines Nachziehstapels auf. Ist es eine Aktionskarte, spiele sie aus.{{divline}}Wenn du diese Karte kaufst, darfst &uuml;berzahlen. Pro {{Cost|1}}, das du &uuml;berzahlst, sieh deinen Ablagestapel durch und lege eine Karte daraus auf deinen Nachziehstapel."
+        "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''<p>Decke die oberste Karte deines Nachziehstapels auf. Ist es eine Aktionskarte, spiele sie aus.{{Divline}}Wenn du diese Karte kaufst, darfst überzahlen. Pro {{Cost|1}}, das du überzahlst, sieh deinen Ablagestapel durch und lege eine Karte daraus auf deinen Nachziehstapel."
     },
     {
         "id": "1330",
         "name": "Leuchtenmacher",
-        "description": "'''+1&nbsp;Aktion'''<br>'''+1&nbsp;Kauf'''<p>Nimm eine Münze."
+        "description": "'''+&nbsp;1&nbsp;Aktion'''<br>'''+&nbsp;1&nbsp;Kauf'''<br>'''+&nbsp;1&nbsp;Taler'''"
     },
     {
         "id": "1331",
@@ -1092,27 +1092,27 @@
     {
         "id": "1332",
         "name": "Meisterstück",
-        "description": "{{Cost|1|l}}{{Divline}}&Uuml;berzahlen: Nimm ein Silber pro überzahltem {{nowrap|{{Cost|1}}.}}"
+        "description": "{{Cost|1|l}}{{Divline}}Wenn du diese Karte kaufst, darfst du überzahlen. Pro {{Cost|1}}, das du überzahlst, nimm ein Silber."
     },
     {
         "id": "1333",
         "name": "Berater",
-        "description": "'''+1&nbsp;Aktion'''<p>Decke die obersten 3 Karten deines Nachziehstapels auf. Dein linker Mitspieler wählt eine davon, die du ablegst. Nimm den Rest auf deine Hand."
+        "description": "'''+&nbsp;1&nbsp;Aktion'''<p>Decke die obersten 3&nbsp;Karten deines Nachziehstapels auf. Dein linker Mitspieler wählt eine davon, die du ablegst. Nimm den Rest auf deine Hand."
     },
     {
         "id": "1334",
         "name": "Platz",
-        "description": "'''+1&nbsp;Karte'''<br>'''+2&nbsp;Aktionen'''<p>Du darfst eine Geldkarte für '''+1&nbsp;Taler''' ablegen."
+        "description": "'''+&nbsp;1&nbsp;Karte'''<br>'''+&nbsp;2&nbsp;Aktionen'''<p>Du darfst eine Geldkarte für '''+1&nbsp;Taler''' ablegen."
     },
     {
         "id": "1335",
         "name": "Steuereintreiber",
-        "description": "Du darfst eine Geldkarte aus deiner Hand entsorgen. Jeder Mitspieler mit 5&nbsp;oder mehr Karten auf der Hand legt eine gleiche Karte ab (oder deckt auf, dass er das nicht kann). Nimm eine Geldkarte, die bis zu {{Cost|3}} mehr kostet als jene Karte und lege sie auf deinen Nachziehstapel."
+        "description": "Du darfst eine Geldkarte aus deiner Hand entsorgen. Jeder Mitspieler mit 5&nbsp;oder mehr Handkarten legt eine gleiche Karte ab (oder deckt auf, dass er das nicht kann). Nimm eine Geldkarte, die bis zu {{Cost|3}} mehr kostet als jene Karte und lege sie auf deinen Nachziehstapel."
     },
     {
         "id": "1336",
         "name": "Kaufmannsgilde",
-        "description": "'''+1&nbsp;Kauf'''<br>{{Costplus|1}}{{Divline}}Während diese Karte im Spiel ist: Wenn du eine Karte kaufst, '''+1&nbsp;Taler'''."
+        "description": "'''+&nbsp;1&nbsp;Kauf'''<br>{{Costplus|1}}{{Divline}}Während diese Karte im Spiel ist: Wenn du eine Karte kaufst, '''+1&nbsp;Taler'''."
     },
     {
         "id": "1337",
@@ -1865,12 +1865,12 @@
     {
         "id": "5167",
         "name": "Geisterstadt",
-        "description": "Zu Beginn deines nächsten Zuges: '''+1&nbsp;Karte''' und '''+1&nbsp;Aktion'''{{Divline}}Diese Karte wird auf die Hand genommen (anstatt auf den Ablagestapel)."
+        "description": "Zu Beginn deines nächsten Zuges: '''+&nbsp;1&nbsp;Karte''' und '''+&nbsp;1&nbsp;Aktion'''.{{Divline}}Diese Karte wird auf die Hand genommen (anstatt auf den Ablagestapel)."
     },
     {
         "id": "5173",
         "name": "Krypta",
-        "description": "Lege beliebig viele Geldkarten, die du im Spiel hast, verdeckt zur Seite (unter diese Karte). Solange sich dort Karten befinden: Nimm zu Beginn deiner nächsten Züge jeweils 1 davon auf die Hand."
+        "description": "Lege beliebig viele Geldkarten, die du im Spiel hast, verdeckt zur Seite (unter diese Karte). Solange sich dort Karten befinden: Nimm zu Beginn deiner nächsten Züge jeweils 1&nbsp;davon auf die Hand."
     },
     {
         "id": "5175",
@@ -1880,22 +1880,22 @@
     {
         "id": "5194",
         "name": "Friedhof",
-        "description": "{{VP|2|l}}{{Divline}}<p>Wenn du diese Karte nimmst, entsorge bis zu 4&nbsp;Handkarten.{{HeirloomBanner|Zauberspiegel|Erbst&uuml;ck}}"
+        "description": "{{VP|2|l}}{{Divline}}<p>Wenn du diese Karte nimmst, entsorge bis zu 4&nbsp;Handkarten.{{HeirloomBanner|Zauberspiegel|Erbstück}}"
     },
     {
         "id": "5195",
         "name": "Schäferin",
-        "description": "'''+1&nbsp;Aktion'''<p>Lege beliebig viele Punktekarten aus der Hand ab, decke sie dabei auf. '''+2&nbsp;Karten''' pro abgelegter Karte.{{HeirloomBanner|Weideland|Erbst&uuml;ck}}"
+        "description": "'''+&nbsp;1&nbsp;Aktion'''<p>Lege beliebig viele Punktekarten aus der Hand ab, decke sie dabei auf. '''+&nbsp;2&nbsp;Karten''' pro abgelegter Karte.{{HeirloomBanner|Weideland|Erbstück}}"
     },
     {
         "id": "5196",
         "name": "Puka",
-        "description": "Du darfst eine Geldkarte aus deiner Hand, au&szlig;er Verfluchtes Gold, entsorgen. Wenn du das tust: '''+4&nbsp;Karten'''.{{HeirloomBanner|Verfluchtes Gold|Erbst&uuml;ck}}"
+        "description": "Du darfst eine Geldkarte aus deiner Hand, außer Verfluchtes Gold, entsorgen. Wenn du das tust: '''+&nbsp;4&nbsp;Karten'''.{{HeirloomBanner|Verfluchtes Gold|Erbstück}}"
     },
     {
         "id": "5198",
         "name": "Getreuer Hund",
-        "description": "'''+2&nbsp;Karten'''{{Divline}}Wenn du diese Karte außerhalb der Aufräumphase ablegst, darfst du sie zur Seite legen und sie am Ende des Zuges auf die Hand nehmen."
+        "description": "'''+&nbsp;2&nbsp;Karten'''{{Divline}}Wenn du diese Karte außerhalb der Aufräumphase ablegst, darfst du sie zur Seite legen und sie am Ende des Zuges auf die Hand nehmen."
     },
     {
         "id": "5199",
@@ -1926,12 +1926,12 @@
     {
         "id": "5230",
         "name": "Druidin",
-        "description": "'''+1&nbsp;Kauf'''<p>Empfange eine der zur Seite gelegten Gaben (lasse sie dort liegen).{{divline}}Spielvorbereitung: Lege die obersten 3&nbsp;Gaben aufgedeckt zur Seite."
+        "description": "'''+&nbsp;1&nbsp;Kauf'''<p>Empfange eine der zur Seite gelegten Gaben (lasse sie dort liegen).{{Divline}}Spielvorbereitung: Lege die obersten 3&nbsp;Gaben aufgedeckt zur Seite."
     },
     {
         "id": "5231",
         "name": "Seliges Dorf",
-        "description": "'''+1&nbsp;Karte'''<br>'''+2&nbsp;Aktionen'''{{Divline}}Wenn du diese Karte nimmst, erhalte eine Gabe. Empfange sie jetzt oder zu Beginn deines nächsten Zuges."
+        "description": "'''+&nbsp;1&nbsp;Karte'''<br>'''+&nbsp;2&nbsp;Aktionen'''{{Divline}}Wenn du diese Karte nimmst, erhalte eine Gabe. Empfange sie jetzt oder zu Beginn deines nächsten Zuges."
     },
     {
         "id": "5232",
@@ -1941,7 +1941,7 @@
     {
         "id": "5238",
         "name": "Narr",
-        "description": "Wenn du nicht '''Im Wald verirrt''' hast, erhalte es, erhalte 3&nbsp;Gaben und empfange sie in beliebiger Reihenfolge.{{HeirloomBanner|Gl&uuml;ckstaler|Erbst&uuml;ck}}"
+        "description": "Wenn du nicht '''Im Wald verirrt''' hast, erhalte es, erhalte 3&nbsp;Gaben und empfange sie in beliebiger Reihenfolge.{{HeirloomBanner|Glückstaler|Erbstück}}"
     },
     {
         "id": "5256",
@@ -1982,7 +1982,7 @@
     {
         "id": "5264",
         "name": "Geschenk der Sonne",
-        "description": "Sieh die obersten 4&nbsp;Karten deines Nachziehstapels an.<br>Lege beliebig viele davon ab und den Rest in beliebiger Reihenfolge zurück auf den Nachziehstapel."
+        "description": "Sieh die obersten 4&nbsp;Karten deines Nachziehstapels an. Lege beliebig viele davon ab und den Rest in beliebiger Reihenfolge zurück auf den Nachziehstapel."
     },
     {
         "id": "5265",
@@ -2042,7 +2042,7 @@
     {
         "id": "5301",
         "name": "Heuschrecken",
-        "description": "Entsorge die oberste Karte deines Nachziehstapels. Ist es ein Kupfer oder Anwesen, nimm einen Fluch. Ansonsten: Nimm eine Karte, die weniger kostet und die mit der entsorgten Karte mindestens 1 Kartentyp gemeinsam hat."
+        "description": "Entsorge die oberste Karte deines Nachziehstapels. Ist es ein Kupfer oder Anwesen, nimm einen Fluch. Ansonsten: Nimm eine Karte, die weniger kostet und die mit der entsorgten Karte mindestens 1&nbsp;Kartentyp gemeinsam hat."
     },
     {
         "id": "5302",
@@ -2084,17 +2084,17 @@
     {
         "id": "5320",
         "name": "Attentäter",
-        "description": "'''+1&nbsp;Kauf'''<p>Jeder Mitspieler empfängt die nächste Plage.{{Divline}}Wenn du diese Karte nimmst, nimm ein Gold."
+        "description": "'''+&nbsp;1&nbsp;Kauf'''<p>Jeder Mitspieler empfängt die nächste Plage.{{Divline}}Wenn du diese Karte nimmst, nimm ein Gold."
     },
     {
         "id": "5321",
         "name": "Verfluchtes Dorf",
-        "description": "'''+2&nbsp;Aktionen'''<p>Ziehe, bis du 6&nbsp;Karten auf der Hand hast.{{Divline}}Wenn du diese Karte nimmst, empfange eine Plage."
+        "description": "'''+&nbsp;2&nbsp;Aktionen'''<p>Ziehe, bis du 6&nbsp;Karten auf der Hand hast.{{Divline}}Wenn du diese Karte nimmst, empfange eine Plage."
     },
     {
         "id": "5322",
         "name": "Werwolf",
-        "description": "Wenn es deine Nachtphase ist, empfängt jeder Mitspieler die nächste Plage. Ansonsten: '''+3&nbsp;Karten'''."
+        "description": "Wenn es deine Nachtphase ist, empfängt jeder Mitspieler die nächste Plage. Ansonsten: '''+&nbsp;3&nbsp;Karten'''."
     },
     {
         "id": "5334",
@@ -2114,7 +2114,7 @@
     {
         "id": "5337",
         "name": "Fee",
-        "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''<p>Lege die oberste Gabe ab. Du darfst diese Karte entsorgen, um die abgelegte Gabe zweimal zu empfangen.{{HeirloomBanner|Ziege|Erbst&uuml;ck}}"
+        "description": "'''+&nbsp;1&nbsp;Karte'''<br>'''+&nbsp;1&nbsp;Aktion'''<p>Lege die oberste Gabe ab. Du darfst diese Karte entsorgen, um die abgelegte Gabe zweimal zu empfangen.{{HeirloomBanner|Ziege|Erbstück}}"
     },
     {
         "id": "5338",
@@ -2164,9 +2164,9 @@
     {
         "id": "5430",
         "name": "Fährtensucher",
-        "description": "{{Costplus|1}}<p>Empfange eine Gabe.{{Divline}}Wenn diese Karte im Spiel ist und du eine Karte nimmst, darfst du die genommene Karte auf deinen Nachziehstapel legen.{{HeirloomBanner|Beutel|Erbst&uuml;ck}}"
+        "description": "{{Costplus|1}}<p>Empfange eine Gabe.{{Divline}}Wenn diese Karte im Spiel ist und du eine Karte nimmst, darfst du die genommene Karte auf deinen Nachziehstapel legen.{{HeirloomBanner|Beutel|Erbstück}}"
     },
-    { "id": "5431", "name": "Beutel", "description": "{{Cost|1|l}}<p>'''+1&nbsp;Kauf'''" },
+    { "id": "5431", "name": "Beutel", "description": "{{Cost|1|l}}<br>'''+&nbsp;1&nbsp;Kauf'''" },
     {
         "id": "5446",
         "name": "Nachtwache",
@@ -2175,7 +2175,7 @@
     {
         "id": "5447",
         "name": "Geheime Höhle",
-        "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''<p>Du darfst 3 Handkarten ablegen. Wenn du das tust, zu Beginn deines nächsten Zuges: {{Costplus|3}}.{{HeirloomBanner|Wunderlampe|Erbst&uuml;ck}}"
+        "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''<p>Du darfst 3&nbsp;Handkarten ablegen. Wenn du das tust, zu Beginn deines nächsten Zuges: {{Costplus|3}}.{{HeirloomBanner|Wunderlampe|Erbstück}}"
     },
     {
         "id": "5448",
@@ -2195,17 +2195,17 @@
     {
         "id": "5451",
         "name": "Konklave",
-        "description": "{{Costplus|2}}<p>Du darfst eine Aktionskarte aus der Hand ausspielen, von der du keine gleiche im Spiel hast. Wenn du das tust: '''+1&nbsp;Aktion'''."
+        "description": "{{Costplus|2}}<p>Du darfst eine Aktionskarte aus der Hand ausspielen, von der du keine gleiche im Spiel hast. Wenn du das tust: '''+&nbsp;1&nbsp;Aktion'''."
     },
     {
         "id": "5452",
         "name": "Sündenpfuhl",
-        "description": "Zu Beginn deines nächsten Zuges: '''+2&nbsp;Karten'''.{{Divline}}Diese Karte wird auf die Hand genommen (anstatt auf den Ablagestapel)."
+        "description": "Zu Beginn deines nächsten Zuges: '''+&nbsp;2&nbsp;Karten'''.{{Divline}}Diese Karte wird auf die Hand genommen (anstatt auf den Ablagestapel)."
     },
     {
         "id": "5453",
         "name": "Tragischer Held",
-        "description": "'''+&nbsp;3&nbsp;Karten'''<br>'''+&nbsp;1&nbsp;Kauf'''<p>Wenn du (nach dem Ziehen) 8 oder mehr Handkarten hast, entsorge diese Karte und nimm eine Geldkarte."
+        "description": "'''+&nbsp;3&nbsp;Karten'''<br>'''+&nbsp;1&nbsp;Kauf'''<p>Wenn du (nach dem Ziehen) 8&nbsp;oder mehr Handkarten hast, entsorge diese Karte und nimm eine Geldkarte."
     },
     { "id": "5454", "name": "Doppelt Elendig", "description": "{{VP|-4|l}}" },
     {
@@ -2446,7 +2446,7 @@
     },
     {
         "id": "6311",
-        "name": "Strassennetz",
+        "name": "Straßennetz",
         "description": "Wenn ein Mitspieler eine Punktekarte nimmt: '''+&nbsp;1&nbsp;Karte'''."
     },
     {
@@ -2728,7 +2728,7 @@
     },
     {
         "id": "6980",
-        "name": "Fussmarsch",
+        "name": "Fußmarsch",
         "description": "Sieh deinen Ablagestapel durch. Du darfst eine Aktionskarte daraus spielen."
     },
     { "id": "6981", "name": "Ausritt", "description": "Nimm ein Pferd." },
@@ -3233,7 +3233,7 @@
     {
         "id": "8696",
         "name": "Wunderheilerin",
-        "description": "{{Costplus|3}}<p>Jeder Mitspieler nimmt einen Fluch.{{Divline}}In Spielen mit dieser Karte ist ein Fluch auch eine Geldkarte mit dem Wert {{Cost|1}}."
+        "description": "{{Costplus|3}}<p>Jeder Mitspieler nimmt einen Fluch.{{divline}}In Spielen mit dieser Karte ist ein Fluch auch eine Geldkarte mit dem Wert {{Cost|1}}."
     },
     {
         "id": "8697",
@@ -3746,32 +3746,32 @@
     {
         "id": "10864",
         "name": "Karneval",
-        "description": "Decke die obersten 4&nbsp;Karten deines Nachzieh&shy;stapels auf. Nimm je eine mit unterschied&shy;lichem Namen auf deine Hand und lege den Rest ab."
+        "description": "Decke die obersten 4&nbsp;Karten deines Nachziehstapels auf. Nimm je eine mit unterschiedlichem Namen auf deine Hand und lege den Rest ab."
     },
     {
         "id": "10866",
         "name": "Landarbeiterinnen",
-        "description": "'''+1&nbsp;Karte'''<br>'''+2&nbsp;Aktionen'''{{divline}}Wenn du diese Karte nimmst, darfst du eine Aktions- oder Geldkarte aus deiner Hand zur Seite legen und sie zu Beginn deines nächsten Zuges spielen."
+        "description": "'''+1&nbsp;Karte'''<br>'''+2&nbsp;Aktionen'''{{Divline}}Wenn du diese Karte nimmst, darfst du eine Aktions- oder Geldkarte aus deiner Hand zur Seite legen und sie zu Beginn deines nächsten Zuges spielen."
     },
     {
         "id": "10867",
         "name": "Hufschmied",
-        "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''<br>'''+1&nbsp;Kauf'''{{divline}}Überzahlen: '''+1&nbsp;Karte''' am Ende dieses Zuges pro überzahltem {{Cost|1}}."
+        "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''<br>'''+1&nbsp;Kauf'''{{Divline}}Überzahlen: '''+1&nbsp;Karte''' am Ende dieses Zuges pro überzahltem {{Cost|1}}."
     },
     {
         "id": "10868",
         "name": "Fährmann",
-        "description": "'''+2&nbsp;Karten'''<br>'''+1&nbsp;Aktion'''<p>Lege eine deiner Handkarten ab.{{divline}}Spielvorbereitung: Wählt einen ungenutzten König&shy;reich&shy;karten-Stapel, der {{Cost|3}} oder {{Cost|4}} kostet. Ein Spieler nimmt davon eine Karte, indem er einen Fährmann nimmt."
+        "description": "'''+2&nbsp;Karten'''<br>'''+1&nbsp;Aktion'''<p>Lege eine deiner Handkarten ab.{{Divline}}Spielvorbereitung: Wählt einen ungenutzten Königreichkarten-Stapel, der {{Cost|3}} oder {{Cost|4}} kostet. Ein Spieler nimmt davon eine Karte, indem er einen Fährmann nimmt."
     },
     {
         "id": "10869",
-        "name": "Strassenräuber",
-        "description": "'''+2&nbsp;Taler'''<p>Jeder Mitspieler legt Handkarten ab, bis er nur noch&nbsp;3 hat.{{divline}}In Spielen mit dieser Karte, wenn du in einer Aktionsphase eine Karte nimmst: '''+1&nbsp;Karte'''."
+        "name": "Straßenräuber",
+        "description": "'''+2&nbsp;Taler'''<p>Jeder Mitspieler legt Handkarten ab, bis er nur noch&nbsp;3 hat.{{Divline}}In Spielen mit dieser Karte, wenn du in einer Aktionsphase eine Karte nimmst: '''+1&nbsp;Karte'''."
     },
     {
         "id": "10870",
         "name": "Krankenhaus",
-        "description": "'''+1&nbsp;Karte'''<p>Du darfst eine deiner Handkarten entsorgen.{{divline}}'''Überzahlen:''' Spiele diese Karte einmal pro überzahltem {{Cost|1}}."
+        "description": "'''+1&nbsp;Karte'''<p>Du darfst eine deiner Handkarten entsorgen.{{Divline}}'''Überzahlen:''' Spiele diese Karte einmal pro überzahltem {{Cost|1}}."
     },
     {
         "id": "10871",
@@ -3796,12 +3796,12 @@
     {
         "id": "10877",
         "name": "Landsitz",
-        "description": "'''+2&nbsp;Aktionen'''<br>'''+2&nbsp;Käufe'''<p>Nimm ein Gold.{{divline}}Wert '''{{VP|1}}''' pro eigenes Gold.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
+        "description": "'''+2&nbsp;Aktionen'''<br>'''+2&nbsp;Käufe'''<p>Nimm ein Gold.{{Divline}}Wert '''{{VP|1}}''' pro eigenes Gold.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
     },
     {
         "id": "10878",
         "name": "Leibgardist",
-        "description": "'''+1&nbsp;Karte''' pro Aktionskarte mit unterschied&shy;lichem Namen, die du im Spiel hast.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
+        "description": "'''+1&nbsp;Karte''' pro Aktionskarte mit unterschiedlichem Namen, die du im Spiel hast.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
     },
     {
         "id": "10879",
