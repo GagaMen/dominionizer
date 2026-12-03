@@ -112,7 +112,7 @@ describe('CardDtoValidator', () => {
                 description: `'''+1 Action'''<br>Discard any...`,
                 image: 'NonExistentArt.jpg',
                 illustrator: 'Mark Poole',
-                wikiUrl: 'ftp://wiki.dominionstrategy.com/index.php/Cellar',
+                wikiUrl: 'http://wiki.dominionstrategy.com/index.php/Cellar',
                 editions: ['301', '302'],
                 types: ['241'],
                 isKingdomCard: true,
@@ -123,7 +123,7 @@ describe('CardDtoValidator', () => {
             const expected = ValidationResult.Failure(
                 'Card Dto (ID: 5293, Name: "Cellar"):\n' +
                     '"NonExistentArt.jpg" must exist. Is category "Card art" assigned to the corresponding image page?\n' +
-                    '"wikiUrl" must be a valid uri with a scheme matching the http|https pattern\n' +
+                    '"wikiUrl" must be a valid uri with a scheme matching the https pattern\n' +
                     '"cost" must be greater than or equal to 0\n' +
                     '"costModifier" must be one of [P, *, +]\n' +
                     '"debt" must be greater than or equal to 0',

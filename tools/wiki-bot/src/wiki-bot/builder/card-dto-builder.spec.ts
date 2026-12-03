@@ -36,7 +36,7 @@ describe('CardDtoBuilder', () => {
     const nullCardPage: CardPage = {
         pageid: 0,
         title: '',
-        fullurl: '',
+        fullurl: 'https://wiki.dominionstrategy.com/',
         revisions: [{ slots: { main: { '*': '' } } }],
     };
     const nullCardDto: CardDto = {
@@ -45,7 +45,7 @@ describe('CardDtoBuilder', () => {
         description: '',
         image: '',
         illustrator: '',
-        wikiUrl: '',
+        wikiUrl: 'https://wiki.dominionstrategy.com/',
         editions: [],
         types: [],
         isKingdomCard: true,
@@ -176,6 +176,38 @@ describe('CardDtoBuilder', () => {
             const actual = cardDtoBuilder.build(nullCargoCard, cardPage, editions, cardTypes);
 
             expect(actual).toEqual(expect.objectContaining(expected));
+        });
+
+        it('with http url of cardPage should return wiki url with https', () => {
+            const cardPage: CardPage = {
+                ...nullCardPage,
+                fullurl: 'http://wiki.dominionstrategy.com/index.php/Cellar',
+            };
+            const expected = 'https://wiki.dominionstrategy.com/index.php/Cellar';
+
+            const actual = cardDtoBuilder.build(nullCargoCard, cardPage, editions, cardTypes);
+
+            expect(actual.wikiUrl).toBe(expected);
+        });
+
+        it('with invalid url of cardPage should return empty wiki url', () => {
+            vi.spyOn(console, 'error').mockReturnValue(undefined);
+            const cardPage: CardPage = { ...nullCardPage, fullurl: 'not a url' };
+
+            const actual = cardDtoBuilder.build(nullCargoCard, cardPage, editions, cardTypes);
+
+            expect(actual.wikiUrl).toBe('');
+        });
+
+        it('with invalid url of cardPage should log page and url', () => {
+            const consoleErrorSpy = vi.spyOn(console, 'error').mockReturnValue(undefined);
+            const cardPage: CardPage = { ...nullCardPage, title: 'Cellar', fullurl: 'not a url' };
+
+            cardDtoBuilder.build(nullCargoCard, cardPage, editions, cardTypes);
+
+            expect(consoleErrorSpy).toHaveBeenCalledWith(
+                "Building wiki url of 'Cellar' failed. Invalid url: 'not a url'",
+            );
         });
 
         it('with cargoCard of non-kingdom card should return correct card', () => {

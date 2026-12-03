@@ -22,7 +22,7 @@ export class CardDtoBuilder {
             description: this.extractDescription(infoBox),
             image: cargoCard.Art.replaceAll(' ', '_'),
             illustrator: cargoCard.Illustrator,
-            wikiUrl: page.fullurl,
+            wikiUrl: this.buildWikiUrl(page),
             editions: this.determineEditionIds(cargoCard, editions),
             types: this.determineCardTypeIds(cargoCard, cardTypes),
             isKingdomCard: cargoCard.Purpose === 'Kingdom Pile',
@@ -30,6 +30,24 @@ export class CardDtoBuilder {
             costModifier: this.determineCostModifier(cargoCard),
             debt: this.determineCostDebt(cargoCard),
         };
+    }
+
+    // the wiki configures its server as http, so the api returns http urls even when it is requested
+    // via https; the wiki redirects every http request to https anyway
+    private buildWikiUrl(page: CardPage | CardTypePage): string {
+        try {
+            const url = new URL(page.fullurl);
+            url.protocol = 'https:';
+
+            return url.toString();
+        } catch {
+            // an invalid url must not abort the run, the validation reports the empty url instead
+            console.error(
+                `Building wiki url of '${page.title}' failed. Invalid url: '${page.fullurl}'`,
+            );
+
+            return '';
+        }
     }
 
     private determineEditionIds(cargoCard: CargoCard, editions: Edition[]) {

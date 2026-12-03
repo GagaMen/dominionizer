@@ -28,7 +28,7 @@ export class CardDtoValidator {
         image: Joi.string().required().custom(this.imageFileMustExist),
         illustrator: Joi.string().required(),
         wikiUrl: Joi.string()
-            .uri({ scheme: ['http', 'https'] })
+            .uri({ scheme: ['https'] })
             .required(),
         editions: Joi.array().items(Joi.string()).min(1).required(),
         types: Joi.array().items(Joi.string()).min(1).required(),
