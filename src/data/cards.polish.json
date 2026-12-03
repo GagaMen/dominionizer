@@ -1168,7 +1168,7 @@
     {
         "id": "3299",
         "name": "Nawiedzony zamek",
-        "description": "{{VP|2|l}}{{Divline}}Kiedy dodajesz tę kartę podczas swojej tury, dodaj Złoto, a każdy z pozostałych graczy z 5&nbsprlub więcej kartami na ręce odkłada 2&nbsp;karty na wierzch swojej talii."
+        "description": "{{VP|2|l}}{{Divline}}Kiedy dodajesz tę kartę podczas swojej tury, dodaj Złoto, a każdy z pozostałych graczy z 5&nbsp;lub więcej kartami na ręce odkłada 2&nbsp;karty na wierzch swojej talii."
     },
     {
         "id": "3300",
