@@ -510,13 +510,26 @@ describe('CardComponent', () => {
             expect(actual).toBe(expected);
         });
 
-        it('should bind "color" style of MatIconButton correctly', () => {
+        it('should bind "color" style of shuffle button correctly', () => {
             const titleColor = 'rgba(255, 255, 255, 0.87)';
             const expected = 'rgba(255, 255, 255, 0.87)';
             vi.spyOn(component, 'titleColor', 'get').mockReturnValue(titleColor);
             fixture.detectChanges();
 
-            const actual = fixture.debugElement.query(By.directive(MatIconButton)).styles['color'];
+            const actual = fixture.debugElement.query(By.css('button[mat-icon-button]')).styles[
+                'color'
+            ];
+
+            expect(actual).toBe(expected);
+        });
+
+        it('should bind "color" style of wiki link correctly', () => {
+            const titleColor = 'rgba(255, 255, 255, 0.87)';
+            const expected = 'rgba(255, 255, 255, 0.87)';
+            vi.spyOn(component, 'titleColor', 'get').mockReturnValue(titleColor);
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('a[mat-icon-button]')).styles['color'];
 
             expect(actual).toBe(expected);
         });
@@ -734,23 +747,68 @@ describe('CardComponent', () => {
             expect(actual.description()).toBe(card.description);
         });
 
-        it('should label MatIconButton', () => {
+        it('should label shuffle button', () => {
             fixture.detectChanges();
 
-            const actual = fixture.debugElement.query(By.css('[mat-icon-button]'));
+            const actual = fixture.debugElement.query(By.css('button[mat-icon-button]'));
 
             expect(actual.attributes['aria-label']).toBe('Shuffle card');
         });
 
-        it('should bind click event of MatIconButton correctly', () => {
+        it('should bind click event of shuffle button correctly', () => {
             const reshuffleEmitSpy = vi
                 .spyOn(component.reshuffle, 'emit')
                 .mockReturnValue(undefined);
             fixture.detectChanges();
 
-            fixture.debugElement.query(By.css('[mat-icon-button]')).nativeElement.click();
+            fixture.debugElement.query(By.css('button[mat-icon-button]')).nativeElement.click();
 
             expect(reshuffleEmitSpy).toHaveBeenCalled();
+        });
+
+        it('should render wiki link as MatIconButton left of shuffle button', () => {
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement
+                .queryAll(By.directive(MatIconButton))
+                .map((button) => (button.nativeElement as HTMLElement).tagName);
+
+            expect(actual).toEqual(['A', 'BUTTON']);
+        });
+
+        it('should link wiki link to wiki page of card', () => {
+            const card = dataFixture.createCard();
+            fixture.componentRef.setInput('card', card);
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('a[mat-icon-button]'));
+
+            expect(actual.attributes['href']).toBe(card.wikiUrl);
+        });
+
+        it('should open wiki link in new tab without access to the app', () => {
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('a[mat-icon-button]'));
+
+            expect(actual.attributes['target'], 'target').toBe('_blank');
+            expect(actual.attributes['rel'], 'rel').toBe('noopener');
+        });
+
+        it('should label wiki link', () => {
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('a[mat-icon-button]'));
+
+            expect(actual.attributes['aria-label']).toBe('Open in wiki');
+        });
+
+        it('should render wiki link with "open_in_new" icon', () => {
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('a[mat-icon-button] mat-icon'));
+
+            expect(actual.nativeElement.textContent).toBe('open_in_new');
         });
     });
 });

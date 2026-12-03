@@ -52,6 +52,11 @@
 .mat-mdc-card-title {
     font-size: 1rem;
     font-weight: 700;
+
+    // next to two icon buttons a single long word such as "Geschichtenerzähler" is wider than the
+    // title on a phone; it is hyphenated in the language of the page, or broken anywhere as fallback
+    hyphens: auto;
+    overflow-wrap: anywhere;
     text-align: center;
 }
 
