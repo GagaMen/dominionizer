@@ -16,6 +16,13 @@
           <context context-type="linenumber">13,14</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="8110367050267853536" datatype="html">
+        <source>More options</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/app-bar/app-bar.component.html</context>
+          <context context-type="linenumber">48,49</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7718887692564580762" datatype="html">
         <source><x id="amount" equiv-text="symbol.amount"/> Debt</source>
         <context-group purpose="location">
@@ -218,14 +225,14 @@
         <source>Sort</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8765036995455846667" datatype="html">
         <source>Shuffle set</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5729418620241283277" datatype="html">

@@ -22,7 +22,7 @@
         </div>
         @if (appBarService.configuration().actions.length !== 0) {
             <div class="actions">
-                @for (action of appBarService.configuration().actions; track action) {
+                @for (action of visibleActions(); track action) {
                     @if (action.onClick) {
                         <button
                             mat-icon-button
@@ -41,6 +41,32 @@
                             <mat-icon>{{ action.icon }}</mat-icon>
                         </button>
                     }
+                }
+                @if (overflowActions().length !== 0) {
+                    <button
+                        mat-icon-button
+                        aria-label="More options"
+                        i18n-aria-label
+                        [matMenuTriggerFor]="overflowMenu"
+                    >
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+                    <mat-menu #overflowMenu="matMenu" xPosition="before">
+                        @for (action of overflowActions(); track action) {
+                            @if (action.onClick) {
+                                <button mat-menu-item (click)="action?.onClick()">
+                                    <mat-icon>{{ action.icon }}</mat-icon>
+                                    <span>{{ action.label }}</span>
+                                </button>
+                            }
+                            @if (action.matMenu) {
+                                <button mat-menu-item [matMenuTriggerFor]="action.matMenu">
+                                    <mat-icon>{{ action.icon }}</mat-icon>
+                                    <span>{{ action.label }}</span>
+                                </button>
+                            }
+                        }
+                    </mat-menu>
                 }
             </div>
         }

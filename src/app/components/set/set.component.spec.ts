@@ -111,11 +111,13 @@ describe('SetComponent', () => {
                         icon: 'visibility',
                         label: 'Card view',
                         matMenu: cardViewMatMenu,
+                        overflow: true,
                     },
                     {
                         icon: 'sort',
                         label: 'Sort',
                         matMenu: setOrderingMatMenu,
+                        overflow: true,
                     },
                     {
                         icon: 'casino',

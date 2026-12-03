@@ -9,9 +9,16 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppBarComponent } from './app-bar.component';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
+import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
+import { HarnessLoader } from '@angular/cdk/testing';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { MatMenuHarness } from '@angular/material/menu/testing';
+import { BehaviorSubject } from 'rxjs';
 
 describe('AppBarComponent', () => {
     let fixture: ComponentFixture<AppBarComponent>;
+    let harnessLoader: HarnessLoader;
+    let breakpointState: BehaviorSubject<BreakpointState>;
     let appBarServiceSpy: SpyObj<AppBarService>;
     let dataFixture: DataFixture;
 
@@ -20,6 +27,7 @@ describe('AppBarComponent', () => {
             updateConfiguration: vi.fn(),
             configuration: signal(AppBarService.defaultConfiguration),
         };
+        breakpointState = new BehaviorSubject<BreakpointState>({ matches: false, breakpoints: {} });
 
         TestBed.configureTestingModule({
             imports: [AppBarComponent],
@@ -29,6 +37,10 @@ describe('AppBarComponent', () => {
                     provide: AppBarService,
                     useValue: spy,
                 },
+                {
+                    provide: BreakpointObserver,
+                    useValue: { observe: () => breakpointState },
+                },
             ],
         });
 
@@ -36,7 +48,12 @@ describe('AppBarComponent', () => {
         appBarServiceSpy = injectSpy(AppBarService);
 
         fixture = TestBed.createComponent(AppBarComponent);
+        harnessLoader = TestbedHarnessEnvironment.loader(fixture);
     });
+
+    function showOnNarrowScreen(): void {
+        breakpointState.next({ matches: true, breakpoints: {} });
+    }
 
     describe('template', () => {
         it('with configuration.navigationAction is "none" should display no action container', () => {
@@ -163,6 +180,154 @@ describe('AppBarComponent', () => {
             actualElement.nativeElement.click();
 
             expect(clickCounter).toBe(1);
+        });
+
+        it('with wide screen should display actions that may overflow as MatButtons', () => {
+            appBarServiceSpy.configuration.set(
+                dataFixture.createAppBarConfiguration({
+                    actions: [
+                        { icon: 'sort', label: 'Sort', onClick: () => null, overflow: true },
+                        { icon: 'casino', label: 'Shuffle set', onClick: () => null },
+                    ],
+                }),
+            );
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement
+                .queryAll(By.css('.actions > [mat-icon-button]'))
+                .map((button) => button.attributes['aria-label']);
+
+            expect(actual).toEqual(['Sort', 'Shuffle set']);
+        });
+
+        it('with narrow screen should display only actions that may not overflow and the overflow button', () => {
+            showOnNarrowScreen();
+            appBarServiceSpy.configuration.set(
+                dataFixture.createAppBarConfiguration({
+                    actions: [
+                        { icon: 'sort', label: 'Sort', onClick: () => null, overflow: true },
+                        { icon: 'casino', label: 'Shuffle set', onClick: () => null },
+                    ],
+                }),
+            );
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement
+                .queryAll(By.css('.actions > [mat-icon-button]'))
+                .map((button) => button.attributes['aria-label']);
+
+            expect(actual).toEqual(['Shuffle set', 'More options']);
+        });
+
+        it('with narrow screen should display overflow button with "more_vert" icon', () => {
+            showOnNarrowScreen();
+            appBarServiceSpy.configuration.set(
+                dataFixture.createAppBarConfiguration({
+                    actions: [{ icon: 'sort', label: 'Sort', onClick: () => null, overflow: true }],
+                }),
+            );
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(
+                By.css('.actions > [aria-label="More options"] mat-icon'),
+            );
+
+            expect(actual.nativeElement.textContent).toBe('more_vert');
+        });
+
+        it('with narrow screen and no action that may overflow should display no overflow button', () => {
+            showOnNarrowScreen();
+            appBarServiceSpy.configuration.set(
+                dataFixture.createAppBarConfiguration({
+                    actions: [{ icon: 'casino', label: 'Shuffle set', onClick: () => null }],
+                }),
+            );
+            fixture.detectChanges();
+
+            const actual = fixture.debugElement.query(By.css('[aria-label="More options"]'));
+
+            expect(actual).toBeNull();
+        });
+
+        it('with narrow screen should list actions that may overflow with icon and label in overflow menu', async () => {
+            showOnNarrowScreen();
+            appBarServiceSpy.configuration.set(
+                dataFixture.createAppBarConfiguration({
+                    actions: [
+                        {
+                            icon: 'visibility',
+                            label: 'Card view',
+                            onClick: () => null,
+                            overflow: true,
+                        },
+                        { icon: 'sort', label: 'Sort', onClick: () => null, overflow: true },
+                        { icon: 'casino', label: 'Shuffle set', onClick: () => null },
+                    ],
+                }),
+            );
+            fixture.detectChanges();
+            const overflowMenu = await harnessLoader.getHarness(
+                MatMenuHarness.with({ selector: '[aria-label="More options"]' }),
+            );
+            await overflowMenu.open();
+
+            const actual = Array.from(
+                document.querySelectorAll('.mat-mdc-menu-panel [mat-menu-item]'),
+                (item) => ({
+                    icon: item.querySelector('mat-icon')?.textContent,
+                    label: item.querySelector('span')?.textContent,
+                }),
+            );
+
+            expect(actual).toEqual([
+                { icon: 'visibility', label: 'Card view' },
+                { icon: 'sort', label: 'Sort' },
+            ]);
+        });
+
+        it('with narrow screen should call click handler of action clicked in overflow menu', async () => {
+            let clickCounter = 0;
+            showOnNarrowScreen();
+            appBarServiceSpy.configuration.set(
+                dataFixture.createAppBarConfiguration({
+                    actions: [
+                        {
+                            icon: 'sort',
+                            label: 'Sort',
+                            onClick: () => clickCounter++,
+                            overflow: true,
+                        },
+                    ],
+                }),
+            );
+            fixture.detectChanges();
+            const overflowMenu = await harnessLoader.getHarness(
+                MatMenuHarness.with({ selector: '[aria-label="More options"]' }),
+            );
+
+            await overflowMenu.clickItem({ text: /Sort$/ });
+
+            expect(clickCounter).toBe(1);
+        });
+
+        it('with narrow screen should open menu of action as sub menu of overflow menu', async () => {
+            showOnNarrowScreen();
+            const matMenu = TestBed.createComponent(MatMenu).componentInstance;
+            appBarServiceSpy.configuration.set(
+                dataFixture.createAppBarConfiguration({
+                    actions: [{ icon: 'sort', label: 'Sort', matMenu, overflow: true }],
+                }),
+            );
+            fixture.detectChanges();
+            const overflowMenu = await harnessLoader.getHarness(
+                MatMenuHarness.with({ selector: '[aria-label="More options"]' }),
+            );
+            await overflowMenu.open();
+            const [item] = await overflowMenu.getItems();
+
+            const actual = await item.hasSubmenu();
+
+            expect(actual).toBe(true);
         });
     });
 });

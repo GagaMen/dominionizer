@@ -48,11 +48,13 @@ export class SetComponent implements OnInit {
                     icon: 'visibility',
                     label: $localize`Card view`,
                     matMenu: this.cardViewMenu!.matMenu,
+                    overflow: true,
                 },
                 {
                     icon: 'sort',
                     label: $localize`Sort`,
                     matMenu: this.setOrderingMenu!.matMenu,
+                    overflow: true,
                 },
                 {
                     icon: 'casino',

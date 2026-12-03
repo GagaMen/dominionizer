@@ -8,6 +8,8 @@ export interface Action {
     label: string;
     matMenu?: MatMenu;
     onClick?: () => void;
+    /** Whether the action may move into the overflow menu on narrow screens. */
+    overflow?: boolean;
 }
 
 export interface AppBarConfiguration {
