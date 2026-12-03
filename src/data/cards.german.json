@@ -859,7 +859,7 @@
     {
         "id": "435",
         "name": "Prinzessin",
-        "description": "'''+&nbsp1&nbsp;Kauf'''{{Divline}}Solange diese Karte im Spiel ist, kosten alle Karten {{Cost|2}} weniger, aber nie weniger als {{Cost|0}}.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
+        "description": "'''+1&nbsp;Kauf'''{{Divline}}Solange diese Karte im Spiel ist, kosten alle Karten {{Cost|2}} weniger, aber nie weniger als {{Cost|0}}.<p>''(Diese Karte gehört nicht zum Vorrat.)''"
     },
     {
         "id": "436",
@@ -1002,7 +1002,7 @@
     {
         "id": "615",
         "name": "Kartograph",
-        "description": "'''+1&nbsp;Karte'''<br>'''+1&nbs;Aktion'''<p>Sieh die obersten 4&nbsp;Karten deines Nachziehstapels an. Lege beliebig viele davon ab, dann lege den Rest in beliebiger Reihenfolge zurück."
+        "description": "'''+1&nbsp;Karte'''<br>'''+1&nbsp;Aktion'''<p>Sieh die obersten 4&nbsp;Karten deines Nachziehstapels an. Lege beliebig viele davon ab, dann lege den Rest in beliebiger Reihenfolge zurück."
     },
     {
         "id": "616",
@@ -1047,7 +1047,7 @@
     {
         "id": "624",
         "name": "Grenzdorf",
-        "description": "'''+1&sbsp;Karte'''<br>'''+2&nbsp;Aktionen'''{{divline}}Wenn du diese Karte nimmst, nimm eine billigere Karte."
+        "description": "'''+1&nbsp;Karte'''<br>'''+2&nbsp;Aktionen'''{{divline}}Wenn du diese Karte nimmst, nimm eine billigere Karte."
     },
     {
         "id": "625",
