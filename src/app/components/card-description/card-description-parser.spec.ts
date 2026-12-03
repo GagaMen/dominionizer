@@ -311,6 +311,20 @@ describe('parseCardDescription', () => {
                 expect(actual).toEqual([]);
             });
 
+            it(`with descriptions of "${cardFile}" should leave no undecoded entity in texts`, () => {
+                const actual = cards.flatMap((card: { name: string; description: string }) =>
+                    inlinesOf(parseCardDescription(card.description))
+                        .flatMap((inline: DescriptionInline) =>
+                            inline.kind === 'text'
+                                ? (inline.text.match(/&[#a-z0-9]+;?/gi) ?? [])
+                                : [],
+                        )
+                        .map((entity: string) => `${card.name}: ${entity}`),
+                );
+
+                expect(actual).toEqual([]);
+            });
+
             it(`with descriptions of "${cardFile}" should only reference existing symbol files`, () => {
                 const actual = cards.flatMap((card: { name: string; description: string }) =>
                     inlinesOf(parseCardDescription(card.description))
