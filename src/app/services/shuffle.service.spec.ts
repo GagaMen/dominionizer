@@ -324,6 +324,110 @@ describe('ShuffleService', () => {
         });
     });
 
+    describe('completeSet', () => {
+        it('with set lacks kingdom cards should keep its kingdom cards and add missing ones from configured editions', () => {
+            const kingdomCardsOfConfiguredExpansions = kingdomCards.slice(
+                0,
+                kingdomCardsCountOfConfiguredExpansions,
+            );
+            const presentKingdomCards = kingdomCardsOfConfiguredExpansions.slice(0, 8);
+            const missingKingdomCards = kingdomCardsOfConfiguredExpansions.slice(8, 10);
+            when(chanceServiceSpy.pickCards)
+                .calledWith(kingdomCardsOfConfiguredExpansions.slice(8), 2)
+                .thenReturn(missingKingdomCards);
+            const partialSet = dataFixture.createSet({
+                kingdomCards: presentKingdomCards,
+                specialCards: [],
+            });
+            const expected = [...presentKingdomCards, ...missingKingdomCards];
+            shuffleService = TestBed.inject(ShuffleService);
+
+            const actual = shuffleService.completeSet(partialSet, configuration);
+
+            expect(actual.kingdomCards).toEqual(expected);
+        });
+
+        it('with set lacks an event should keep its event and add missing one from configured editions', () => {
+            configuration.specialCardsCount.events = 2;
+            const eventsOfConfiguredExpansions = events.slice(
+                0,
+                singleSpecialCardsCountOfConfiguredExpansions,
+            );
+            const presentEvent = eventsOfConfiguredExpansions[0];
+            const missingEvent = eventsOfConfiguredExpansions[1];
+            when(chanceServiceSpy.pickCards)
+                .calledWith(eventsOfConfiguredExpansions.slice(1), 1)
+                .thenReturn([missingEvent]);
+            const partialSet = dataFixture.createSet({
+                kingdomCards: kingdomCards.slice(0, 10),
+                specialCards: [presentEvent],
+            });
+            const expected = [presentEvent, missingEvent];
+            shuffleService = TestBed.inject(ShuffleService);
+
+            const actual = shuffleService.completeSet(partialSet, configuration);
+
+            expect(actual.specialCards).toEqual(expected);
+        });
+
+        it('with set is complete should pick no cards', () => {
+            configuration.specialCardsCount.ways = 1;
+            const actionCards = dataFixture.createCards(10, {
+                types: [dataFixture.createCardType({ id: CardTypeId.Action })],
+                isKingdomCard: true,
+            });
+            const partialSet = dataFixture.createSet({
+                kingdomCards: actionCards,
+                specialCards: ways.slice(0, 1),
+            });
+            shuffleService = TestBed.inject(ShuffleService);
+
+            shuffleService.completeSet(partialSet, configuration);
+
+            expect(chanceServiceSpy.pickCards).not.toHaveBeenCalled();
+        });
+
+        it('with set contains ally but no liaison should drop the ally', () => {
+            const nonLiaisonCards = dataFixture.createCards(10, {
+                types: [dataFixture.createCardType({ id: CardTypeId.Action })],
+                isKingdomCard: true,
+            });
+            const partialSet = dataFixture.createSet({
+                kingdomCards: nonLiaisonCards,
+                specialCards: allies.slice(0, 1),
+            });
+            shuffleService = TestBed.inject(ShuffleService);
+
+            const actual = shuffleService.completeSet(partialSet, configuration);
+
+            expect(actual.specialCards).toEqual([]);
+        });
+
+        it('with set contains liaison but no ally should add an ally from configured editions', () => {
+            const liaisonCards = dataFixture.createCards(10, {
+                types: [dataFixture.createCardType({ id: CardTypeId.Liaison })],
+                isKingdomCard: true,
+            });
+            const allyCardsOfConfiguredExpansions = allies.slice(
+                0,
+                singleSpecialCardsCountOfConfiguredExpansions,
+            );
+            const expected = allies.slice(0, 1);
+            when(chanceServiceSpy.pickCards)
+                .calledWith(allyCardsOfConfiguredExpansions, 1)
+                .thenReturn(expected);
+            const partialSet = dataFixture.createSet({
+                kingdomCards: liaisonCards,
+                specialCards: [],
+            });
+            shuffleService = TestBed.inject(ShuffleService);
+
+            const actual = shuffleService.completeSet(partialSet, configuration);
+
+            expect(actual.specialCards).toEqual(expected);
+        });
+    });
+
     describe('shuffleSingleCard', () => {
         it('with no ally is available should not add an ally to the set', () => {
             const nonLiaisonCard = dataFixture.createCard({

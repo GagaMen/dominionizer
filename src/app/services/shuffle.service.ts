@@ -8,6 +8,7 @@ import { Edition } from '../models/edition';
 import { ChanceService } from './chance.service';
 import { CardService } from './card.service';
 import { Set } from '../models/set';
+import { SpecialCardsCount } from '../models/special-cards-count';
 
 interface RandomizableCards {
     kingdomCards: Card[];
@@ -20,6 +21,12 @@ interface RandomizableCards {
     prophecies: Card[];
 }
 
+interface SpecialCardRule {
+    countKey: keyof SpecialCardsCount;
+    cardTypeId: CardTypeId;
+    getCandidates: (randomizableCards: RandomizableCards) => Card[];
+}
+
 interface DependentSpecialCardRule {
     dependentCardTypeId: CardTypeId;
     triggeringCardTypeId: CardTypeId;
@@ -30,6 +37,34 @@ interface DependentSpecialCardRule {
     providedIn: 'root',
 })
 export class ShuffleService {
+    private static readonly kingdomCardsCount = 10;
+    private static readonly specialCardRules: SpecialCardRule[] = [
+        {
+            countKey: 'events',
+            cardTypeId: CardTypeId.Event,
+            getCandidates: (randomizableCards: RandomizableCards) => randomizableCards.events,
+        },
+        {
+            countKey: 'landmarks',
+            cardTypeId: CardTypeId.Landmark,
+            getCandidates: (randomizableCards: RandomizableCards) => randomizableCards.landmarks,
+        },
+        {
+            countKey: 'projects',
+            cardTypeId: CardTypeId.Project,
+            getCandidates: (randomizableCards: RandomizableCards) => randomizableCards.projects,
+        },
+        {
+            countKey: 'ways',
+            cardTypeId: CardTypeId.Way,
+            getCandidates: (randomizableCards: RandomizableCards) => randomizableCards.ways,
+        },
+        {
+            countKey: 'traits',
+            cardTypeId: CardTypeId.Trait,
+            getCandidates: (randomizableCards: RandomizableCards) => randomizableCards.traits,
+        },
+    ];
     private static readonly dependentSpecialCardRules: DependentSpecialCardRule[] = [
         {
             dependentCardTypeId: CardTypeId.Ally,
@@ -59,68 +94,6 @@ export class ShuffleService {
         prophecies: this.cardService.findByCardType(CardTypeId.Prophecy),
     };
 
-    private pickRandomSet(randomizableCards: RandomizableCards, configuration: Configuration): Set {
-        const kingdomCards = this.pickRandomCards(
-            randomizableCards.kingdomCards,
-            configuration.editions,
-            10,
-        );
-        const dependentSpecialCards = this.pickDependentSpecialCards(
-            kingdomCards,
-            randomizableCards,
-            configuration,
-        );
-
-        return {
-            kingdomCards,
-            specialCards: [
-                ...this.pickRandomCards(
-                    randomizableCards.events,
-                    configuration.editions,
-                    configuration.specialCardsCount.events,
-                ),
-                ...this.pickRandomCards(
-                    randomizableCards.landmarks,
-                    configuration.editions,
-                    configuration.specialCardsCount.landmarks,
-                ),
-                ...this.pickRandomCards(
-                    randomizableCards.projects,
-                    configuration.editions,
-                    configuration.specialCardsCount.projects,
-                ),
-                ...this.pickRandomCards(
-                    randomizableCards.ways,
-                    configuration.editions,
-                    configuration.specialCardsCount.ways,
-                ),
-                ...this.pickRandomCards(
-                    randomizableCards.traits,
-                    configuration.editions,
-                    configuration.specialCardsCount.traits,
-                ),
-                ...dependentSpecialCards,
-            ],
-        };
-    }
-
-    private pickDependentSpecialCards(
-        kingdomCards: Card[],
-        randomizableCards: RandomizableCards,
-        configuration: Configuration,
-    ): Card[] {
-        return ShuffleService.dependentSpecialCardRules.flatMap((rule: DependentSpecialCardRule) =>
-            this.containsCardOfType(kingdomCards, rule.triggeringCardTypeId)
-                ? this.pickRandomCards(
-                      rule.getCandidates(randomizableCards),
-                      configuration.editions,
-                      1,
-                      [],
-                  )
-                : [],
-        );
-    }
-
     private pickRandomCard(
         oldCard: Card,
         randomizableCards: RandomizableCards,
@@ -140,11 +113,12 @@ export class ShuffleService {
         randomizableCards: RandomizableCards,
     ): Card[] {
         const candidatesPerCardType = new Map<CardTypeId, Card[]>([
-            [CardTypeId.Event, randomizableCards.events],
-            [CardTypeId.Landmark, randomizableCards.landmarks],
-            [CardTypeId.Project, randomizableCards.projects],
-            [CardTypeId.Way, randomizableCards.ways],
-            [CardTypeId.Trait, randomizableCards.traits],
+            ...ShuffleService.specialCardRules.map(
+                (rule: SpecialCardRule): [CardTypeId, Card[]] => [
+                    rule.cardTypeId,
+                    rule.getCandidates(randomizableCards),
+                ],
+            ),
             ...ShuffleService.dependentSpecialCardRules.map(
                 (rule: DependentSpecialCardRule): [CardTypeId, Card[]] => [
                     rule.dependentCardTypeId,
@@ -219,7 +193,7 @@ export class ShuffleService {
         count: number,
         cardsToIgnore: Card[] = [],
     ): Card[] {
-        if (count === 0) {
+        if (count <= 0) {
             return [];
         }
 
@@ -241,13 +215,50 @@ export class ShuffleService {
         return cards.filter((card: Card) => !cardsToIgnore.includes(card));
     }
 
-    shuffleSet(): void {
-        const set = this.pickRandomSet(
-            this.randomizableCards,
-            this.configurationService.configuration(),
-        );
+    /**
+     * Fills a set up to the cards the configuration asks for: ten kingdom cards, the configured
+     * number of every special card type and the dependent special cards its kingdom cards pull in.
+     * Cards the set already contains are kept, a dependent special card without its trigger drops.
+     */
+    completeSet(partialSet: Set, configuration: Configuration): Set {
+        const kingdomCards = [
+            ...partialSet.kingdomCards,
+            ...this.pickRandomCards(
+                this.randomizableCards.kingdomCards,
+                configuration.editions,
+                ShuffleService.kingdomCardsCount - partialSet.kingdomCards.length,
+                partialSet.kingdomCards,
+            ),
+        ];
+        const specialCards = [...partialSet.specialCards];
 
-        this.setService.updateSet(set);
+        for (const rule of ShuffleService.specialCardRules) {
+            const presentCount = specialCards.filter((card: Card) =>
+                this.containsCardOfType([card], rule.cardTypeId),
+            ).length;
+
+            specialCards.push(
+                ...this.pickRandomCards(
+                    rule.getCandidates(this.randomizableCards),
+                    configuration.editions,
+                    configuration.specialCardsCount[rule.countKey] - presentCount,
+                    specialCards,
+                ),
+            );
+        }
+
+        const set: Set = { kingdomCards, specialCards };
+        this.updateDependentSpecialCards(set, this.randomizableCards, configuration);
+
+        return set;
+    }
+
+    shuffleSet(): void {
+        const emptySet: Set = { kingdomCards: [], specialCards: [] };
+
+        this.setService.updateSet(
+            this.completeSet(emptySet, this.configurationService.configuration()),
+        );
     }
 
     shuffleSingleCard(oldCard: Card): void {
