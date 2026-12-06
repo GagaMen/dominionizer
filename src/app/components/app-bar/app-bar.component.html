@@ -22,7 +22,7 @@
         </div>
         @if (appBarService.configuration().actions.length !== 0) {
             <div class="actions">
-                @for (action of visibleActions(); track action) {
+                @for (action of visibleActions(); track $index) {
                     @if (action.onClick) {
                         <button
                             mat-icon-button
@@ -52,7 +52,7 @@
                         <mat-icon>more_vert</mat-icon>
                     </button>
                     <mat-menu #overflowMenu="matMenu" xPosition="before">
-                        @for (action of overflowActions(); track action) {
+                        @for (action of overflowActions(); track $index) {
                             @if (action.onClick) {
                                 <button mat-menu-item (click)="action?.onClick()">
                                     <mat-icon>{{ action.icon }}</mat-icon>

@@ -1,0 +1,50 @@
+<div class="container">
+    <h1 i18n>Bookmarks</h1>
+
+    @if (entries().length === 0) {
+        <p class="empty-hint">
+            <mat-icon>bookmark</mat-icon>
+            <span i18n>No bookmarks yet. Bookmark a set on the set page to find it here.</span>
+        </p>
+    } @else {
+        <ul class="bookmark-list">
+            @for (entry of entries(); track entry.bookmark.id) {
+                <li class="bookmark">
+                    <button class="load-button" matRipple (click)="load(entry.bookmark)">
+                        <span class="title">
+                            @if (entry.bookmark.name) {
+                                {{ entry.bookmark.name }}
+                            } @else {
+                                {{ entry.bookmark.createdAt | date: 'mediumDate' }},
+                                {{ entry.bookmark.createdAt | date: 'shortTime' }}
+                            }
+                        </span>
+                        <span class="expansions">{{ entry.expansions }}</span>
+                    </button>
+                    <button
+                        mat-icon-button
+                        aria-label="Bookmark options"
+                        i18n-aria-label
+                        [matMenuTriggerFor]="bookmarkMenu"
+                        [matMenuTriggerData]="{ bookmark: entry.bookmark }"
+                    >
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+                </li>
+            }
+        </ul>
+    }
+
+    <mat-menu #bookmarkMenu="matMenu" xPosition="before">
+        <ng-template matMenuContent let-bookmark="bookmark">
+            <button mat-menu-item (click)="rename(bookmark)">
+                <mat-icon>edit</mat-icon>
+                <span i18n>Rename</span>
+            </button>
+            <button mat-menu-item (click)="delete(bookmark)">
+                <mat-icon>delete</mat-icon>
+                <span i18n>Delete</span>
+            </button>
+        </ng-template>
+    </mat-menu>
+</div>

@@ -7,6 +7,7 @@ import { CardService } from './card.service';
 import { Card } from '../models/card';
 import { EditionService } from './edition.service';
 import { StorageService } from './storage.service';
+import { isSpecialCardsCount } from '../utils/is-special-cards-count';
 
 const defaultSpecialCardsCount: SpecialCardsCount = {
     events: 0,
@@ -16,29 +17,8 @@ const defaultSpecialCardsCount: SpecialCardsCount = {
     traits: 0,
 };
 
-// derived from a typed object, so the compiler reports a key the interface adds or drops
-const specialCardsCountKeys: string[] = Object.keys(defaultSpecialCardsCount);
-
 function isEditionIds(value: unknown): value is string[] {
     return Array.isArray(value) && value.every((id: unknown) => typeof id === 'string');
-}
-
-function isSpecialCardsCount(value: unknown): value is SpecialCardsCount {
-    if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-        return false;
-    }
-
-    const entries = Object.entries(value);
-
-    return (
-        entries.length === specialCardsCountKeys.length &&
-        entries.every(
-            ([key, count]: [string, unknown]) =>
-                specialCardsCountKeys.includes(key) &&
-                Number.isInteger(count) &&
-                Number(count) >= 0,
-        )
-    );
 }
 
 @Injectable({

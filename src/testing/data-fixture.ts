@@ -12,6 +12,7 @@ import { Set } from 'src/app/models/set';
 import { GroupingOption, SortingOption } from 'src/app/services/set.service';
 import { SpecialCardsAvailability } from 'src/app/models/special-cards-availability';
 import { SpecialCardsCount } from 'src/app/models/special-cards-count';
+import { Bookmark } from 'src/app/models/bookmark';
 
 export class DataFixture {
     private chance: Chance.Chance = new Chance();
@@ -22,6 +23,7 @@ export class DataFixture {
     private editionTranslationIdCount = 0;
     private cardTypeTranslationIdCount = 0;
     private cardTranslationIdCount = 0;
+    private bookmarkIdCount = 0;
 
     createEdition(edition: Partial<Edition> = {}): Edition {
         return {
@@ -205,6 +207,26 @@ export class DataFixture {
             specialCards: this.createCards(2),
             ...set,
         };
+    }
+
+    createBookmark(bookmark: Partial<Bookmark> = {}): Bookmark {
+        return {
+            id: `bookmark-${++this.bookmarkIdCount}`,
+            kingdomCardIds: this.createCards(10).map((card: Card) => card.id),
+            specialCardIds: this.createCards(2).map((card: Card) => card.id),
+            editionIds: this.createEditions().map((edition: Edition) => edition.id),
+            specialCardsCount: this.createSpecialCardsCount(),
+            createdAt: this.chance.date().toISOString(),
+            ...bookmark,
+        };
+    }
+
+    createBookmarks(amount = 3, bookmark: Partial<Bookmark> = {}): Bookmark[] {
+        return this.createMultiple(
+            (bookmark?: Partial<Bookmark>) => this.createBookmark(bookmark),
+            amount,
+            bookmark,
+        );
     }
 
     createGroupingOption(): GroupingOption {

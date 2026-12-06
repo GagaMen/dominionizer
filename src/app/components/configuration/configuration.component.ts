@@ -9,8 +9,9 @@ import { SpecialCardsCount } from 'src/app/models/special-cards-count';
 import { Edition } from 'src/app/models/edition';
 import { Card } from 'src/app/models/card';
 import { MatIcon } from '@angular/material/icon';
-import { Router } from '@angular/router';
-import { MatFabButton } from '@angular/material/button';
+import { Router, RouterLink } from '@angular/router';
+import { MatAnchor, MatFabButton } from '@angular/material/button';
+import { BookmarkService } from 'src/app/services/bookmark.service';
 import { SpecialCardSelectComponent } from '../special-card-select/special-card-select.component';
 import { EditionSelectComponent } from '../edition-select/edition-select.component';
 import { MatStepper, MatStep, MatStepLabel } from '@angular/material/stepper';
@@ -34,8 +35,10 @@ export interface SpecialCardSelectViewData {
         MatStepper,
         MatStep,
         MatStepLabel,
+        MatAnchor,
         MatFabButton,
         MatIcon,
+        RouterLink,
     ],
     providers: [{ provide: STEPPER_GLOBAL_OPTIONS, useValue: { showError: true } }],
     templateUrl: './configuration.component.html',
@@ -47,6 +50,7 @@ export class ConfigurationComponent implements OnInit {
     editionService = inject(EditionService);
     configurationService = inject(ConfigurationService);
     cardService = inject(CardService);
+    bookmarkService = inject(BookmarkService);
 
     private readonly editionSelect = viewChild.required(EditionSelectComponent);
 

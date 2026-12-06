@@ -1,5 +1,11 @@
 @use '@angular/material' as mat;
 
+.saved-sets {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
 mat-stepper {
     border-radius: var(--mat-sys-corner-medium);
     box-shadow: var(--mat-sys-level1);

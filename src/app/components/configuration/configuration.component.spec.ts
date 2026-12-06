@@ -4,7 +4,7 @@ import { CardService } from './../../services/card.service';
 import { injectSpy, SpyObj } from './../../../testing/spy-obj';
 import { AppBarConfiguration } from './../../models/app-bar-configuration';
 import { AppBarService } from './../../services/app-bar.service';
-import { signal } from '@angular/core';
+import { signal, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import {
@@ -35,6 +35,8 @@ import { EditionSelectComponent } from '../edition-select/edition-select.compone
 import { SpecialCardSelectComponent } from '../special-card-select/special-card-select.component';
 import { provideRouter, Router } from '@angular/router';
 import { UntypedFormGroup } from '@angular/forms';
+import { BookmarkService } from 'src/app/services/bookmark.service';
+import { Bookmark } from 'src/app/models/bookmark';
 
 describe('ConfigurationComponent', () => {
     let component: ConfigurationComponent;
@@ -44,6 +46,7 @@ describe('ConfigurationComponent', () => {
     let editionServiceSpy: SpyObj<EditionService>;
     let configurationServiceSpy: SpyObj<ConfigurationService>;
     let cardServiceSpy: SpyObj<CardService>;
+    let bookmarks: WritableSignal<Bookmark[]>;
     let dataFixture: DataFixture;
 
     beforeEach(() => {
@@ -73,6 +76,10 @@ describe('ConfigurationComponent', () => {
                     provide: CardService,
                     useValue: {},
                 },
+                {
+                    provide: BookmarkService,
+                    useValue: {},
+                },
             ],
         }).overrideComponent(ConfigurationComponent, {
             remove: { imports: [EditionSelectComponent, SpecialCardSelectComponent] },
@@ -94,6 +101,9 @@ describe('ConfigurationComponent', () => {
         cardServiceSpy.cards = new Map<string, Card>(
             dataFixture.createCards().map((card: Card) => [card.id, card]),
         );
+
+        bookmarks = signal([]);
+        injectSpy(BookmarkService).bookmarks = bookmarks;
 
         fixture = TestBed.createComponent(ConfigurationComponent);
         harnessLoader = TestbedHarnessEnvironment.loader(fixture);
@@ -240,6 +250,24 @@ describe('ConfigurationComponent', () => {
     });
 
     describe('template', () => {
+        it('with no bookmarks should not render link to bookmarks', () => {
+            fixture.detectChanges();
+            const actual = fixture.debugElement.query(By.css('a[href="/bookmarks"]'));
+
+            expect(actual).toBeNull();
+        });
+
+        it('with bookmarks should render link to bookmarks', async () => {
+            bookmarks.set(dataFixture.createBookmarks(1));
+
+            fixture.detectChanges();
+            const actual = await harnessLoader.getHarness(
+                MatButtonHarness.with({ selector: 'a[href="/bookmarks"]' }),
+            );
+
+            expect(await actual.getText()).toBe('bookmarksBookmarks');
+        });
+
         it('should render vertical stepper', async () => {
             const actual = await harnessLoader.getHarness(
                 MatStepperHarness.with({ orientation: StepperOrientation.VERTICAL }),

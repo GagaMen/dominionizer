@@ -1,0 +1,14 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+    <h2 mat-dialog-title i18n>Rename bookmark</h2>
+    <mat-dialog-content>
+        <mat-form-field subscriptSizing="dynamic">
+            <mat-label i18n>Name</mat-label>
+            <input matInput formControlName="name" cdkFocusInitial />
+            <mat-hint i18n>Leave empty to show the date</mat-hint>
+        </mat-form-field>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button matButton type="button" mat-dialog-close i18n>Cancel</button>
+        <button matButton type="submit" i18n>Save</button>
+    </mat-dialog-actions>
+</form>

@@ -3,7 +3,12 @@ import { ShuffleService } from '../../services/shuffle.service';
 import { AppBarConfiguration } from '../../models/app-bar-configuration';
 import { injectSpy, SpyObj } from '../../../testing/spy-obj';
 import { AppBarService } from '../../services/app-bar.service';
-import { signal } from '@angular/core';
+import { signal, WritableSignal } from '@angular/core';
+import { Navigation, Router } from '@angular/router';
+import { MatSnackBar, MatSnackBarRef, TextOnlySnackBar } from '@angular/material/snack-bar';
+import { Subject } from 'rxjs';
+import { BookmarkService } from '../../services/bookmark.service';
+import { Bookmark } from '../../models/bookmark';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SetComponent } from './set.component';
@@ -28,6 +33,11 @@ describe('SetComponent', () => {
     let shuffleServiceSpy: SpyObj<ShuffleService>;
     let setServiceSpy: SpyObj<SetService>;
     let appBarServiceSpy: SpyObj<AppBarService>;
+    let bookmarkServiceSpy: SpyObj<BookmarkService>;
+    let snackBarSpy: SpyObj<MatSnackBar>;
+    let snackBarAction: Subject<void>;
+    let routerSpy: SpyObj<Router>;
+    let currentBookmark: WritableSignal<Bookmark | undefined>;
     let dataFixture: DataFixture;
 
     beforeEach(() => {
@@ -50,6 +60,15 @@ describe('SetComponent', () => {
                         updateConfiguration: vi.fn(),
                     },
                 },
+                {
+                    provide: BookmarkService,
+                    useValue: { add: vi.fn(), remove: vi.fn(), restore: vi.fn() },
+                },
+                { provide: MatSnackBar, useValue: { open: vi.fn() } },
+                {
+                    provide: Router,
+                    useValue: { currentNavigation: signal(null), navigate: vi.fn() },
+                },
             ],
         }).overrideComponent(SetComponent, {
             remove: {
@@ -70,6 +89,15 @@ describe('SetComponent', () => {
         setServiceSpy = injectSpy(SetService);
         setServiceSpy.set = signal(dataFixture.createSet());
         appBarServiceSpy = injectSpy(AppBarService);
+        currentBookmark = signal(undefined);
+        bookmarkServiceSpy = injectSpy(BookmarkService);
+        bookmarkServiceSpy.currentBookmark = currentBookmark;
+        snackBarAction = new Subject<void>();
+        snackBarSpy = injectSpy(MatSnackBar);
+        snackBarSpy.open.mockReturnValue({
+            onAction: () => snackBarAction,
+        } as unknown as MatSnackBarRef<TextOnlySnackBar>);
+        routerSpy = injectSpy(Router);
 
         fixture = TestBed.createComponent(SetComponent);
         harnessLoader = TestbedHarnessEnvironment.loader(fixture);
@@ -97,6 +125,21 @@ describe('SetComponent', () => {
             expect(shuffleSpy).toHaveBeenCalled();
         });
 
+        it('with navigation to a loaded set should not shuffle', () => {
+            routerSpy.currentNavigation = signal({
+                extras: { state: { loadedSet: true } },
+            } as unknown as Navigation);
+            fixture = TestBed.createComponent(SetComponent);
+            component = fixture.componentInstance;
+            const shuffleSpy = vi.spyOn(component, 'shuffle').mockReturnValue(undefined);
+
+            fixture.detectChanges();
+
+            expect(shuffleSpy).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('constructor', () => {
         it('should update AppBarConfiguration correctly', () => {
             // distinct contents, the configuration is compared by deep equality
             const cardViewMatMenu = { panelId: 'card-view-menu' } as MatMenu;
@@ -120,6 +163,12 @@ describe('SetComponent', () => {
                         overflow: true,
                     },
                     {
+                        icon: 'bookmark_border',
+                        label: 'Add bookmark',
+                        onClick: expect.any(Function),
+                        overflow: true,
+                    },
+                    {
                         icon: 'casino',
                         label: 'Shuffle set',
                         onClick: expect.any(Function),
@@ -127,12 +176,70 @@ describe('SetComponent', () => {
                 ],
             });
             const shuffleSpy = vi.spyOn(component, 'shuffle').mockReturnValue(undefined);
+            const toggleBookmarkSpy = vi
+                .spyOn(component, 'toggleBookmark')
+                .mockReturnValue(undefined);
 
             fixture.detectChanges();
-            appBarServiceSpy.updateConfiguration.mock.calls[0][0].actions[2].onClick?.();
+            const actions = appBarServiceSpy.updateConfiguration.mock.lastCall![0].actions;
+            actions[2].onClick?.();
+            actions[3].onClick?.();
 
             expect(appBarServiceSpy.updateConfiguration).toHaveBeenCalledWith(configuration);
+            expect(toggleBookmarkSpy).toHaveBeenCalled();
             expect(shuffleSpy).toHaveBeenCalled();
+        });
+
+        it('with current set is bookmarked should offer to remove bookmark', () => {
+            vi.spyOn(component, 'shuffle').mockReturnValue(undefined);
+            fixture.detectChanges();
+
+            currentBookmark.set(dataFixture.createBookmark());
+            fixture.detectChanges();
+            const actual = appBarServiceSpy.updateConfiguration.mock.lastCall![0].actions[2];
+
+            expect(actual).toEqual(
+                expect.objectContaining({ icon: 'bookmark', label: 'Remove bookmark' }),
+            );
+        });
+    });
+
+    describe('toggleBookmark', () => {
+        it('with current set is not bookmarked should bookmark it', () => {
+            component.toggleBookmark();
+
+            expect(bookmarkServiceSpy.add).toHaveBeenCalled();
+            expect(snackBarSpy.open).toHaveBeenCalledWith('Set bookmarked', 'View');
+        });
+
+        it('with "View" clicked after bookmarking should navigate to bookmarks', () => {
+            component.toggleBookmark();
+
+            snackBarAction.next();
+
+            expect(routerSpy.navigate).toHaveBeenCalledWith(['/bookmarks']);
+        });
+
+        it('with current set is bookmarked should remove bookmark', () => {
+            const bookmark = dataFixture.createBookmark();
+            currentBookmark.set(bookmark);
+
+            component.toggleBookmark();
+
+            expect(bookmarkServiceSpy.remove).toHaveBeenCalledWith(bookmark.id);
+            expect(snackBarSpy.open).toHaveBeenCalledWith('Bookmark removed', 'Undo', {
+                duration: SetComponent.undoDuration,
+            });
+        });
+
+        it('with "Undo" clicked after removing should restore bookmark', () => {
+            const bookmark = dataFixture.createBookmark();
+            currentBookmark.set(bookmark);
+            component.toggleBookmark();
+
+            snackBarAction.next();
+
+            expect(bookmarkServiceSpy.restore).toHaveBeenCalledWith(bookmark);
         });
     });
 

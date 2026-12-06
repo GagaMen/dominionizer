@@ -23,6 +23,119 @@
           <context context-type="linenumber">48,49</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="168780555963912414" datatype="html">
+        <source>Rename bookmark</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmark-rename-dialog/bookmark-rename-dialog.component.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8953033926734869941" datatype="html">
+        <source>Name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmark-rename-dialog/bookmark-rename-dialog.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3043738675654447331" datatype="html">
+        <source>Leave empty to show the date</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmark-rename-dialog/bookmark-rename-dialog.component.html</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2159130950882492111" datatype="html">
+        <source>Cancel</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmark-rename-dialog/bookmark-rename-dialog.component.html</context>
+          <context context-type="linenumber">11,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3768927257183755959" datatype="html">
+        <source>Save</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmark-rename-dialog/bookmark-rename-dialog.component.html</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1792806198663410166" datatype="html">
+        <source>Bookmarks</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.html</context>
+          <context context-type="linenumber">2,4</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/configuration/configuration.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6380958837430144413" datatype="html">
+        <source>No bookmarks yet. Bookmark a set on the set page to find it here.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5782347932822655965" datatype="html">
+        <source>Bookmark options</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.html</context>
+          <context context-type="linenumber">26,27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6041115344061899387" datatype="html">
+        <source>Rename</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.html</context>
+          <context context-type="linenumber">42,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7022070615528435141" datatype="html">
+        <source>Delete</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.html</context>
+          <context context-type="linenumber">46,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="502395369228882116" datatype="html">
+        <source>This bookmark can no longer be loaded.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9112851686335926959" datatype="html">
+        <source>1 card is no longer available and was replaced by a random card.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3142567737815763324" datatype="html">
+        <source><x id="count" equiv-text="count"/> cards are no longer available and were replaced by random cards.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.ts</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9213956074754832694" datatype="html">
+        <source>Bookmark deleted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.ts</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5775346636203685655" datatype="html">
+        <source>Undo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.ts</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
+          <context context-type="linenumber">128</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7718887692564580762" datatype="html">
         <source><x id="amount" equiv-text="symbol.amount"/> Debt</source>
         <context-group purpose="location">
@@ -63,7 +176,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4046649033157042513" datatype="html">
@@ -119,7 +232,7 @@
         <source>Choose at least one expansion</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/configuration/configuration.component.html</context>
-          <context context-type="linenumber">6,7</context>
+          <context context-type="linenumber">13,14</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edition-select/edition-select.component.html</context>
@@ -130,14 +243,14 @@
         <source>Expansions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/configuration/configuration.component.html</context>
-          <context context-type="linenumber">9,10</context>
+          <context context-type="linenumber">16,17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2291803468187751330" datatype="html">
         <source>Special Cards</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/configuration/configuration.component.html</context>
-          <context context-type="linenumber">21,22</context>
+          <context context-type="linenumber">28,29</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.html</context>
@@ -148,7 +261,7 @@
         <source>generate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/configuration/configuration.component.html</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1616102757855967475" datatype="html">
@@ -232,14 +345,49 @@
         <source>Sort</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="523910090432848108" datatype="html">
+        <source>Remove bookmark</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
+          <context context-type="linenumber">83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6585162901723004164" datatype="html">
+        <source>Add bookmark</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
+          <context context-type="linenumber">83</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8765036995455846667" datatype="html">
         <source>Shuffle set</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="832460946383884575" datatype="html">
+        <source>Set bookmarked</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
+          <context context-type="linenumber">120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2509141182388535183" datatype="html">
+        <source>View</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
+          <context context-type="linenumber">120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4165656614631046778" datatype="html">
+        <source>Bookmark removed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
+          <context context-type="linenumber">128</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5729418620241283277" datatype="html">
