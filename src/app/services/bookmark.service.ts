@@ -1,15 +1,11 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Bookmark, LoadedBookmark } from '../models/bookmark';
+import { Bookmark } from '../models/bookmark';
 import { Card } from '../models/card';
-import { Configuration } from '../models/configuration';
-import { Edition } from '../models/edition';
+import { LoadedSet } from '../models/loaded-set';
 import { Set } from '../models/set';
 import { isBookmarks } from '../utils/is-bookmarks';
-import { CardService } from './card.service';
-import { ConfigurationService } from './configuration.service';
-import { EditionService } from './edition.service';
 import { SetService } from './set.service';
-import { ShuffleService } from './shuffle.service';
+import { SetSnapshotService } from './set-snapshot.service';
 import { StorageService } from './storage.service';
 
 function cardIds(cards: Card[]): string[] {
@@ -31,11 +27,8 @@ function newestFirst(firstBookmark: Bookmark, secondBookmark: Bookmark): number 
     providedIn: 'root',
 })
 export class BookmarkService {
-    private cardService = inject(CardService);
-    private configurationService = inject(ConfigurationService);
-    private editionService = inject(EditionService);
     private setService = inject(SetService);
-    private shuffleService = inject(ShuffleService);
+    private setSnapshotService = inject(SetSnapshotService);
     private storageService = inject(StorageService);
 
     static readonly storageKey = 'bookmarks';
@@ -73,14 +66,9 @@ export class BookmarkService {
             return currentBookmark;
         }
 
-        const set = this.setService.set();
-        const configuration = this.configurationService.configuration();
         const bookmark: Bookmark = {
             id: crypto.randomUUID(),
-            kingdomCardIds: cardIds(set.kingdomCards),
-            specialCardIds: cardIds(set.specialCards),
-            editionIds: configuration.editions.map((edition: Edition) => edition.id),
-            specialCardsCount: configuration.specialCardsCount,
+            ...this.setSnapshotService.fromCurrentSet(),
             createdAt: new Date().toISOString(),
         };
 
@@ -122,64 +110,18 @@ export class BookmarkService {
         );
     }
 
-    /** Returns the expansions the cards of a bookmark come from, in the order of the editions. */
-    expansionsOf(bookmark: Bookmark): string[] {
-        const editionIds = this.findCards([...bookmark.kingdomCardIds, ...bookmark.specialCardIds])
-            .flatMap((card: Card) => card.editions)
-            .map((edition: Edition) => edition.id)
-            .filter((id: string) => bookmark.editionIds.includes(id));
-        const expansions = this.editionService.editions
-            .filter((edition: Edition) => editionIds.includes(edition.id))
-            .map((edition: Edition) => edition.expansion);
-
-        // first and second edition of an expansion share its name
-        return expansions.filter(
-            (expansion: string, index: number) => expansions.indexOf(expansion) === index,
-        );
-    }
-
     /**
      * Makes the set and the configuration of a bookmark the current ones. A card the data no longer
      * contains is replaced by a random card, and the bookmark keeps the replacement.
      */
-    load(bookmark: Bookmark): LoadedBookmark | undefined {
-        // ids of editions the current data no longer contains drop out here
-        const editions = this.editionService.editions.filter((edition: Edition) =>
-            bookmark.editionIds.includes(edition.id),
-        );
-        if (editions.length === 0) {
-            return undefined;
+    load(bookmark: Bookmark): LoadedSet | undefined {
+        const loadedSet = this.setSnapshotService.load(bookmark);
+
+        if (loadedSet !== undefined && loadedSet.replacedCardsCount > 0) {
+            this.keepReplacements(bookmark, loadedSet.set);
         }
 
-        const configuration: Configuration = {
-            editions,
-            specialCardsCount: bookmark.specialCardsCount,
-        };
-        const storedSet: Set = {
-            kingdomCards: this.findCards(bookmark.kingdomCardIds),
-            specialCards: this.findCards(bookmark.specialCardIds),
-        };
-        const set = this.shuffleService.completeSet(storedSet, configuration);
-        const replacedCardsCount =
-            bookmark.kingdomCardIds.length +
-            bookmark.specialCardIds.length -
-            storedSet.kingdomCards.length -
-            storedSet.specialCards.length;
-
-        this.configurationService.updateEditions(configuration.editions);
-        this.configurationService.updateSpecialCardsCount(configuration.specialCardsCount);
-        this.setService.updateSet(set);
-        if (replacedCardsCount > 0) {
-            this.keepReplacements(bookmark, set);
-        }
-
-        return { replacedCardsCount };
-    }
-
-    private findCards(ids: string[]): Card[] {
-        return ids
-            .map((id: string) => this.cardService.cards.get(id))
-            .filter((card: Card | undefined) => card !== undefined);
+        return loadedSet;
     }
 
     /** Writes the replacements back, so the next load finds the same set. */

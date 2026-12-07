@@ -10,6 +10,8 @@ import { Router } from '@angular/router';
 import { Bookmark } from 'src/app/models/bookmark';
 import { AppBarService } from 'src/app/services/app-bar.service';
 import { BookmarkService } from 'src/app/services/bookmark.service';
+import { SetSnapshotService } from 'src/app/services/set-snapshot.service';
+import { replacedCardsMessage } from 'src/app/utils/replaced-cards-message';
 import {
     BookmarkRenameDialogComponent,
     BookmarkRenameDialogData,
@@ -39,6 +41,7 @@ export interface BookmarkEntry {
 export class BookmarksComponent implements OnInit {
     private appBarService = inject(AppBarService);
     private bookmarkService = inject(BookmarkService);
+    private setSnapshotService = inject(SetSnapshotService);
     private dialog = inject(MatDialog);
     private router = inject(Router);
     private snackBar = inject(MatSnackBar);
@@ -46,7 +49,7 @@ export class BookmarksComponent implements OnInit {
     readonly entries = computed<BookmarkEntry[]>(() =>
         this.bookmarkService.bookmarks().map((bookmark: Bookmark) => ({
             bookmark,
-            expansions: this.bookmarkService.expansionsOf(bookmark).join(', '),
+            expansions: this.setSnapshotService.expansionsOf(bookmark).join(', '),
         })),
     );
 
@@ -65,16 +68,9 @@ export class BookmarksComponent implements OnInit {
             return;
         }
 
-        const count = loadedBookmark.replacedCardsCount;
-        if (count === 1) {
-            this.snackBar.open(
-                $localize`1 card is no longer available and was replaced by a random card.`,
-            );
-        }
-        if (count > 1) {
-            this.snackBar.open(
-                $localize`${count}:count: cards are no longer available and were replaced by random cards.`,
-            );
+        const message = replacedCardsMessage(loadedBookmark.replacedCardsCount);
+        if (message !== undefined) {
+            this.snackBar.open(message);
         }
 
         const state: SetNavigationState = { loadedSet: true };

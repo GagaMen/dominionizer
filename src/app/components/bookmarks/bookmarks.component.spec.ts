@@ -15,6 +15,7 @@ import { BookmarkRenameDialogComponent } from '../bookmark-rename-dialog/bookmar
 import { SetComponent } from '../set/set.component';
 import { AppBarService } from 'src/app/services/app-bar.service';
 import { BookmarkService } from 'src/app/services/bookmark.service';
+import { SetSnapshotService } from 'src/app/services/set-snapshot.service';
 import { Bookmark } from 'src/app/models/bookmark';
 import { injectSpy, SpyObj } from 'src/testing/spy-obj';
 import { DataFixture } from 'src/testing/data-fixture';
@@ -25,6 +26,7 @@ describe('BookmarksComponent', () => {
     let harnessLoader: HarnessLoader;
     let appBarServiceSpy: SpyObj<AppBarService>;
     let bookmarkServiceSpy: SpyObj<BookmarkService>;
+    let setSnapshotServiceSpy: SpyObj<SetSnapshotService>;
     let dialogSpy: SpyObj<MatDialog>;
     let routerSpy: SpyObj<Router>;
     let snackBarSpy: SpyObj<MatSnackBar>;
@@ -40,13 +42,13 @@ describe('BookmarksComponent', () => {
                 {
                     provide: BookmarkService,
                     useValue: {
-                        expansionsOf: vi.fn(),
                         load: vi.fn(),
                         remove: vi.fn(),
                         rename: vi.fn(),
                         restore: vi.fn(),
                     },
                 },
+                { provide: SetSnapshotService, useValue: { expansionsOf: vi.fn() } },
                 { provide: MatDialog, useValue: { open: vi.fn() } },
                 { provide: Router, useValue: { navigate: vi.fn() } },
                 { provide: MatSnackBar, useValue: { open: vi.fn() } },
@@ -58,7 +60,8 @@ describe('BookmarksComponent', () => {
         bookmarks = signal([]);
         bookmarkServiceSpy = injectSpy(BookmarkService);
         bookmarkServiceSpy.bookmarks = bookmarks;
-        bookmarkServiceSpy.expansionsOf.mockReturnValue([]);
+        setSnapshotServiceSpy = injectSpy(SetSnapshotService);
+        setSnapshotServiceSpy.expansionsOf.mockReturnValue([]);
         dialogSpy = injectSpy(MatDialog);
         routerSpy = injectSpy(Router);
         snackBarAction = new Subject<void>();
@@ -92,7 +95,10 @@ describe('BookmarksComponent', () => {
     describe('load', () => {
         it('should load bookmark and navigate to set without shuffling', () => {
             const bookmark = dataFixture.createBookmark();
-            bookmarkServiceSpy.load.mockReturnValue({ replacedCardsCount: 0 });
+            bookmarkServiceSpy.load.mockReturnValue({
+                set: dataFixture.createSet(),
+                replacedCardsCount: 0,
+            });
 
             component.load(bookmark);
 
@@ -104,7 +110,10 @@ describe('BookmarksComponent', () => {
         });
 
         it('with one card replaced should tell so', () => {
-            bookmarkServiceSpy.load.mockReturnValue({ replacedCardsCount: 1 });
+            bookmarkServiceSpy.load.mockReturnValue({
+                set: dataFixture.createSet(),
+                replacedCardsCount: 1,
+            });
 
             component.load(dataFixture.createBookmark());
 
@@ -114,7 +123,10 @@ describe('BookmarksComponent', () => {
         });
 
         it('with several cards replaced should tell their number', () => {
-            bookmarkServiceSpy.load.mockReturnValue({ replacedCardsCount: 3 });
+            bookmarkServiceSpy.load.mockReturnValue({
+                set: dataFixture.createSet(),
+                replacedCardsCount: 3,
+            });
 
             component.load(dataFixture.createBookmark());
 
@@ -208,7 +220,7 @@ describe('BookmarksComponent', () => {
             const unnamedBookmark = dataFixture.createBookmark({
                 createdAt: '2026-12-01T20:14:00',
             });
-            when(bookmarkServiceSpy.expansionsOf)
+            when(setSnapshotServiceSpy.expansionsOf)
                 .calledWith(namedBookmark)
                 .thenReturn(['Seaside', 'Prosperity']);
             bookmarks.set([namedBookmark, unnamedBookmark]);

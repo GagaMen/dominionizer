@@ -13,6 +13,7 @@ import { GroupingOption, SortingOption } from 'src/app/services/set.service';
 import { SpecialCardsAvailability } from 'src/app/models/special-cards-availability';
 import { SpecialCardsCount } from 'src/app/models/special-cards-count';
 import { Bookmark } from 'src/app/models/bookmark';
+import { SetSnapshot } from 'src/app/models/set-snapshot';
 
 export class DataFixture {
     private chance: Chance.Chance = new Chance();
@@ -209,13 +210,20 @@ export class DataFixture {
         };
     }
 
-    createBookmark(bookmark: Partial<Bookmark> = {}): Bookmark {
+    createSetSnapshot(snapshot: Partial<SetSnapshot> = {}): SetSnapshot {
         return {
-            id: `bookmark-${++this.bookmarkIdCount}`,
             kingdomCardIds: this.createCards(10).map((card: Card) => card.id),
             specialCardIds: this.createCards(2).map((card: Card) => card.id),
             editionIds: this.createEditions().map((edition: Edition) => edition.id),
             specialCardsCount: this.createSpecialCardsCount(),
+            ...snapshot,
+        };
+    }
+
+    createBookmark(bookmark: Partial<Bookmark> = {}): Bookmark {
+        return {
+            id: `bookmark-${++this.bookmarkIdCount}`,
+            ...this.createSetSnapshot(),
             createdAt: this.chance.date().toISOString(),
             ...bookmark,
         };
