@@ -16,6 +16,7 @@ import { SetComponent } from '../set/set.component';
 import { AppBarService } from 'src/app/services/app-bar.service';
 import { BookmarkService } from 'src/app/services/bookmark.service';
 import { SetSnapshotService } from 'src/app/services/set-snapshot.service';
+import { ShareService } from 'src/app/services/share.service';
 import { Bookmark } from 'src/app/models/bookmark';
 import { injectSpy, SpyObj } from 'src/testing/spy-obj';
 import { DataFixture } from 'src/testing/data-fixture';
@@ -27,6 +28,7 @@ describe('BookmarksComponent', () => {
     let appBarServiceSpy: SpyObj<AppBarService>;
     let bookmarkServiceSpy: SpyObj<BookmarkService>;
     let setSnapshotServiceSpy: SpyObj<SetSnapshotService>;
+    let shareServiceSpy: SpyObj<ShareService>;
     let dialogSpy: SpyObj<MatDialog>;
     let routerSpy: SpyObj<Router>;
     let snackBarSpy: SpyObj<MatSnackBar>;
@@ -49,6 +51,7 @@ describe('BookmarksComponent', () => {
                     },
                 },
                 { provide: SetSnapshotService, useValue: { expansionsOf: vi.fn() } },
+                { provide: ShareService, useValue: { share: vi.fn() } },
                 { provide: MatDialog, useValue: { open: vi.fn() } },
                 { provide: Router, useValue: { navigate: vi.fn() } },
                 { provide: MatSnackBar, useValue: { open: vi.fn() } },
@@ -62,6 +65,8 @@ describe('BookmarksComponent', () => {
         bookmarkServiceSpy.bookmarks = bookmarks;
         setSnapshotServiceSpy = injectSpy(SetSnapshotService);
         setSnapshotServiceSpy.expansionsOf.mockReturnValue([]);
+        shareServiceSpy = injectSpy(ShareService);
+        shareServiceSpy.share.mockResolvedValue(undefined);
         dialogSpy = injectSpy(MatDialog);
         routerSpy = injectSpy(Router);
         snackBarAction = new Subject<void>();
@@ -142,6 +147,16 @@ describe('BookmarksComponent', () => {
 
             expect(snackBarSpy.open).toHaveBeenCalledWith('This bookmark can no longer be loaded.');
             expect(routerSpy.navigate).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('share', () => {
+        it('should share bookmark', () => {
+            const bookmark = dataFixture.createBookmark();
+
+            component.share(bookmark);
+
+            expect(shareServiceSpy.share).toHaveBeenCalledWith(bookmark);
         });
     });
 
@@ -245,7 +260,7 @@ describe('BookmarksComponent', () => {
             expect(loadSpy).toHaveBeenCalledWith(bookmark);
         });
 
-        it('should render menu with "Rename" and "Delete" for each bookmark', async () => {
+        it('should render menu with "Rename", "Share" and "Delete" for each bookmark', async () => {
             const bookmark = dataFixture.createBookmark();
             bookmarks.set([bookmark]);
             const renameSpy = vi.spyOn(component, 'rename').mockReturnValue(undefined);
@@ -257,8 +272,21 @@ describe('BookmarksComponent', () => {
             const actual = await Promise.all(items.map((item) => item.getText()));
             await items[0].click();
 
-            expect(actual).toEqual(['editRename', 'deleteDelete']);
+            expect(actual).toEqual(['editRename', 'shareShare', 'deleteDelete']);
             expect(renameSpy).toHaveBeenCalledWith(bookmark);
+        });
+
+        it('with "Share" clicked should share bookmark', async () => {
+            const bookmark = dataFixture.createBookmark();
+            bookmarks.set([bookmark]);
+            const shareSpy = vi.spyOn(component, 'share').mockReturnValue(undefined);
+            fixture.detectChanges();
+            const menu = await harnessLoader.getHarness(MatMenuHarness);
+            await menu.open();
+
+            await menu.clickItem({ text: 'shareShare' });
+
+            expect(shareSpy).toHaveBeenCalledWith(bookmark);
         });
     });
 });

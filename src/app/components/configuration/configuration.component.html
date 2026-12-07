@@ -1,11 +1,14 @@
 <div class="container">
-    @if (bookmarkService.bookmarks().length > 0) {
-        <div class="saved-sets">
+    <div class="saved-sets">
+        @if (bookmarkService.bookmarks().length > 0) {
             <a matButton="tonal" routerLink="/bookmarks">
                 <mat-icon>bookmarks</mat-icon><ng-container i18n>Bookmarks</ng-container>
             </a>
-        </div>
-    }
+        }
+        <button matButton="tonal" type="button" (click)="loadFromCode()">
+            <mat-icon>link</mat-icon><ng-container i18n>Load from code</ng-container>
+        </button>
+    </div>
     <mat-stepper orientation="vertical">
         <mat-step
             [stepControl]="editionSelect.formGroup"

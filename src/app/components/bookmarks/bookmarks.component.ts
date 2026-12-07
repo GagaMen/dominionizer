@@ -11,6 +11,7 @@ import { Bookmark } from 'src/app/models/bookmark';
 import { AppBarService } from 'src/app/services/app-bar.service';
 import { BookmarkService } from 'src/app/services/bookmark.service';
 import { SetSnapshotService } from 'src/app/services/set-snapshot.service';
+import { ShareService } from 'src/app/services/share.service';
 import { replacedCardsMessage } from 'src/app/utils/replaced-cards-message';
 import {
     BookmarkRenameDialogComponent,
@@ -42,6 +43,7 @@ export class BookmarksComponent implements OnInit {
     private appBarService = inject(AppBarService);
     private bookmarkService = inject(BookmarkService);
     private setSnapshotService = inject(SetSnapshotService);
+    private shareService = inject(ShareService);
     private dialog = inject(MatDialog);
     private router = inject(Router);
     private snackBar = inject(MatSnackBar);
@@ -75,6 +77,10 @@ export class BookmarksComponent implements OnInit {
 
         const state: SetNavigationState = { loadedSet: true };
         void this.router.navigate(['/set'], { state });
+    }
+
+    share(bookmark: Bookmark): void {
+        void this.shareService.share(bookmark);
     }
 
     rename(bookmark: Bookmark): void {

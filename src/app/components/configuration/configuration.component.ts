@@ -10,7 +10,14 @@ import { Edition } from 'src/app/models/edition';
 import { Card } from 'src/app/models/card';
 import { MatIcon } from '@angular/material/icon';
 import { Router, RouterLink } from '@angular/router';
-import { MatAnchor, MatFabButton } from '@angular/material/button';
+import { MatAnchor, MatButton, MatFabButton } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { SetSnapshot } from 'src/app/models/set-snapshot';
+import { SetSnapshotService } from 'src/app/services/set-snapshot.service';
+import { replacedCardsMessage } from 'src/app/utils/replaced-cards-message';
+import { LoadFromCodeDialogComponent } from '../load-from-code-dialog/load-from-code-dialog.component';
+import { SetNavigationState } from '../set/set.component';
 import { BookmarkService } from 'src/app/services/bookmark.service';
 import { SpecialCardSelectComponent } from '../special-card-select/special-card-select.component';
 import { EditionSelectComponent } from '../edition-select/edition-select.component';
@@ -36,6 +43,7 @@ export interface SpecialCardSelectViewData {
         MatStep,
         MatStepLabel,
         MatAnchor,
+        MatButton,
         MatFabButton,
         MatIcon,
         RouterLink,
@@ -51,6 +59,9 @@ export class ConfigurationComponent implements OnInit {
     configurationService = inject(ConfigurationService);
     cardService = inject(CardService);
     bookmarkService = inject(BookmarkService);
+    private setSnapshotService = inject(SetSnapshotService);
+    private dialog = inject(MatDialog);
+    private snackBar = inject(MatSnackBar);
 
     private readonly editionSelect = viewChild.required(EditionSelectComponent);
 
@@ -105,5 +116,35 @@ export class ConfigurationComponent implements OnInit {
         }
 
         void this.router.navigate(['/set']);
+    }
+
+    /** Asks for a shared link or code and shows its set, like loading a bookmark. */
+    loadFromCode(): void {
+        this.dialog
+            .open<LoadFromCodeDialogComponent, undefined, SetSnapshot>(LoadFromCodeDialogComponent)
+            .afterClosed()
+            .subscribe((snapshot: SetSnapshot | undefined) => {
+                if (snapshot !== undefined) {
+                    this.load(snapshot);
+                }
+            });
+    }
+
+    private load(snapshot: SetSnapshot): void {
+        const loadedSet = this.setSnapshotService.load(snapshot);
+
+        // the dialog checked the code against the editions already, so this is not expected
+        if (loadedSet === undefined) {
+            this.snackBar.open($localize`This link is invalid.`);
+            return;
+        }
+
+        const message = replacedCardsMessage(loadedSet.replacedCardsCount);
+        if (message !== undefined) {
+            this.snackBar.open(message);
+        }
+
+        const state: SetNavigationState = { loadedSet: true };
+        void this.router.navigate(['/set'], { state });
     }
 }

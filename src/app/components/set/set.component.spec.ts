@@ -8,6 +8,8 @@ import { Navigation, Router } from '@angular/router';
 import { MatSnackBar, MatSnackBarRef, TextOnlySnackBar } from '@angular/material/snack-bar';
 import { Subject } from 'rxjs';
 import { BookmarkService } from '../../services/bookmark.service';
+import { SetSnapshotService } from '../../services/set-snapshot.service';
+import { ShareService } from '../../services/share.service';
 import { Bookmark } from '../../models/bookmark';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -34,6 +36,8 @@ describe('SetComponent', () => {
     let setServiceSpy: SpyObj<SetService>;
     let appBarServiceSpy: SpyObj<AppBarService>;
     let bookmarkServiceSpy: SpyObj<BookmarkService>;
+    let setSnapshotServiceSpy: SpyObj<SetSnapshotService>;
+    let shareServiceSpy: SpyObj<ShareService>;
     let snackBarSpy: SpyObj<MatSnackBar>;
     let snackBarAction: Subject<void>;
     let routerSpy: SpyObj<Router>;
@@ -64,6 +68,8 @@ describe('SetComponent', () => {
                     provide: BookmarkService,
                     useValue: { add: vi.fn(), remove: vi.fn(), restore: vi.fn() },
                 },
+                { provide: SetSnapshotService, useValue: { fromCurrentSet: vi.fn() } },
+                { provide: ShareService, useValue: { share: vi.fn() } },
                 { provide: MatSnackBar, useValue: { open: vi.fn() } },
                 {
                     provide: Router,
@@ -92,6 +98,9 @@ describe('SetComponent', () => {
         currentBookmark = signal(undefined);
         bookmarkServiceSpy = injectSpy(BookmarkService);
         bookmarkServiceSpy.currentBookmark = currentBookmark;
+        setSnapshotServiceSpy = injectSpy(SetSnapshotService);
+        shareServiceSpy = injectSpy(ShareService);
+        shareServiceSpy.share.mockResolvedValue(undefined);
         snackBarAction = new Subject<void>();
         snackBarSpy = injectSpy(MatSnackBar);
         snackBarSpy.open.mockReturnValue({
@@ -169,6 +178,12 @@ describe('SetComponent', () => {
                         overflow: true,
                     },
                     {
+                        icon: 'share',
+                        label: 'Share set',
+                        onClick: expect.any(Function),
+                        overflow: true,
+                    },
+                    {
                         icon: 'casino',
                         label: 'Shuffle set',
                         onClick: expect.any(Function),
@@ -179,14 +194,17 @@ describe('SetComponent', () => {
             const toggleBookmarkSpy = vi
                 .spyOn(component, 'toggleBookmark')
                 .mockReturnValue(undefined);
+            const shareSpy = vi.spyOn(component, 'share').mockReturnValue(undefined);
 
             fixture.detectChanges();
             const actions = appBarServiceSpy.updateConfiguration.mock.lastCall![0].actions;
             actions[2].onClick?.();
             actions[3].onClick?.();
+            actions[4].onClick?.();
 
             expect(appBarServiceSpy.updateConfiguration).toHaveBeenCalledWith(configuration);
             expect(toggleBookmarkSpy).toHaveBeenCalled();
+            expect(shareSpy).toHaveBeenCalled();
             expect(shuffleSpy).toHaveBeenCalled();
         });
 
@@ -201,6 +219,17 @@ describe('SetComponent', () => {
             expect(actual).toEqual(
                 expect.objectContaining({ icon: 'bookmark', label: 'Remove bookmark' }),
             );
+        });
+    });
+
+    describe('share', () => {
+        it('should share snapshot of current set', () => {
+            const snapshot = dataFixture.createSetSnapshot();
+            setSnapshotServiceSpy.fromCurrentSet.mockReturnValue(snapshot);
+
+            component.share();
+
+            expect(shareServiceSpy.share).toHaveBeenCalledWith(snapshot);
         });
     });
 

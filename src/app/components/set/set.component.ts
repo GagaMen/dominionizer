@@ -5,6 +5,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ShuffleService } from '../../services/shuffle.service';
 import { SetService } from 'src/app/services/set.service';
 import { BookmarkService } from 'src/app/services/bookmark.service';
+import { SetSnapshotService } from 'src/app/services/set-snapshot.service';
+import { ShareService } from 'src/app/services/share.service';
 import { Bookmark } from 'src/app/models/bookmark';
 import { SetOrderingMenuComponent } from '../set-ordering-menu/set-ordering-menu.component';
 import { CardListComponent } from '../card-list/card-list.component';
@@ -40,6 +42,8 @@ export class SetComponent implements OnInit {
     private shuffleService = inject(ShuffleService);
     private appBarService = inject(AppBarService);
     private bookmarkService = inject(BookmarkService);
+    private setSnapshotService = inject(SetSnapshotService);
+    private shareService = inject(ShareService);
     private snackBar = inject(MatSnackBar);
     private router = inject(Router);
 
@@ -85,6 +89,12 @@ export class SetComponent implements OnInit {
                         overflow: true,
                     },
                     {
+                        icon: 'share',
+                        label: $localize`Share set`,
+                        onClick: () => this.share(),
+                        overflow: true,
+                    },
+                    {
                         icon: 'casino',
                         label: $localize`Shuffle set`,
                         onClick: () => this.shuffle(),
@@ -102,6 +112,10 @@ export class SetComponent implements OnInit {
 
     shuffle(): void {
         this.shuffleService.shuffleSet();
+    }
+
+    share(): void {
+        void this.shareService.share(this.setSnapshotService.fromCurrentSet());
     }
 
     toggleBookmark(): void {

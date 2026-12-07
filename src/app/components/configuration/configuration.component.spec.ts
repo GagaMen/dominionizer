@@ -37,6 +37,12 @@ import { provideRouter, Router } from '@angular/router';
 import { UntypedFormGroup } from '@angular/forms';
 import { BookmarkService } from 'src/app/services/bookmark.service';
 import { Bookmark } from 'src/app/models/bookmark';
+import { SetSnapshot } from 'src/app/models/set-snapshot';
+import { SetSnapshotService } from 'src/app/services/set-snapshot.service';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { of } from 'rxjs';
+import { LoadFromCodeDialogComponent } from '../load-from-code-dialog/load-from-code-dialog.component';
 
 describe('ConfigurationComponent', () => {
     let component: ConfigurationComponent;
@@ -47,6 +53,9 @@ describe('ConfigurationComponent', () => {
     let configurationServiceSpy: SpyObj<ConfigurationService>;
     let cardServiceSpy: SpyObj<CardService>;
     let bookmarks: WritableSignal<Bookmark[]>;
+    let setSnapshotServiceSpy: SpyObj<SetSnapshotService>;
+    let dialogSpy: SpyObj<MatDialog>;
+    let snackBarSpy: SpyObj<MatSnackBar>;
     let dataFixture: DataFixture;
 
     beforeEach(() => {
@@ -80,6 +89,9 @@ describe('ConfigurationComponent', () => {
                     provide: BookmarkService,
                     useValue: {},
                 },
+                { provide: SetSnapshotService, useValue: { load: vi.fn() } },
+                { provide: MatDialog, useValue: { open: vi.fn() } },
+                { provide: MatSnackBar, useValue: { open: vi.fn() } },
             ],
         }).overrideComponent(ConfigurationComponent, {
             remove: { imports: [EditionSelectComponent, SpecialCardSelectComponent] },
@@ -104,6 +116,9 @@ describe('ConfigurationComponent', () => {
 
         bookmarks = signal([]);
         injectSpy(BookmarkService).bookmarks = bookmarks;
+        setSnapshotServiceSpy = injectSpy(SetSnapshotService);
+        dialogSpy = injectSpy(MatDialog);
+        snackBarSpy = injectSpy(MatSnackBar);
 
         fixture = TestBed.createComponent(ConfigurationComponent);
         harnessLoader = TestbedHarnessEnvironment.loader(fixture);
@@ -249,7 +264,88 @@ describe('ConfigurationComponent', () => {
         });
     });
 
+    describe('loadFromCode', () => {
+        let navigateSpy: Mock;
+
+        beforeEach(() => {
+            navigateSpy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+        });
+
+        function openDialogClosingWith(snapshot: SetSnapshot | undefined): void {
+            dialogSpy.open.mockReturnValue({
+                afterClosed: () => of(snapshot),
+            } as MatDialogRef<unknown>);
+        }
+
+        it('should open dialog for link or code', () => {
+            openDialogClosingWith(undefined);
+
+            component.loadFromCode();
+
+            expect(dialogSpy.open).toHaveBeenCalledWith(LoadFromCodeDialogComponent);
+        });
+
+        it('with dialog closed with snapshot should load it and navigate to set', () => {
+            const snapshot = dataFixture.createSetSnapshot();
+            openDialogClosingWith(snapshot);
+            setSnapshotServiceSpy.load.mockReturnValue({
+                set: dataFixture.createSet(),
+                replacedCardsCount: 0,
+            });
+
+            component.loadFromCode();
+
+            expect(setSnapshotServiceSpy.load).toHaveBeenCalledWith(snapshot);
+            expect(navigateSpy).toHaveBeenCalledWith(['/set'], { state: { loadedSet: true } });
+            expect(snackBarSpy.open).not.toHaveBeenCalled();
+        });
+
+        it('with card replaced should tell so', () => {
+            openDialogClosingWith(dataFixture.createSetSnapshot());
+            setSnapshotServiceSpy.load.mockReturnValue({
+                set: dataFixture.createSet(),
+                replacedCardsCount: 2,
+            });
+
+            component.loadFromCode();
+
+            expect(snackBarSpy.open).toHaveBeenCalledWith(
+                '2 cards are no longer available and were replaced by random cards.',
+            );
+        });
+
+        it('with dialog cancelled should load nothing', () => {
+            openDialogClosingWith(undefined);
+
+            component.loadFromCode();
+
+            expect(setSnapshotServiceSpy.load).not.toHaveBeenCalled();
+            expect(navigateSpy).not.toHaveBeenCalled();
+        });
+
+        it('with set can not be loaded should tell so and stay on page', () => {
+            openDialogClosingWith(dataFixture.createSetSnapshot());
+            setSnapshotServiceSpy.load.mockReturnValue(undefined);
+
+            component.loadFromCode();
+
+            expect(snackBarSpy.open).toHaveBeenCalledWith('This link is invalid.');
+            expect(navigateSpy).not.toHaveBeenCalled();
+        });
+    });
+
     describe('template', () => {
+        it('should render "Load from code" button opening dialog', async () => {
+            const loadFromCodeSpy = vi.spyOn(component, 'loadFromCode').mockReturnValue(undefined);
+            const button = await harnessLoader.getHarness(
+                MatButtonHarness.with({ text: 'linkLoad from code' }),
+            );
+
+            await button.click();
+
+            expect(loadFromCodeSpy).toHaveBeenCalled();
+        });
+
         it('with no bookmarks should not render link to bookmarks', () => {
             fixture.detectChanges();
             const actual = fixture.debugElement.query(By.css('a[href="/bookmarks"]'));

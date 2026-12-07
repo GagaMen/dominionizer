@@ -1,0 +1,15 @@
+<form [formGroup]="form" (ngSubmit)="load()">
+    <h2 mat-dialog-title i18n>Load from code</h2>
+    <mat-dialog-content>
+        <mat-form-field subscriptSizing="dynamic">
+            <mat-label i18n>Link or code</mat-label>
+            <input matInput formControlName="code" autocomplete="off" cdkFocusInitial />
+            <mat-hint i18n>Paste a shared link or its code</mat-hint>
+            <mat-error i18n>This code is invalid.</mat-error>
+        </mat-form-field>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button matButton type="button" mat-dialog-close i18n>Cancel</button>
+        <button matButton type="submit" i18n>Load</button>
+    </mat-dialog-actions>
+</form>
