@@ -1,0 +1,36 @@
+<h2 mat-dialog-title i18n>QR code</h2>
+<mat-dialog-content>
+    <div class="qr-code">
+        @if (qrCode(); as qrCode) {
+            <!-- black on white in every theme, some scanners do not read an inverted code -->
+            <svg
+                role="img"
+                aria-label="QR code of the link to this set"
+                i18n-aria-label
+                [attr.viewBox]="'0 0 ' + qrCode.size + ' ' + qrCode.size"
+                shape-rendering="crispEdges"
+            >
+                <rect fill="#fff" [attr.width]="qrCode.size" [attr.height]="qrCode.size" />
+                <path fill="#000" [attr.d]="qrCode.path" />
+                <rect
+                    fill="#fff"
+                    [attr.x]="qrCode.plate.offset"
+                    [attr.y]="qrCode.plate.offset"
+                    [attr.width]="qrCode.plate.size"
+                    [attr.height]="qrCode.plate.size"
+                />
+                <image
+                    href="assets/logo/logo-short.min.svg"
+                    [attr.x]="qrCode.plate.offset + 1"
+                    [attr.y]="qrCode.plate.offset + 1"
+                    [attr.width]="qrCode.plate.size - 2"
+                    [attr.height]="qrCode.plate.size - 2"
+                />
+            </svg>
+        }
+    </div>
+    <p class="hint" i18n>Scan with a camera app to open this set.</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button matButton mat-dialog-close cdkFocusInitial i18n>Close</button>
+</mat-dialog-actions>

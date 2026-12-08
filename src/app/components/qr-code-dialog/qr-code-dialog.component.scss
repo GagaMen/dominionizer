@@ -1,0 +1,16 @@
+.qr-code {
+    // keeps the room of the code while the library loads, so the dialog does not grow afterwards
+    aspect-ratio: 1;
+    width: 100%;
+
+    svg {
+        display: block;
+        height: 100%;
+        width: 100%;
+    }
+}
+
+.hint {
+    margin: 16px 0 0;
+    text-align: center;
+}

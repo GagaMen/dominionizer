@@ -83,6 +83,10 @@ export class BookmarksComponent implements OnInit {
         void this.shareService.share(bookmark);
     }
 
+    showQrCode(bookmark: Bookmark): void {
+        this.shareService.showQrCode(bookmark);
+    }
+
     rename(bookmark: Bookmark): void {
         this.dialog
             .open<BookmarkRenameDialogComponent, BookmarkRenameDialogData, string>(

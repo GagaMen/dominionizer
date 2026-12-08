@@ -95,6 +95,12 @@ export class SetComponent implements OnInit {
                         overflow: true,
                     },
                     {
+                        icon: 'qr_code',
+                        label: $localize`Show QR code`,
+                        onClick: () => this.showQrCode(),
+                        overflow: true,
+                    },
+                    {
                         icon: 'casino',
                         label: $localize`Shuffle set`,
                         onClick: () => this.shuffle(),
@@ -116,6 +122,10 @@ export class SetComponent implements OnInit {
 
     share(): void {
         void this.shareService.share(this.setSnapshotService.fromCurrentSet());
+    }
+
+    showQrCode(): void {
+        this.shareService.showQrCode(this.setSnapshotService.fromCurrentSet());
     }
 
     toggleBookmark(): void {

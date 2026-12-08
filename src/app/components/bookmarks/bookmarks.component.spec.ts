@@ -51,7 +51,7 @@ describe('BookmarksComponent', () => {
                     },
                 },
                 { provide: SetSnapshotService, useValue: { expansionsOf: vi.fn() } },
-                { provide: ShareService, useValue: { share: vi.fn() } },
+                { provide: ShareService, useValue: { share: vi.fn(), showQrCode: vi.fn() } },
                 { provide: MatDialog, useValue: { open: vi.fn() } },
                 { provide: Router, useValue: { navigate: vi.fn() } },
                 { provide: MatSnackBar, useValue: { open: vi.fn() } },
@@ -160,6 +160,16 @@ describe('BookmarksComponent', () => {
         });
     });
 
+    describe('showQrCode', () => {
+        it('should show bookmark as QR code', () => {
+            const bookmark = dataFixture.createBookmark();
+
+            component.showQrCode(bookmark);
+
+            expect(shareServiceSpy.showQrCode).toHaveBeenCalledWith(bookmark);
+        });
+    });
+
     describe('rename', () => {
         it('should open dialog with current name', () => {
             const bookmark = dataFixture.createBookmark({ name: 'Game night' });
@@ -260,7 +270,7 @@ describe('BookmarksComponent', () => {
             expect(loadSpy).toHaveBeenCalledWith(bookmark);
         });
 
-        it('should render menu with "Rename", "Share" and "Delete" for each bookmark', async () => {
+        it('should render menu with "Rename", "Share", "Show QR code" and "Delete" for each bookmark', async () => {
             const bookmark = dataFixture.createBookmark();
             bookmarks.set([bookmark]);
             const renameSpy = vi.spyOn(component, 'rename').mockReturnValue(undefined);
@@ -272,7 +282,12 @@ describe('BookmarksComponent', () => {
             const actual = await Promise.all(items.map((item) => item.getText()));
             await items[0].click();
 
-            expect(actual).toEqual(['editRename', 'shareShare', 'deleteDelete']);
+            expect(actual).toEqual([
+                'editRename',
+                'shareShare',
+                'qr_codeShow QR code',
+                'deleteDelete',
+            ]);
             expect(renameSpy).toHaveBeenCalledWith(bookmark);
         });
 
@@ -287,6 +302,19 @@ describe('BookmarksComponent', () => {
             await menu.clickItem({ text: 'shareShare' });
 
             expect(shareSpy).toHaveBeenCalledWith(bookmark);
+        });
+
+        it('with "Show QR code" clicked should show bookmark as QR code', async () => {
+            const bookmark = dataFixture.createBookmark();
+            bookmarks.set([bookmark]);
+            const showQrCodeSpy = vi.spyOn(component, 'showQrCode').mockReturnValue(undefined);
+            fixture.detectChanges();
+            const menu = await harnessLoader.getHarness(MatMenuHarness);
+            await menu.open();
+
+            await menu.clickItem({ text: 'qr_codeShow QR code' });
+
+            expect(showQrCodeSpy).toHaveBeenCalledWith(bookmark);
         });
     });
 });

@@ -1,5 +1,10 @@
 import { Injectable, inject } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import {
+    QrCodeDialogComponent,
+    QrCodeDialogData,
+} from '../components/qr-code-dialog/qr-code-dialog.component';
 import { Edition } from '../models/edition';
 import { SetSnapshot } from '../models/set-snapshot';
 import { decodeShareCode } from '../utils/decode-share-code';
@@ -17,6 +22,7 @@ export class ShareService {
     private editionService = inject(EditionService);
     private setSnapshotService = inject(SetSnapshotService);
     private snackBar = inject(MatSnackBar);
+    private dialog = inject(MatDialog);
 
     /**
      * Returns the link of a snapshot. It has no language prefix, so the country redirect opens it in
@@ -52,6 +58,16 @@ export class ShareService {
         }
 
         await this.copy(url);
+    }
+
+    /** Shows the link of a snapshot as QR code for the players at the same table. */
+    showQrCode(snapshot: SetSnapshot): void {
+        this.dialog.open<QrCodeDialogComponent, QrCodeDialogData>(QrCodeDialogComponent, {
+            data: { link: this.linkFor(snapshot) },
+            // a phone gives the code all of its width, the default leaves 20 % unused
+            width: '480px',
+            maxWidth: 'calc(100vw - 32px)',
+        });
     }
 
     /**

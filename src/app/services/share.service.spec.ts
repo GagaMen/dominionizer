@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { ShareService } from './share.service';
@@ -7,6 +8,7 @@ import { SetSnapshotService } from './set-snapshot.service';
 import { Edition } from '../models/edition';
 import { SetSnapshot } from '../models/set-snapshot';
 import { encodeShareCode } from '../utils/encode-share-code';
+import { QrCodeDialogComponent } from '../components/qr-code-dialog/qr-code-dialog.component';
 import { injectSpy, SpyObj } from 'src/testing/spy-obj';
 import { DataFixture } from 'src/testing/data-fixture';
 
@@ -15,6 +17,7 @@ describe('ShareService', () => {
     let editionServiceStub: { editions: Edition[] };
     let setSnapshotServiceSpy: SpyObj<SetSnapshotService>;
     let snackBarSpy: SpyObj<MatSnackBar>;
+    let dialogSpy: SpyObj<MatDialog>;
     let dataFixture: DataFixture;
     let snapshot: SetSnapshot;
     let code: string;
@@ -27,6 +30,7 @@ describe('ShareService', () => {
                 { provide: EditionService, useValue: editionServiceStub },
                 { provide: SetSnapshotService, useValue: { expansionsOf: vi.fn() } },
                 { provide: MatSnackBar, useValue: { open: vi.fn() } },
+                { provide: MatDialog, useValue: { open: vi.fn() } },
             ],
         });
 
@@ -34,6 +38,7 @@ describe('ShareService', () => {
         setSnapshotServiceSpy = injectSpy(SetSnapshotService);
         setSnapshotServiceSpy.expansionsOf.mockReturnValue(['Seaside', 'Prosperity']);
         snackBarSpy = injectSpy(MatSnackBar);
+        dialogSpy = injectSpy(MatDialog);
         snapshot = dataFixture.createSetSnapshot({
             kingdomCardIds: ['3', '16'],
             specialCardIds: ['200'],
@@ -170,6 +175,17 @@ describe('ShareService', () => {
             await shareService.share(snapshot);
 
             expect(snackBarSpy.open).toHaveBeenCalledWith('The link could not be copied.');
+        });
+    });
+
+    describe('showQrCode', () => {
+        it('should open QR code dialog with link of snapshot', () => {
+            shareService.showQrCode(snapshot);
+
+            expect(dialogSpy.open).toHaveBeenCalledWith(
+                QrCodeDialogComponent,
+                expect.objectContaining({ data: { link: `${location.origin}/share/${code}` } }),
+            );
         });
     });
 

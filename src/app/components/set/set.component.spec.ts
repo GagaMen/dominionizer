@@ -69,7 +69,7 @@ describe('SetComponent', () => {
                     useValue: { add: vi.fn(), remove: vi.fn(), restore: vi.fn() },
                 },
                 { provide: SetSnapshotService, useValue: { fromCurrentSet: vi.fn() } },
-                { provide: ShareService, useValue: { share: vi.fn() } },
+                { provide: ShareService, useValue: { share: vi.fn(), showQrCode: vi.fn() } },
                 { provide: MatSnackBar, useValue: { open: vi.fn() } },
                 {
                     provide: Router,
@@ -184,6 +184,12 @@ describe('SetComponent', () => {
                         overflow: true,
                     },
                     {
+                        icon: 'qr_code',
+                        label: 'Show QR code',
+                        onClick: expect.any(Function),
+                        overflow: true,
+                    },
+                    {
                         icon: 'casino',
                         label: 'Shuffle set',
                         onClick: expect.any(Function),
@@ -195,16 +201,19 @@ describe('SetComponent', () => {
                 .spyOn(component, 'toggleBookmark')
                 .mockReturnValue(undefined);
             const shareSpy = vi.spyOn(component, 'share').mockReturnValue(undefined);
+            const showQrCodeSpy = vi.spyOn(component, 'showQrCode').mockReturnValue(undefined);
 
             fixture.detectChanges();
             const actions = appBarServiceSpy.updateConfiguration.mock.lastCall![0].actions;
             actions[2].onClick?.();
             actions[3].onClick?.();
             actions[4].onClick?.();
+            actions[5].onClick?.();
 
             expect(appBarServiceSpy.updateConfiguration).toHaveBeenCalledWith(configuration);
             expect(toggleBookmarkSpy).toHaveBeenCalled();
             expect(shareSpy).toHaveBeenCalled();
+            expect(showQrCodeSpy).toHaveBeenCalled();
             expect(shuffleSpy).toHaveBeenCalled();
         });
 
@@ -230,6 +239,17 @@ describe('SetComponent', () => {
             component.share();
 
             expect(shareServiceSpy.share).toHaveBeenCalledWith(snapshot);
+        });
+    });
+
+    describe('showQrCode', () => {
+        it('should show snapshot of current set as QR code', () => {
+            const snapshot = dataFixture.createSetSnapshot();
+            setSnapshotServiceSpy.fromCurrentSet.mockReturnValue(snapshot);
+
+            component.showQrCode();
+
+            expect(shareServiceSpy.showQrCode).toHaveBeenCalledWith(snapshot);
         });
     });
 

@@ -45,6 +45,10 @@
                 <mat-icon>share</mat-icon>
                 <span i18n>Share</span>
             </button>
+            <button mat-menu-item (click)="showQrCode(bookmark)">
+                <mat-icon>qr_code</mat-icon>
+                <span i18n>Show QR code</span>
+            </button>
             <button mat-menu-item (click)="delete(bookmark)">
                 <mat-icon>delete</mat-icon>
                 <span i18n>Delete</span>

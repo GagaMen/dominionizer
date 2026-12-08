@@ -101,11 +101,22 @@
           <context context-type="linenumber">46,47</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4958087088325692104" datatype="html">
+        <source>Show QR code</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.html</context>
+          <context context-type="linenumber">50,51</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7022070615528435141" datatype="html">
         <source>Delete</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.html</context>
-          <context context-type="linenumber">50,51</context>
+          <context context-type="linenumber">54,55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="502395369228882116" datatype="html">
@@ -119,18 +130,18 @@
         <source>Bookmark deleted</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.ts</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5775346636203685655" datatype="html">
         <source>Undo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/bookmarks/bookmarks.component.ts</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">107</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">142</context>
+          <context context-type="linenumber">152</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7718887692564580762" datatype="html">
@@ -339,6 +350,34 @@
           <context context-type="linenumber">13,14</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="7365517136074263312" datatype="html">
+        <source>QR code</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/qr-code-dialog/qr-code-dialog.component.html</context>
+          <context context-type="linenumber">1,2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6060645476423993021" datatype="html">
+        <source>QR code of the link to this set</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/qr-code-dialog/qr-code-dialog.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4806173527917407850" datatype="html">
+        <source>Scan with a camera app to open this set.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/qr-code-dialog/qr-code-dialog.component.html</context>
+          <context context-type="linenumber">32,33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7819314041543176992" datatype="html">
+        <source>Close</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/qr-code-dialog/qr-code-dialog.component.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="877780134171662191" datatype="html">
         <source>Grouping</source>
         <context-group purpose="location">
@@ -420,28 +459,28 @@
         <source>Shuffle set</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">99</context>
+          <context context-type="linenumber">105</context>
         </context-group>
       </trans-unit>
       <trans-unit id="832460946383884575" datatype="html">
         <source>Set bookmarked</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">134</context>
+          <context context-type="linenumber">144</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2509141182388535183" datatype="html">
         <source>View</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">134</context>
+          <context context-type="linenumber">144</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4165656614631046778" datatype="html">
         <source>Bookmark removed</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/set/set.component.ts</context>
-          <context context-type="linenumber">142</context>
+          <context context-type="linenumber">152</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5729418620241283277" datatype="html">
@@ -483,21 +522,21 @@
         <source>Dominion set</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/share.service.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="892073694820881630" datatype="html">
         <source>Link copied</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/share.service.ts</context>
-          <context context-type="linenumber">79</context>
+          <context context-type="linenumber">103</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6778906222212178907" datatype="html">
         <source>The link could not be copied.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/share.service.ts</context>
-          <context context-type="linenumber">81</context>
+          <context context-type="linenumber">105</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9112851686335926959" datatype="html">
