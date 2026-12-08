@@ -12,7 +12,7 @@
                     "/manifest.webmanifest",
                     "/*.css",
                     "/*.js",
-                    "/media/MaterialIcons*"
+                    "/media/material-icons-*.woff2"
                 ]
             }
         },

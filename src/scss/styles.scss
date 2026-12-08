@@ -1,7 +1,7 @@
 @use '@angular/material' as mat;
 @use './theme-colors';
 @use './variables';
-@use 'material-design-icons/iconfont/material-icons';
+@use 'material-icons/iconfont/filled';
 
 html {
     @include mat.theme(
