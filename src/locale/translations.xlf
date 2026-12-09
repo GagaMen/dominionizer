@@ -48,18 +48,18 @@
         <source>Cancel</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/bookmark-rename-dialog/bookmark-rename-dialog.component.html</context>
-          <context context-type="linenumber">11,12</context>
+          <context context-type="linenumber">12,13</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
-          <context context-type="linenumber">12,13</context>
+          <context context-type="linenumber">13,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3768927257183755959" datatype="html">
         <source>Save</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/bookmark-rename-dialog/bookmark-rename-dialog.component.html</context>
-          <context context-type="linenumber">12,13</context>
+          <context context-type="linenumber">13,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1792806198663410166" datatype="html">
@@ -347,7 +347,7 @@
         <source>Load</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
-          <context context-type="linenumber">13,14</context>
+          <context context-type="linenumber">14,15</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7365517136074263312" datatype="html">

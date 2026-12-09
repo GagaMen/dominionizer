@@ -8,7 +8,8 @@
         </mat-form-field>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-        <button matButton type="button" mat-dialog-close i18n>Cancel</button>
+        <!-- without a value the attribute closes with an empty string instead of no result -->
+        <button matButton type="button" [mat-dialog-close]="undefined" i18n>Cancel</button>
         <button matButton type="submit" i18n>Save</button>
     </mat-dialog-actions>
 </form>

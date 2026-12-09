@@ -72,5 +72,15 @@ describe('LoadFromCodeDialogComponent', () => {
 
             expect(actual).toEqual([]);
         });
+
+        it('with "Cancel" clicked should close without result', async () => {
+            const cancelButton = await harnessLoader.getHarness(
+                MatButtonHarness.with({ text: 'Cancel' }),
+            );
+
+            await cancelButton.click();
+
+            expect(dialogRefSpy.close).toHaveBeenCalledWith(undefined);
+        });
     });
 });
