@@ -277,12 +277,15 @@ describe('ConfigurationComponent', () => {
             } as MatDialogRef<unknown>);
         }
 
-        it('should open dialog for link or code', () => {
+        it('should open dialog for link or code wide enough for camera preview', () => {
             openDialogClosingWith(undefined);
 
             component.loadFromCode();
 
-            expect(dialogSpy.open).toHaveBeenCalledWith(LoadFromCodeDialogComponent);
+            expect(dialogSpy.open).toHaveBeenCalledWith(LoadFromCodeDialogComponent, {
+                width: '480px',
+                maxWidth: 'calc(100vw - 32px)',
+            });
         });
 
         it('with dialog closed with snapshot should load it and navigate to set', () => {

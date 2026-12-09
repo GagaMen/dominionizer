@@ -1,5 +1,67 @@
+// expands from no height, the rows of a grid can be animated unlike the height of an element
+.scanner {
+    display: grid;
+    grid-template-rows: 1fr;
+    margin-top: 8px;
+
+    app-qr-scanner {
+        min-height: 0;
+        overflow: hidden;
+    }
+}
+
+.scanner-enter {
+    animation: scanner-expand 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.scanner-leave {
+    animation: scanner-expand 200ms cubic-bezier(0.3, 0, 1, 1) reverse;
+}
+
+@keyframes scanner-expand {
+    from {
+        grid-template-rows: 0fr;
+        margin-top: 0;
+        opacity: 0;
+    }
+}
+
 mat-form-field {
     // the label above the field needs room, the dialog content clips it otherwise
     margin-top: 8px;
     width: 100%;
+}
+
+// both icons share one cell, the one of the current state turns in while the other turns out
+.scan-icons {
+    display: grid;
+
+    mat-icon {
+        grid-area: 1 / 1;
+        transition:
+            opacity 200ms cubic-bezier(0.2, 0, 0, 1),
+            transform 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+}
+
+.stop-icon,
+.scanning .scan-icon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+}
+
+.scanning .stop-icon {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scanner-enter,
+    .scanner-leave {
+        animation: none;
+    }
+
+    .scan-icons mat-icon {
+        transition: none;
+    }
 }

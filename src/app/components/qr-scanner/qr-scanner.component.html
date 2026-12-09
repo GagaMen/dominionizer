@@ -1,0 +1,9 @@
+<video
+    #video
+    muted
+    playsinline
+    aria-label="Camera preview"
+    i18n-aria-label
+    [class.playing]="playing()"
+    (playing)="playing.set(true)"
+></video>

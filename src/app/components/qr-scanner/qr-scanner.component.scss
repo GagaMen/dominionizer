@@ -1,0 +1,27 @@
+:host {
+    // the dark plate shows until the camera delivers its first frame
+    aspect-ratio: 1;
+    background-color: #000;
+    border-radius: 12px;
+    display: block;
+    overflow: hidden;
+}
+
+video {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+    width: 100%;
+
+    &.playing {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    video {
+        transition: none;
+    }
+}

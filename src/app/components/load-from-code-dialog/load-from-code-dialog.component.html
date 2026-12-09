@@ -1,10 +1,37 @@
 <form [formGroup]="form" (ngSubmit)="load()">
     <h2 mat-dialog-title i18n>Load from code</h2>
     <mat-dialog-content>
+        @if (scanning()) {
+            <div class="scanner" animate.enter="scanner-enter" animate.leave="scanner-leave">
+                <app-qr-scanner
+                    (scanned)="loadScanned($event)"
+                    (unavailable)="onCameraUnavailable()"
+                />
+            </div>
+        }
         <mat-form-field subscriptSizing="dynamic">
             <mat-label i18n>Link or code</mat-label>
             <input matInput formControlName="code" autocomplete="off" cdkFocusInitial />
-            <mat-hint i18n>Paste a shared link or its code</mat-hint>
+            <!-- one button for both states, so its icon turns from scanner into close -->
+            <button
+                matIconButton
+                matSuffix
+                type="button"
+                [class.scanning]="scanning()"
+                [attr.aria-label]="scanning() ? stopScanningLabel : scanLabel"
+                [disabled]="cameraUnavailable()"
+                (click)="scanning.set(!scanning())"
+            >
+                <span class="scan-icons">
+                    <mat-icon class="scan-icon">qr_code_scanner</mat-icon>
+                    <mat-icon class="stop-icon">close</mat-icon>
+                </span>
+            </button>
+            @if (cameraUnavailable()) {
+                <mat-hint i18n>No camera available. Paste the link instead.</mat-hint>
+            } @else {
+                <mat-hint i18n>Paste a shared link or scan its QR code</mat-hint>
+            }
             <mat-error i18n>This code is invalid.</mat-error>
         </mat-form-field>
     </mat-dialog-content>

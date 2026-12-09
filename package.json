@@ -37,6 +37,7 @@
         "@angular/platform-browser-dynamic": "22.2.6",
         "@angular/router": "22.2.6",
         "@angular/service-worker": "22.2.6",
+        "barcode-detector": "3.2.5",
         "chance": "1.1.13",
         "material-icons": "1.13.14",
         "qrcode-generator": "2.0.4",

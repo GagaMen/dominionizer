@@ -121,7 +121,14 @@ export class ConfigurationComponent implements OnInit {
     /** Asks for a shared link or code and shows its set, like loading a bookmark. */
     loadFromCode(): void {
         this.dialog
-            .open<LoadFromCodeDialogComponent, undefined, SetSnapshot>(LoadFromCodeDialogComponent)
+            .open<LoadFromCodeDialogComponent, undefined, SetSnapshot>(
+                LoadFromCodeDialogComponent,
+                {
+                    // the camera preview of the scanner gets the width of a phone
+                    width: '480px',
+                    maxWidth: 'calc(100vw - 32px)',
+                },
+            )
             .afterClosed()
             .subscribe((snapshot: SetSnapshot | undefined) => {
                 if (snapshot !== undefined) {

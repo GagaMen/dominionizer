@@ -49,7 +49,12 @@
                             "src/favicon.ico",
                             "src/manifest.webmanifest",
                             "src/CNAME",
-                            "src/assets"
+                            "src/assets",
+                            {
+                                "glob": "zxing_reader.wasm",
+                                "input": "node_modules/zxing-wasm/dist/reader",
+                                "output": "assets/zxing"
+                            }
                         ],
                         "styles": ["src/scss/styles.scss"],
                         "scripts": []

@@ -52,7 +52,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
-          <context context-type="linenumber">13,14</context>
+          <context context-type="linenumber">40,41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3768927257183755959" datatype="html">
@@ -287,7 +287,7 @@
         <source>This link is invalid.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/configuration/configuration.component.ts</context>
-          <context context-type="linenumber">138</context>
+          <context context-type="linenumber">145</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/guards/share.guard.ts</context>
@@ -326,28 +326,49 @@
         <source>Link or code</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
-          <context context-type="linenumber">5</context>
+          <context context-type="linenumber">13</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="1968287485835107913" datatype="html">
-        <source>Paste a shared link or its code</source>
+      <trans-unit id="8746876200657640881" datatype="html">
+        <source>No camera available. Paste the link instead.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
-          <context context-type="linenumber">7</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6973196432212867326" datatype="html">
+        <source>Paste a shared link or scan its QR code</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3765741346162272699" datatype="html">
         <source>This code is invalid.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
-          <context context-type="linenumber">8</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9131913350495870905" datatype="html">
         <source>Load</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
-          <context context-type="linenumber">14,15</context>
+          <context context-type="linenumber">41,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2568521340310432510" datatype="html">
+        <source>Scan QR code</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7547057583342777148" datatype="html">
+        <source>Stop scanning</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.ts</context>
+          <context context-type="linenumber">57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7365517136074263312" datatype="html">
@@ -376,6 +397,13 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/qr-code-dialog/qr-code-dialog.component.html</context>
           <context context-type="linenumber">35,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5549436082738528398" datatype="html">
+        <source>Camera preview</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/qr-scanner/qr-scanner.component.html</context>
+          <context context-type="linenumber">5,6</context>
         </context-group>
       </trans-unit>
       <trans-unit id="877780134171662191" datatype="html">
