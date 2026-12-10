@@ -9,6 +9,7 @@ import { Edition } from '../models/edition';
 import { SetSnapshot } from '../models/set-snapshot';
 import { decodeShareCode } from '../utils/decode-share-code';
 import { encodeShareCode } from '../utils/encode-share-code';
+import { isTouchDevice } from '../utils/is-touch-device';
 import { EditionService } from './edition.service';
 import { SetSnapshotService } from './set-snapshot.service';
 
@@ -46,7 +47,7 @@ export class ShareService {
             url,
         };
 
-        if (this.isTouchDevice() && navigator.canShare?.(data) === true) {
+        if (isTouchDevice() && navigator.canShare?.(data) === true) {
             try {
                 await navigator.share(data);
                 return;
@@ -91,10 +92,6 @@ export class ShareService {
         const editionIds = snapshot.editionIds.filter((id: string) => knownEditionIds.includes(id));
 
         return editionIds.length === 0 ? undefined : { ...snapshot, editionIds };
-    }
-
-    private isTouchDevice(): boolean {
-        return globalThis.matchMedia?.('(pointer: coarse)').matches === true;
     }
 
     private async copy(url: string): Promise<void> {
