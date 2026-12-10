@@ -124,6 +124,27 @@ describe('LoadFromCodeDialogComponent', () => {
             expect(actual).toBe('Stop scanning');
         });
 
+        it('with field focused and scan button clicked should move focus to scan button', async () => {
+            const input = await harnessLoader.getHarness(MatInputHarness);
+            await input.focus();
+            const button = await scanButton();
+
+            await button.click();
+
+            expect(await input.isFocused()).toBe(false);
+            expect(await (await button.host()).isFocused()).toBe(true);
+        });
+
+        it('with scan button clicked should not focus field', async () => {
+            const input = await harnessLoader.getHarness(MatInputHarness);
+            await input.blur();
+
+            await (await scanButton()).click();
+            const actual = await input.isFocused();
+
+            expect(actual).toBe(false);
+        });
+
         it('with stop button clicked should hide scanner', async () => {
             await startScanning();
 

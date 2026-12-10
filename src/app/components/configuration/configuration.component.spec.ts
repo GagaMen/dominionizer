@@ -271,6 +271,10 @@ describe('ConfigurationComponent', () => {
             navigateSpy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
         });
 
+        afterEach(() => {
+            vi.unstubAllGlobals();
+        });
+
         function openDialogClosingWith(snapshot: SetSnapshot | undefined): void {
             dialogSpy.open.mockReturnValue({
                 afterClosed: () => of(snapshot),
@@ -282,10 +286,40 @@ describe('ConfigurationComponent', () => {
 
             component.loadFromCode();
 
-            expect(dialogSpy.open).toHaveBeenCalledWith(LoadFromCodeDialogComponent, {
-                width: '480px',
-                maxWidth: 'calc(100vw - 32px)',
-            });
+            expect(dialogSpy.open).toHaveBeenCalledWith(
+                LoadFromCodeDialogComponent,
+                expect.objectContaining({ width: '480px', maxWidth: 'calc(100vw - 32px)' }),
+            );
+        });
+
+        it('with mouse device should open dialog with field focused', () => {
+            vi.stubGlobal(
+                'matchMedia',
+                vi.fn(() => ({ matches: false })),
+            );
+            openDialogClosingWith(undefined);
+
+            component.loadFromCode();
+
+            expect(dialogSpy.open).toHaveBeenCalledWith(
+                LoadFromCodeDialogComponent,
+                expect.objectContaining({ autoFocus: 'first-tabbable' }),
+            );
+        });
+
+        it('with touch device should open dialog without field focused', () => {
+            vi.stubGlobal(
+                'matchMedia',
+                vi.fn(() => ({ matches: true })),
+            );
+            openDialogClosingWith(undefined);
+
+            component.loadFromCode();
+
+            expect(dialogSpy.open).toHaveBeenCalledWith(
+                LoadFromCodeDialogComponent,
+                expect.objectContaining({ autoFocus: 'dialog' }),
+            );
         });
 
         it('with dialog closed with snapshot should load it and navigate to set', () => {

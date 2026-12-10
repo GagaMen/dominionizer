@@ -52,7 +52,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
-          <context context-type="linenumber">40,41</context>
+          <context context-type="linenumber">41,42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3768927257183755959" datatype="html">
@@ -287,7 +287,7 @@
         <source>This link is invalid.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/configuration/configuration.component.ts</context>
-          <context context-type="linenumber">145</context>
+          <context context-type="linenumber">149</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/guards/share.guard.ts</context>
@@ -333,28 +333,28 @@
         <source>No camera available. Paste the link instead.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
-          <context context-type="linenumber">31</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6973196432212867326" datatype="html">
         <source>Paste a shared link or scan its QR code</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3765741346162272699" datatype="html">
         <source>This code is invalid.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9131913350495870905" datatype="html">
         <source>Load</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/load-from-code-dialog/load-from-code-dialog.component.html</context>
-          <context context-type="linenumber">41,42</context>
+          <context context-type="linenumber">42,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2568521340310432510" datatype="html">
@@ -550,21 +550,21 @@
         <source>Dominion set</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/share.service.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="892073694820881630" datatype="html">
         <source>Link copied</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/share.service.ts</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">100</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6778906222212178907" datatype="html">
         <source>The link could not be copied.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/share.service.ts</context>
-          <context context-type="linenumber">105</context>
+          <context context-type="linenumber">102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9112851686335926959" datatype="html">

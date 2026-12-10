@@ -58,6 +58,17 @@ export class LoadFromCodeDialogComponent {
 
     readonly cameraUnavailable = signal(false);
 
+    /**
+     * Starts or stops the scanner and keeps the keyboard of a phone closed, as it would cover the
+     * camera preview. The toggle takes the focus from the field, since Safari does not focus a
+     * tapped button, and the click does not reach the form field, which would focus the field.
+     */
+    toggleScanning(scanToggle: MatIconButton, event: MouseEvent): void {
+        event.stopPropagation();
+        scanToggle.focus();
+        this.scanning.update((scanning: boolean) => !scanning);
+    }
+
     load(): void {
         this.loadCode(this.form.controls.code.value);
     }

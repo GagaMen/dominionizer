@@ -16,6 +16,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { SetSnapshot } from 'src/app/models/set-snapshot';
 import { SetSnapshotService } from 'src/app/services/set-snapshot.service';
 import { replacedCardsMessage } from 'src/app/utils/replaced-cards-message';
+import { isTouchDevice } from 'src/app/utils/is-touch-device';
 import { LoadFromCodeDialogComponent } from '../load-from-code-dialog/load-from-code-dialog.component';
 import { SetNavigationState } from '../set/set.component';
 import { BookmarkService } from 'src/app/services/bookmark.service';
@@ -127,6 +128,9 @@ export class ConfigurationComponent implements OnInit {
                     // the camera preview of the scanner gets the width of a phone
                     width: '480px',
                     maxWidth: 'calc(100vw - 32px)',
+                    // a focused field opens the keyboard of a phone, which covers the camera
+                    // preview; elsewhere the field is focused, so a link can be pasted right away
+                    autoFocus: isTouchDevice() ? 'dialog' : 'first-tabbable',
                 },
             )
             .afterClosed()

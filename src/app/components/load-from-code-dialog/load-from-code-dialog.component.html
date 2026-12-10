@@ -14,13 +14,14 @@
             <input matInput formControlName="code" autocomplete="off" cdkFocusInitial />
             <!-- one button for both states, so its icon turns from scanner into close -->
             <button
+                #scanToggle
                 matIconButton
                 matSuffix
                 type="button"
                 [class.scanning]="scanning()"
                 [attr.aria-label]="scanning() ? stopScanningLabel : scanLabel"
                 [disabled]="cameraUnavailable()"
-                (click)="scanning.set(!scanning())"
+                (click)="toggleScanning(scanToggle, $event)"
             >
                 <span class="scan-icons">
                     <mat-icon class="scan-icon">qr_code_scanner</mat-icon>
