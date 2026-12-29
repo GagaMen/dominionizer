@@ -42,16 +42,28 @@ jobs:
                     echo "changed=false" >> "$GITHUB_OUTPUT"
                   fi
 
+            - name: Upload full validation report
+              if: always() && steps.changes.outputs.changed == 'true'
+              uses: actions/upload-artifact@v4
+              with:
+                  name: validation-report
+                  path: tools/wiki-bot/validation-report.md
+                  if-no-files-found: ignore
+
             - name: Build pull request body
               # Validation warnings don't fail the wiki-bot, so surface them in the PR instead
               if: steps.changes.outputs.changed == 'true'
               run: |
+                  REPORT_FILE=tools/wiki-bot/pr-validation-report.md
+                  if [ ! -f "$REPORT_FILE" ]; then
+                    REPORT_FILE=tools/wiki-bot/validation-report.md
+                  fi
                   {
                     echo 'PR_BODY<<PR_BODY_EOF'
                     echo 'Updates data extracted from [wiki.dominionstrategy.com](https://wiki.dominionstrategy.com/)'
-                    if [ -s tools/wiki-bot/validation-report.md ]; then
+                    if [ -s "$REPORT_FILE" ]; then
                       echo
-                      cat tools/wiki-bot/validation-report.md
+                      cat "$REPORT_FILE"
                       # guarantees the delimiter below starts on its own line
                       echo
                     fi

@@ -48,7 +48,9 @@ conventions are otherwise the same as in the app, see the `writing-tests` skill.
 
 - `card-dependencies.md` - research notes on how card relationships (split piles, cursers, potions)
   can be detected in the wiki. Background for the builders, not a specification of the output.
-- `validation-report.md` - written by every run and gitignored. The workflow pastes it into the pull
-  request body, which is where the validation warnings surface.
+- `validation-report.md` - full validation findings and data change summary, written by every run
+  and gitignored. The workflow uploads it as an artifact when there are changes.
+- `pr-validation-report.md` - PR-body-sized version of `validation-report.md`, truncated with a
+  note if it would exceed GitHub's 65,536-character PR body limit. Also gitignored.
 - `last-generation.json` - a single timestamp, the cursor `--update` reads and writes. Committed,
   because the scheduled run depends on it.

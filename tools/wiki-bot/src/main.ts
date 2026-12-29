@@ -16,6 +16,8 @@ import { EditionValidator } from './wiki-bot/validation/edition-validators';
 import { ImagesValidator } from './wiki-bot/validation/image-validators';
 import { CargoIdUniquenessValidator } from './wiki-bot/validation/cargo-id-uniqueness-validator';
 import { TranslationPresenceValidator } from './wiki-bot/validation/translation-presence-validator';
+import { DataSnapshotReader } from './wiki-bot/reporting/data-snapshot';
+import { DataChangeSummaryBuilder } from './wiki-bot/reporting/data-change-summary-builder';
 import { Command } from 'commander';
 import { exec } from 'child_process';
 import { exit } from 'process';
@@ -71,6 +73,8 @@ async function bootstrap(): Promise<void> {
     const imageValidator = new ImagesValidator();
     const cargoIdUniquenessValidator = new CargoIdUniquenessValidator();
     const translationPresenceValidator = new TranslationPresenceValidator();
+    const dataSnapshotReader = new DataSnapshotReader();
+    const dataChangeSummaryBuilder = new DataChangeSummaryBuilder();
 
     const bot = new DominionizerWikiBot(
         currentGenerationTime,
@@ -94,6 +98,8 @@ async function bootstrap(): Promise<void> {
         imageValidator,
         cargoIdUniquenessValidator,
         translationPresenceValidator,
+        dataSnapshotReader,
+        dataChangeSummaryBuilder,
     );
 
     let successful: boolean;

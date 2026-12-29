@@ -35,6 +35,8 @@ import { CardTranslation } from '../../../../src/app/models/card';
 import { ValidationResult } from './validation/validation-result';
 import { CargoIdUniquenessValidator } from './validation/cargo-id-uniqueness-validator';
 import { TranslationPresenceValidator } from './validation/translation-presence-validator';
+import { createEmptyDataSnapshot, DataSnapshotReader } from './reporting/data-snapshot';
+import { DataChangeSummaryBuilder } from './reporting/data-change-summary-builder';
 
 describe('DominionizerWikiBot', () => {
     let dominionizerWikiBot: DominionizerWikiBot;
@@ -60,6 +62,8 @@ describe('DominionizerWikiBot', () => {
     let imagesValidatorSpy: SpyObj<ImagesValidator>;
     let cargoIdUniquenessValidatorSpy: SpyObj<CargoIdUniquenessValidator>;
     let translationPresenceValidatorSpy: SpyObj<TranslationPresenceValidator>;
+    let dataSnapshotReaderSpy: SpyObj<DataSnapshotReader>;
+    let dataChangeSummaryBuilderSpy: SpyObj<DataChangeSummaryBuilder>;
     let writeFileSpy: Mock;
     let readFileSpy: Mock;
 
@@ -179,6 +183,18 @@ describe('DominionizerWikiBot', () => {
         });
         translationPresenceValidatorSpy.validate.mockReturnValue(ValidationResult.Success);
 
+        dataSnapshotReaderSpy = createSpyObj<DataSnapshotReader>({
+            read: vi.fn(),
+            readImages: vi.fn(),
+        });
+        dataSnapshotReaderSpy.read.mockResolvedValue(createEmptyDataSnapshot());
+        dataSnapshotReaderSpy.readImages.mockResolvedValue({ cardArt: [], cardSymbols: [] });
+
+        dataChangeSummaryBuilderSpy = createSpyObj<DataChangeSummaryBuilder>({
+            build: vi.fn(),
+        });
+        dataChangeSummaryBuilderSpy.build.mockReturnValue('');
+
         writeFileSpy = vi.spyOn(fs.promises, 'writeFile').mockResolvedValue(undefined);
 
         readFileSpy = vi.spyOn(fs.promises, 'readFile').mockResolvedValue('');
@@ -212,6 +228,8 @@ describe('DominionizerWikiBot', () => {
             imagesValidatorSpy,
             cargoIdUniquenessValidatorSpy,
             translationPresenceValidatorSpy,
+            dataSnapshotReaderSpy,
+            dataChangeSummaryBuilderSpy,
         );
     });
 
@@ -707,10 +725,51 @@ describe('DominionizerWikiBot', () => {
             await dominionizerWikiBot.generateAll();
 
             expect(writeFileSpy).toHaveBeenCalledWith('./validation-report.md', '');
+            expect(writeFileSpy).toHaveBeenCalledWith('./pr-validation-report.md', '');
+        });
+
+        it('should include data change summary alongside validation warnings', async () => {
+            cardDtosValidatorSpy.validate.mockReturnValue(ValidationResult.Failure('Missing card'));
+            dataChangeSummaryBuilderSpy.build.mockReturnValue('### 📊 Data changes\n\n- Added');
+
+            await dominionizerWikiBot.generateAll();
+
+            expect(dataSnapshotReaderSpy.read).toHaveBeenCalledWith(targetPath);
+            expect(dataSnapshotReaderSpy.readImages).toHaveBeenCalledWith(targetPath);
+            expect(writeFileSpy).toHaveBeenCalledWith(
+                './validation-report.md',
+                '### ⚠️ Validation warnings (1)\n\n```\nMissing card\n```\n\n### 📊 Data changes\n\n- Added\n',
+            );
         });
     });
 
     describe('generateUpdate', () => {
+        it('should capture baseline snapshot before writing images and reuse it in generateAll', async () => {
+            const changedImagePages: ChangedImagePage[] = [
+                {
+                    pageid: 200,
+                    title: 'File:CardArt.jpg',
+                    categories: [{ title: 'Category:Card art' }],
+                } as ChangedImagePage,
+            ];
+            when(wikiClientSpy.fetchRecentImageChanges)
+                .calledWith(lastGenerationTime)
+                .thenResolve(changedImagePages);
+            when(imageBuilderSpy.build)
+                .calledWith(changedImagePages[0])
+                .thenResolve({
+                    id: 200,
+                    fileName: 'CardArt.jpg',
+                    data: new Uint8Array([3, 4]),
+                });
+
+            await dominionizerWikiBot.generateUpdate();
+
+            expect(dataSnapshotReaderSpy.read).toHaveBeenCalledTimes(1);
+            expect(
+                Math.min(...vi.mocked(dataSnapshotReaderSpy.read).mock.invocationCallOrder),
+            ).toBeLessThan(Math.min(...vi.mocked(writeFileSpy).mock.invocationCallOrder));
+        });
         it('should write current generation time to file', async () => {
             await dominionizerWikiBot.generateUpdate();
 
