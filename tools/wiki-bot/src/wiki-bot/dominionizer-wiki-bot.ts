@@ -32,11 +32,17 @@ import { ValidationResult, ValidationSeverity } from './validation/validation-re
 import { CargoIdUniquenessValidator } from './validation/cargo-id-uniqueness-validator';
 import { TranslationPresenceValidator } from './validation/translation-presence-validator';
 import { buildCargoEditionId, buildCargoId } from './builder/cargo-id';
+import { DataSnapshot, DataSnapshotReader } from './reporting/data-snapshot';
+import {
+    DataChangeSummaryBuilder,
+    truncatePrReport,
+} from './reporting/data-change-summary-builder';
 
 export class DominionizerWikiBot {
     private successful = true;
     private readonly warnings: string[] = [];
     private readonly errors: string[] = [];
+    private baselineSnapshot?: DataSnapshot;
 
     constructor(
         private currentGenerationTime: Date,
@@ -60,73 +66,117 @@ export class DominionizerWikiBot {
         private imagesValidator: ImagesValidator,
         private cargoIdUniquenessValidator: CargoIdUniquenessValidator,
         private translationPresenceValidator: TranslationPresenceValidator,
+        private dataSnapshotReader: DataSnapshotReader,
+        private dataChangeSummaryBuilder: DataChangeSummaryBuilder,
     ) {}
 
     async generateAll(skipImages = false): Promise<boolean> {
-        await this.writeCurrentGenerationTime();
-
-        const cargoEditions = await this.wikiClient.fetchAllEditions();
-        const editions = this.generateEditions(cargoEditions);
-        await this.writeEditions(editions);
-
-        const expansionPages = await this.wikiClient.fetchAllExpansionPages();
-        const editionTranslations = this.generateEditionTranslations(expansionPages, cargoEditions);
-        await this.writeEditionTranslations(editionTranslations);
-
-        const cargoCardTypes = await this.wikiClient.fetchAllCardTypes();
-        const cardTypes = this.generateCardTypes(cargoCardTypes);
-        await this.writeCardTypes(cardTypes);
-
-        const cardTypePages = await this.wikiClient.fetchAllCardTypePages();
-        const cardTypeTranslations = this.generateCardTypeTranslations(
-            cardTypePages,
-            cargoCardTypes,
-        );
-        await this.writeCardTypeTranslations(cardTypeTranslations);
-
-        if (!skipImages) {
-            const cardSymbolPages = await this.wikiClient.fetchAllCardSymbolPages();
-            await this.generateImages(cardSymbolPages, 'card_symbols');
-
-            const cardArtPages = await this.wikiClient.fetchAllCardArtPages();
-            await this.generateImages(cardArtPages, 'card_art');
+        const ownsBaseline = this.baselineSnapshot === undefined;
+        if (ownsBaseline) {
+            this.baselineSnapshot = await this.dataSnapshotReader.read(this.targetPath);
         }
 
-        const cargoCards = await this.wikiClient.fetchAllCards();
-        const cardPages = await this.wikiClient.fetchAllCardPages();
-        const cards = this.generateCards(cargoCards, cardPages, cardTypePages, editions, cardTypes);
-        await this.writeCards(cards);
+        try {
+            await this.writeCurrentGenerationTime();
 
-        const cardTranslations = this.generateCardTranslations(
-            cargoCards,
-            cardPages,
-            cardTypePages,
-        );
-        await this.writeCardTranslations(cardTranslations);
+            const cargoEditions = await this.wikiClient.fetchAllEditions();
+            const editions = this.generateEditions(cargoEditions);
+            await this.writeEditions(editions);
 
-        await this.writeValidationReport();
+            const expansionPages = await this.wikiClient.fetchAllExpansionPages();
+            const editionTranslations = this.generateEditionTranslations(
+                expansionPages,
+                cargoEditions,
+            );
+            await this.writeEditionTranslations(editionTranslations);
 
-        return this.successful;
+            const cargoCardTypes = await this.wikiClient.fetchAllCardTypes();
+            const cardTypes = this.generateCardTypes(cargoCardTypes);
+            await this.writeCardTypes(cardTypes);
+
+            const cardTypePages = await this.wikiClient.fetchAllCardTypePages();
+            const cardTypeTranslations = this.generateCardTypeTranslations(
+                cardTypePages,
+                cargoCardTypes,
+            );
+            await this.writeCardTypeTranslations(cardTypeTranslations);
+
+            if (!skipImages) {
+                const cardSymbolPages = await this.wikiClient.fetchAllCardSymbolPages();
+                await this.generateImages(cardSymbolPages, 'card_symbols');
+
+                const cardArtPages = await this.wikiClient.fetchAllCardArtPages();
+                await this.generateImages(cardArtPages, 'card_art');
+            }
+
+            const cargoCards = await this.wikiClient.fetchAllCards();
+            const cardPages = await this.wikiClient.fetchAllCardPages();
+            const cards = this.generateCards(
+                cargoCards,
+                cardPages,
+                cardTypePages,
+                editions,
+                cardTypes,
+            );
+            await this.writeCards(cards);
+
+            const cardTranslations = this.generateCardTranslations(
+                cargoCards,
+                cardPages,
+                cardTypePages,
+            );
+            await this.writeCardTranslations(cardTranslations);
+
+            const afterSnapshot: DataSnapshot = {
+                editions,
+                cardTypes,
+                cards,
+                editionTranslations,
+                cardTypeTranslations,
+                cardTranslations,
+                images: await this.dataSnapshotReader.readImages(this.targetPath),
+            };
+            const dataChangeSummary = this.dataChangeSummaryBuilder.build(
+                this.baselineSnapshot!,
+                afterSnapshot,
+            );
+            await this.writeValidationReport(dataChangeSummary);
+
+            return this.successful;
+        } finally {
+            if (ownsBaseline) {
+                this.baselineSnapshot = undefined;
+            }
+        }
     }
 
     async generateUpdate(skipImages = false): Promise<boolean> {
-        const lastGenerationTime = await this.readLastGenerationTime();
-        await this.writeCurrentGenerationTime();
+        this.baselineSnapshot = await this.dataSnapshotReader.read(this.targetPath);
 
-        if (!skipImages) {
-            const changedImagePages =
-                await this.wikiClient.fetchRecentImageChanges(lastGenerationTime);
-            const groupedImagePages = this.groupChangedImagePagesByCategory(changedImagePages);
-            await this.generateImages(
-                groupedImagePages.get('Category:Card symbols') ?? [],
-                'card_symbols',
-            );
-            await this.generateImages(groupedImagePages.get('Category:Card art') ?? [], 'card_art');
+        try {
+            const lastGenerationTime = await this.readLastGenerationTime();
+            await this.writeCurrentGenerationTime();
+
+            if (!skipImages) {
+                const changedImagePages =
+                    await this.wikiClient.fetchRecentImageChanges(lastGenerationTime);
+                const groupedImagePages = this.groupChangedImagePagesByCategory(changedImagePages);
+                await this.generateImages(
+                    groupedImagePages.get('Category:Card symbols') ?? [],
+                    'card_symbols',
+                );
+                await this.generateImages(
+                    groupedImagePages.get('Category:Card art') ?? [],
+                    'card_art',
+                );
+            }
+
+            await this.generateAll(true);
+
+            return this.successful;
+        } finally {
+            this.baselineSnapshot = undefined;
         }
-
-        await this.generateAll(true);
-
-        return this.successful;
     }
 
     private async readLastGenerationTime(): Promise<Date> {
@@ -505,7 +555,7 @@ export class DominionizerWikiBot {
         this.successful = false;
     }
 
-    private async writeValidationReport(): Promise<void> {
+    private async writeValidationReport(dataChangeSummary = ''): Promise<void> {
         const sections: string[] = [];
 
         if (this.errors.length > 0) {
@@ -516,11 +566,17 @@ export class DominionizerWikiBot {
             sections.push(this.buildReportSection('⚠️ Validation warnings', this.warnings));
         }
 
+        if (dataChangeSummary) {
+            sections.push(dataChangeSummary);
+        }
+
         // Stays byte-empty on a clean run so the workflow's `-s` test skips it; otherwise it ends
         // with a newline so the heredoc delimiter appending it lands on its own line.
         const report = sections.length > 0 ? `${sections.join('\n\n')}\n` : '';
+        const { content: prReport } = truncatePrReport(report);
 
         await fs.promises.writeFile('./validation-report.md', report);
+        await fs.promises.writeFile('./pr-validation-report.md', prReport);
     }
 
     private buildReportSection(headline: string, messages: string[]): string {
